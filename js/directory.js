@@ -54,6 +54,7 @@ $(document).ready(function() {
     var table = tableElement.DataTable({
         ajax: {
             url: tableElement.data('source'),
+            cache: true,
             dataSrc: function(rows) {
                 return buildDirectoryRows(rows, tableElement.data('source'));
             }
