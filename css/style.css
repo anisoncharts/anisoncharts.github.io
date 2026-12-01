@@ -53,7 +53,7 @@ td:last-of-type, th:last-of-type {
 	color: inherit;
 	cursor: pointer;
 	font: inherit;
-	padding: 3px 20px;
+	padding: 0 20px;
 	position: relative;
 	text-align: center;
 	width: 100%;
@@ -77,6 +77,10 @@ td:last-of-type, th:last-of-type {
 }
 
 .table-sort:focus {
+	outline: none;
+}
+
+.table-sort:focus-visible {
 	outline: 2px solid #ffffff;
 	outline-offset: -2px;
 }
