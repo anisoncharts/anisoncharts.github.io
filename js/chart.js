@@ -1,5 +1,6 @@
 var dict = {'newAnime': 'table1', 'ongoingAnime': 'table2', 'movieSongs': 'table3', 'specialSongs': 'table4', 'insertSongs': 'table5'}
 var revDict = {'table1': 'newAnime', 'table2': 'ongoingAnime', 'table3': 'movieSongs', 'table4': 'specialSongs', 'table5': 'insertSongs'}
+var tableSortStates;
 
 window.onload=function() {
 	if (typeof(Storage) !== "undefined") {
@@ -27,6 +28,17 @@ window.onload=function() {
 }
 
 var searchQuery = '';
+
+$(document).on(
+    "click",
+    "#table1 .table-sort, #table2 .table-sort, #table3 .table-sort, #table4 .table-sort, #table5 .table-sort",
+    function () {
+        var tableName = $(this).closest("table").attr("id");
+        var column = $(this).attr("data-sort-column");
+        TableSort.updateState(tableSortStates, tableName, column);
+        formatTable(obj[revDict[tableName]], tableName, searchQuery);
+    }
+);
 
 $(".show").change(function() {
     if($(this).is(':checked') && ($('#' + dict[this.value] + " tr").length > 1)){
@@ -139,6 +151,8 @@ function formatTable(fullData, tableName, search) {
         }
     }
 
+    tableData = TableSort.sortRows(tableData, tableSortStates[tableName]);
+
     var content = '';
 
     var displayType = $("#displayType").children("option:selected").val();
@@ -153,7 +167,7 @@ function formatTable(fullData, tableName, search) {
     }
 
     $('#' + tableName + ' thead, #' + tableName + ' tbody').remove();
-    createTableHead(tableName, displayType);
+    createTableHead(tableName, displayType, TableSort.hasMultipleRows(tableData));
     if (tableData && tableData.length > 0) {
         $('#' + tableName).append(content);
         if ($('#' + revDict[tableName]).is(":checked")){
@@ -336,7 +350,7 @@ function countInArray(search, array) {
     return count;
 }
 
-function createTableHead(tableName, displayType) {
+function createTableHead(tableName, displayType, allowSorting) {
     content = '';
     content += '<thead>';
     content += '<tr>';
@@ -384,7 +398,11 @@ function createTableHead(tableName, displayType) {
     }
     for(var key in rowNames) {
         if(rowNames[key] != '') {
-            content += '<td>' + rowNames[key] + '</td>';
+            content += TableSort.headerCell(
+                rowNames[key],
+                tableSortStates[tableName],
+                allowSorting
+            );
         }
     }
     content += '</tr>';
@@ -394,3 +412,275 @@ function createTableHead(tableName, displayType) {
 function showFilters() {
     $('.filters').slideToggle();
 }
+
+var TableSort = (function () {
+    var columns = {
+        anime: 0,
+        episode: 1,
+        type: 2,
+        song: 3,
+        artist: 4,
+        songArtist: null
+    };
+    var typeOrder = {
+        OP: 1,
+        TM: 2,
+        ED: 3,
+        IN: 4,
+        ER: 5
+    };
+
+    function getSortColumn(label) {
+        var normalized = String(label).trim().toLowerCase().replace(/\s*\/\s*/g, "/");
+        if (
+            normalized === "anime" ||
+            normalized === "ongoing anime" ||
+            normalized === "movies/ovas" ||
+            normalized === "single episode songs" ||
+            normalized === "insert songs"
+        ) {
+            return "anime";
+        }
+        if (normalized === "ep" || normalized === "episode") {
+            return "episode";
+        }
+        if (normalized === "type") {
+            return "type";
+        }
+        if (normalized === "song & artist") {
+            return "songArtist";
+        }
+        if (normalized === "artist" || normalized === "song") {
+            return normalized;
+        }
+        return null;
+    }
+
+    function escapeHtml(value) {
+        return String(value).replace(/[&<>"']/g, function (character) {
+            var escaped = {
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;"
+            };
+            return escaped[character];
+        });
+    }
+
+    function headerCell(label, state, allowSort) {
+        var column = getSortColumn(label);
+        var escapedLabel = escapeHtml(label);
+        if (!column || allowSort === false) {
+            return '<th scope="col">' + escapedLabel + "</th>";
+        }
+
+        var direction = state && state.column === column ? state.direction : null;
+        var icon = direction === "asc" ? "fa-sort-asc" :
+            direction === "desc" ? "fa-sort-desc" : "fa-sort";
+        var sortedClass = direction ? " is-sorted" : "";
+        var ariaSort = direction ?
+            ' aria-sort="' + (direction === "asc" ? "ascending" : "descending") + '"' :
+            "";
+        var accessibleLabel = "Sort by " + (column === "anime" ? "Anime" : String(label));
+        var iconless = column === "episode" || column === "type";
+        var iconlessClass = iconless ? " table-sort-iconless" : "";
+        var sortIcon = iconless ? "" :
+            '<i class="fa ' + icon + ' table-sort-icon" aria-hidden="true"></i>';
+
+        return '<th scope="col"' + ariaSort + '><button type="button" class="table-sort' +
+            sortedClass + iconlessClass + '" ' +
+            'data-sort-column="' + column + '" aria-label="' + escapeHtml(accessibleLabel) + '">' +
+            "<span>" + escapedLabel + "</span>" + sortIcon + "</button></th>";
+    }
+
+    function createStates() {
+        var states = {};
+        ["table1", "table2", "table3", "table4", "table5"].forEach(function (tableName) {
+            states[tableName] = {
+                column: "anime",
+                direction: "asc"
+            };
+        });
+        return states;
+    }
+
+    function updateState(states, tableName, column) {
+        if (!Object.prototype.hasOwnProperty.call(columns, column)) {
+            throw new Error("Unsupported table sort column: " + column);
+        }
+
+        var current = states[tableName];
+        var direction = current && current.column === column && current.direction === "asc" ?
+            "desc" : "asc";
+        states[tableName] = {
+            column: column,
+            direction: direction
+        };
+        return states[tableName];
+    }
+
+    function hasMultipleRows(rows) {
+        return Array.isArray(rows) && rows.length > 1;
+    }
+
+    function compareValues(left, right) {
+        if (left === right) {
+            return 0;
+        }
+        if (typeof left === "string" && typeof right === "string") {
+            var leftLower = left.toLowerCase();
+            var rightLower = right.toLowerCase();
+            if (leftLower === rightLower) {
+                return 0;
+            }
+            return leftLower < rightLower ? -1 : 1;
+        }
+        return left < right ? -1 : 1;
+    }
+
+    function compareWithDirection(left, right, direction, compare) {
+        var leftBlank = left == null || (typeof left === "string" && left.trim() === "");
+        var rightBlank = right == null || (typeof right === "string" && right.trim() === "");
+        if (leftBlank || rightBlank) {
+            if (leftBlank && rightBlank) {
+                return 0;
+            }
+            return (leftBlank ? 1 : -1) * direction;
+        }
+
+        return (compare || compareValues)(left, right) * direction;
+    }
+
+    function compareEpisodes(left, right) {
+        var leftText = left == null ? "" : String(left);
+        var rightText = right == null ? "" : String(right);
+        var leftNumber = /^(\d+(?:\.\d+)?)/.exec(leftText);
+        var rightNumber = /^(\d+(?:\.\d+)?)/.exec(rightText);
+
+        if (leftNumber && rightNumber) {
+            var numberOrder = compareValues(Number(leftNumber[1]), Number(rightNumber[1]));
+            if (numberOrder !== 0) {
+                return numberOrder;
+            }
+        }
+        return compareValues(leftText, rightText);
+    }
+
+    function compareTypes(left, right) {
+        var leftOrder = typeOrder[left] || 99;
+        var rightOrder = typeOrder[right] || 99;
+        var orderDifference = compareValues(leftOrder, rightOrder);
+        if (orderDifference === 0 && leftOrder === 99) {
+            return compareValues(left, right);
+        }
+        return orderDifference;
+    }
+
+    function getSongArtistText(row) {
+        var lastIndex = Math.min(row.length, 5);
+        var song = row[lastIndex - 2];
+        var artist = row[lastIndex - 1];
+        if (song == "" && artist == "") {
+            return "";
+        }
+        return '"' + String(song) + '" by ' + String(artist);
+    }
+
+    function getSongType(row) {
+        return row[Math.min(row.length, 5) - 3];
+    }
+
+    function sortRows(rows, state) {
+        if (!Array.isArray(rows)) {
+            return rows;
+        }
+
+        var column = state && columns[state.column];
+        if (
+            typeof column !== "number" &&
+            (!state || state.column !== "songArtist")
+        ) {
+            return rows.slice();
+        }
+
+        var direction = state.direction === "desc" ? -1 : 1;
+        return rows.map(function (row, index) {
+            return { row: row, index: index };
+        }).sort(function (left, right) {
+            if (state.column === "anime") {
+                var animeOrder = compareWithDirection(
+                    left.row[0],
+                    right.row[0],
+                    direction
+                );
+                if (animeOrder !== 0) {
+                    return animeOrder;
+                }
+
+                var leftType = typeOrder[getSongType(left.row)] || 99;
+                var rightType = typeOrder[getSongType(right.row)] || 99;
+                if (leftType !== rightType) {
+                    return leftType - rightType;
+                }
+                return left.index - right.index;
+            }
+
+            if (state.column === "type") {
+                var leftType = getSongType(left.row);
+                var rightType = getSongType(right.row);
+                var typeOrderDifference = compareWithDirection(
+                    leftType,
+                    rightType,
+                    direction,
+                    compareTypes
+                );
+                return typeOrderDifference === 0 ?
+                    left.index - right.index : typeOrderDifference;
+            }
+
+            if (state.column === "episode") {
+                var episodeOrder = compareWithDirection(
+                    left.row[1],
+                    right.row[1],
+                    direction,
+                    compareEpisodes
+                );
+                return episodeOrder === 0 ?
+                    left.index - right.index : episodeOrder;
+            }
+
+            if (state.column === "songArtist") {
+                var songArtistOrder = compareWithDirection(
+                    getSongArtistText(left.row),
+                    getSongArtistText(right.row),
+                    direction
+                );
+                return songArtistOrder === 0 ?
+                    left.index - right.index : songArtistOrder;
+            }
+
+            var leftValue = left.row[column];
+            var rightValue = right.row[column];
+            var valueOrder = compareWithDirection(leftValue, rightValue, direction);
+            if (valueOrder === 0) {
+                return left.index - right.index;
+            }
+            return valueOrder;
+        }).map(function (item) {
+            return item.row;
+        });
+    }
+
+    return {
+        createStates: createStates,
+        getSortColumn: getSortColumn,
+        hasMultipleRows: hasMultipleRows,
+        headerCell: headerCell,
+        sortRows: sortRows,
+        updateState: updateState
+    };
+})();
+
+tableSortStates = TableSort.createStates();

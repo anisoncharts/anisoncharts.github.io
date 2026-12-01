@@ -37,14 +37,48 @@ thead tr {
 	height: 25px;
 }
 
-td, thead td {
+td, th {
 	border-right: 1px solid #fff;
 	border-bottom: 1px solid #fff;
 	vertical-align: middle;
 }
 
-td:last-of-type {
+td:last-of-type, th:last-of-type {
 	border-right: 0px solid #fff;
+}
+
+.table-sort {
+	background: transparent;
+	border: 0;
+	color: inherit;
+	cursor: pointer;
+	font: inherit;
+	padding: 3px 20px;
+	position: relative;
+	text-align: center;
+	width: 100%;
+}
+
+.table-sort-iconless {
+	padding: 0;
+	width: auto;
+}
+
+.table-sort-icon {
+	opacity: 0.45;
+	position: absolute;
+	right: 6px;
+	top: 50%;
+	transform: translateY(-50%);
+}
+
+.table-sort.is-sorted .table-sort-icon {
+	opacity: 0.9;
+}
+
+.table-sort:focus {
+	outline: 2px solid #ffffff;
+	outline-offset: -2px;
 }
 
 tbody:nth-of-type(even) {
@@ -70,7 +104,7 @@ td:nth-of-type(3), td:nth-of-type(4), td:nth-of-type(5) {
 	padding: 0 3px;
 }
 
-thead td:nth-of-type(2) {
+thead td:nth-of-type(2), thead th:nth-of-type(2) {
 	padding: 0;
 }
 
