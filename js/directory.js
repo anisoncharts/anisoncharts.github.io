@@ -1,3 +1,44 @@
+function buildDirectoryRows(rows, sourceUrl) {
+    var fileName = sourceUrl.split('/').pop().replace(/\.json(?:[?#].*)?$/, '');
+    var usedUrls = Object.create(null);
+    usedUrls['index.html'] = true;
+
+    return rows.reduce(function(result, row) {
+        if (typeof row !== 'string') {
+            result.push(row);
+            return result;
+        }
+        if (row === '') {
+            return result;
+        }
+
+        var safeName = row
+            .replace(/[^A-Za-z0-9_-]/g, '-')
+            .toLowerCase()
+            .replace(/-+/g, '-');
+        while (safeName.charAt(0) === '_' || safeName.charAt(0) === '-') {
+            if (safeName.length > 1) {
+                safeName = safeName.slice(1);
+            } else {
+                break;
+            }
+        }
+
+        var suffix = 2;
+        while (usedUrls[safeName]) {
+            safeName += '-' + suffix;
+            suffix += 1;
+        }
+        usedUrls[safeName] = true;
+
+        result.push({
+            name: row,
+            address: fileName + '/' + safeName
+        });
+        return result;
+    }, []);
+}
+
 $(document).ready(function() {
     var alphabetSearch = '';
 
@@ -13,7 +54,9 @@ $(document).ready(function() {
     var table = tableElement.DataTable({
         ajax: {
             url: tableElement.data('source'),
-            dataSrc: ''
+            dataSrc: function(rows) {
+                return buildDirectoryRows(rows, tableElement.data('source'));
+            }
         },
         columns: [{
             data: 'name',
