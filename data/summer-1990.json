@@ -1,0 +1,664 @@
+{
+  "newAnime": [
+    [
+      "Gatapishi",
+      1,
+      "ED",
+      "Gatapishi!",
+      "Keiko Yokozawa"
+    ],
+    [
+      "Karasu Tengu Kabuto",
+      1,
+      "OP",
+      "KA・BU・TO",
+      "Akira Kushida"
+    ],
+    [
+      "Karasu Tengu Kabuto",
+      1,
+      "ED",
+      "Beyond The Era -Jidai wo Koete-",
+      "Mika Kaneko"
+    ],
+    [
+      "Robin Hood no Daibouken",
+      1,
+      "OP",
+      "Wood Walker",
+      "Satoko Shimonari"
+    ],
+    [
+      "Robin Hood no Daibouken",
+      1,
+      "ED",
+      "Hoshizora no Labyrinth",
+      "Satoko Shimonari"
+    ]
+  ],
+  "ongoingAnime": [
+    [
+      "Dragon Quest",
+      [
+        "2"
+      ],
+      "ED",
+      "Niji no Miyako",
+      "Kabuki Rocks"
+    ],
+    [
+      "Kidou Keisatsu Patlabor: On Television",
+      [
+        "2"
+      ],
+      "OP",
+      "Condition Green ~Kinkyuu Hasshin~",
+      "Hiroko Kasahara"
+    ],
+    [
+      "Kidou Keisatsu Patlabor: On Television",
+      [
+        "2"
+      ],
+      "ED",
+      "Paradise no Kakuritsu",
+      "JA-JA"
+    ],
+    [
+      "Ranma ½ Nettou-hen",
+      [
+        "3"
+      ],
+      "ED",
+      "Present",
+      "Tokyo Shounen"
+    ]
+  ],
+  "specialSongs": [
+    [
+      "Kobo-chan Special: Aki ga Ippai!!",
+      "1",
+      "OP",
+      "Tadashii Party",
+      "Noriko Sakai"
+    ],
+    [
+      "Kobo-chan Special: Aki ga Ippai!!",
+      "1",
+      "ED",
+      "Sora ga Waratteru",
+      "Aki Ohashi"
+    ]
+  ],
+  "insertSongs": [
+    [
+      "Kobo-chan Special: Aki ga Ippai!!",
+      "1",
+      "IN",
+      "Kiss Shiyou!",
+      "Aki Ohashi"
+    ]
+  ],
+  "movieSongs": [
+    [
+      "\"Eiji\"",
+      null,
+      "ED",
+      "Merry-Go-Round ni Notteru Kimi no Koto ga Suki da yo",
+      "Kaori Kawamura"
+    ],
+    [
+      "\"Eiji\"",
+      null,
+      "IN",
+      "Kids",
+      "Kaori Kawamura"
+    ],
+    [
+      "\"Eiji\"",
+      null,
+      "IN",
+      "Kakkoii, Darling",
+      "GO-BANG'S"
+    ],
+    [
+      "\"Eiji\"",
+      null,
+      "IN",
+      "Lollipop, Lolita, Lonely Day",
+      "GO-BANG'S"
+    ],
+    [
+      "\"Eiji\"",
+      null,
+      "IN",
+      "clock Nuritsubuse!!",
+      "RABBIT"
+    ],
+    [
+      "\"Eiji\"",
+      null,
+      "IN",
+      "INTO THE WINTERLAND",
+      "Hiroshi Kijima"
+    ],
+    [
+      "\"Eiji\"",
+      null,
+      "IN",
+      "Pirate",
+      "Kaori Kawamura"
+    ],
+    [
+      "\"Eiji\"",
+      null,
+      "IN",
+      "BOYS, BE AMBITIOUS",
+      "ROGUE"
+    ],
+    [
+      "\"Eiji\"",
+      null,
+      "IN",
+      "CONSTANCY",
+      "ROGUE"
+    ],
+    [
+      "\"Eiji\"",
+      null,
+      "IN",
+      "Koi wa Kanbi Shigeki Namida",
+      "Mari Iwata"
+    ],
+    [
+      "\"Eiji\"",
+      null,
+      "IN",
+      "FEEL UP",
+      "ROGUE"
+    ],
+    [
+      "\"Eiji\"",
+      null,
+      "IN",
+      "ONLY BEAT",
+      "J-BLOODS"
+    ],
+    [
+      "\"Eiji\"",
+      null,
+      "IN",
+      "NO EXIT",
+      "PASSENGERS"
+    ],
+    [
+      "100%",
+      null,
+      "ED",
+      "",
+      "Yuki Nagamine"
+    ],
+    [
+      "A-Ko The VS (EP 1)",
+      null,
+      "ED",
+      "GRAY SIDE ~Suna no Ame~",
+      "EMMIE"
+    ],
+    [
+      "A-Ko The VS (EP 2)",
+      null,
+      "ED",
+      "BLUE SIDE~Chiisana Kiseki~",
+      "EMMIE"
+    ],
+    [
+      "AD Police (EP 2)",
+      null,
+      "ED",
+      "LOVE ME TONIGHT",
+      "LOU BONNEVIE"
+    ],
+    [
+      "Ai to Ken no Camelot: Mangaka Marina Time Slip Jiken",
+      null,
+      "OP",
+      "MOON LIGHT Densetsu",
+      "Masanori Ikeda"
+    ],
+    [
+      "Ai to Ken no Camelot: Mangaka Marina Time Slip Jiken",
+      null,
+      "ED",
+      "Amour",
+      "Masanori Ikeda"
+    ],
+    [
+      "Bouken! Iczer 3",
+      null,
+      "OP",
+      "-Chikai-ICZER-3... Kimi to",
+      "Maiko Yoshino"
+    ],
+    [
+      "Bouken! Iczer 3 (EP 1)",
+      null,
+      "ED",
+      "New Season",
+      "Nanami Hayase"
+    ],
+    [
+      "City Hunter: Bay City Wars",
+      null,
+      "ED",
+      "ROCK MY LOVE",
+      "Yoko Oginome"
+    ],
+    [
+      "City Hunter: Hyakuman Dollar no Inbou",
+      null,
+      "ED",
+      "MORE MORE Shiawase",
+      "Yoko Oginome"
+    ],
+    [
+      "City Hunter: Hyakuman Dollar no Inbou",
+      null,
+      "IN",
+      "LOVE GAMES",
+      "Yurie Kokubu"
+    ],
+    [
+      "City Hunter: Hyakuman Dollar no Inbou",
+      null,
+      "IN",
+      "ONLY IN MY DREAMS",
+      "Yurie Kokubu"
+    ],
+    [
+      "Dragon Ball Z Movie 03: Chikyuu Marugoto Choukessen",
+      null,
+      "ED",
+      "Marugoto",
+      "Hironobu Kageyama & Ammy"
+    ],
+    [
+      "Fujiko F. Fujio: Sukoshi Fushigi Tanpen Theater (EP 6)",
+      null,
+      "ED",
+      "Sunao Dakara Kowai",
+      "GROUND NUTS"
+    ],
+    [
+      "Fukuyama Gekijou: Natsu no Himitsu",
+      null,
+      "IN",
+      "Punk Usagi no Dance",
+      "Kumiko Taguchi"
+    ],
+    [
+      "Fukuyama Gekijou: Natsu no Himitsu",
+      null,
+      "IN",
+      "Aoi Sakyuu",
+      "Kayoko Ishuu"
+    ],
+    [
+      "Fukuyama Gekijou: Natsu no Himitsu",
+      null,
+      "IN",
+      "Ninjin Boogie",
+      "Singers Three"
+    ],
+    [
+      "Fukuyama Gekijou: Natsu no Himitsu",
+      null,
+      "IN",
+      "KURO",
+      "Jessie"
+    ],
+    [
+      "Fuuma no Kojirou: Seiken Sensou-hen",
+      null,
+      "OP",
+      "SHOUT",
+      "NIGHT HAWKS"
+    ],
+    [
+      "Fuuma no Kojirou: Seiken Sensou-hen",
+      null,
+      "ED",
+      "ON MY WAY",
+      "NIGHT HAWKS"
+    ],
+    [
+      "Gall Force: Chikyuu Shou (EP 2)",
+      null,
+      "ED",
+      "Endless Love Again",
+      "The Gallforce"
+    ],
+    [
+      "Hello Kitty no Oyayubi-hime",
+      null,
+      "ED",
+      "Hello Kitty no Oyayubi-hime",
+      "Ami Itabashi"
+    ],
+    [
+      "Hello Kitty no Oyayubi-hime",
+      null,
+      "IN",
+      "Hana no Kuni e",
+      "Ami Itabashi"
+    ],
+    [
+      "Hengen Taima Yakou Karura Mau! Sendai Kokeshi Enka",
+      null,
+      "OP",
+      "Maitobe Karura!",
+      "Shinichi Ishihara"
+    ],
+    [
+      "Hengen Taima Yakou Karura Mau! Sendai Kokeshi Enka",
+      null,
+      "ED",
+      "Tenohira ni Yume wo no se",
+      "Hiromi Tsuru & Yuriko Yamamoto"
+    ],
+    [
+      "Kennosuke-sama",
+      null,
+      "ED",
+      "Kokkon Touzai Mina no Shuu",
+      "Yumi Touma & Ginzou Matsuo"
+    ],
+    [
+      "Kerokero Keroppi no Daibouken: Fushigi na Mame no Ki",
+      null,
+      "ED",
+      "Fushigi na Power WAKU WAKU",
+      "Atsuko Oshitari"
+    ],
+    [
+      "Kidou Senshi SD Gundam Mk-IV (EP 1)",
+      null,
+      "ED",
+      "Izayoi no Pundarika",
+      "Yuuko Mizutani"
+    ],
+    [
+      "Kimu no Juujika",
+      null,
+      "ED",
+      "Shoukigan",
+      "Fumio Miyashita"
+    ],
+    [
+      "Kimu no Juujika",
+      null,
+      "IN",
+      "Ariran",
+      "Yasuyoshi Tada"
+    ],
+    [
+      "Lemon Angel YJ-ban",
+      null,
+      "ED",
+      "BOYS, BE AMBITIOUS",
+      "ROGUE"
+    ],
+    [
+      "Lemon Angel YJ-ban",
+      null,
+      "IN",
+      "LOVE STORY",
+      "ROGUE"
+    ],
+    [
+      "Mainichi ga Nichiyoubi",
+      null,
+      "OP",
+      "Mainichi ga Nichiyoubi",
+      "Fuki Nishina"
+    ],
+    [
+      "Mainichi ga Nichiyoubi",
+      null,
+      "ED",
+      "Hoshizora no Sonata",
+      "Fuki Nishina"
+    ],
+    [
+      "Momoko",
+      null,
+      "ED",
+      "make it happen",
+      "Saeko Higuchi"
+    ],
+    [
+      "Nineteen 19",
+      "1",
+      "OP",
+      "Lovin' You",
+      "Toshiki Kadomatsu"
+    ],
+    [
+      "Nineteen 19",
+      "2",
+      "OP",
+      "I must change my life & love for me",
+      "Toshiki Kadomatsu"
+    ],
+    [
+      "Nineteen 19",
+      "1",
+      "ED",
+      "Closing",
+      "Toshiki Kadomatsu"
+    ],
+    [
+      "Nineteen 19",
+      null,
+      "IN",
+      "Desire",
+      "Toshiki Kadomatsu"
+    ],
+    [
+      "Nineteen 19",
+      null,
+      "IN",
+      "One And only lover",
+      "Hiroshi Sakamoto"
+    ],
+    [
+      "Nineteen 19",
+      null,
+      "IN",
+      "BOYS",
+      "M. Charlton–C. Cecchetto / M. Bonsanto–R. Rossi"
+    ],
+    [
+      "Nineteen 19",
+      null,
+      "IN",
+      "Don't ever hurt me",
+      "Tomohito Aoki feat. Akira Okazawa"
+    ],
+    [
+      "Nineteen 19",
+      null,
+      "IN",
+      "Miss you",
+      "Kumi Shouji"
+    ],
+    [
+      "Nineteen 19",
+      null,
+      "IN",
+      "Usubeni no Arashi",
+      "Kumi Shouji"
+    ],
+    [
+      "Nineteen 19",
+      null,
+      "IN",
+      "Premonition Of Summer~Suma",
+      "Toshiki Kadomatsu"
+    ],
+    [
+      "OL Kaizou Kouza",
+      null,
+      "OP",
+      "Hanako-san ga Iku",
+      "Kawaguchi San Shimai"
+    ],
+    [
+      "OL Kaizou Kouza",
+      null,
+      "ED",
+      "Hanako-san ga Iku",
+      "Kawaguchi San Shimai"
+    ],
+    [
+      "Pink Mizu Dorobou Ame Dorobou",
+      null,
+      "ED",
+      "Mizutama no Umbrella",
+      "Mia Masuda"
+    ],
+    [
+      "Pokopon no Yukai na Saiyuuki",
+      null,
+      "ED",
+      "Kokoro no Tsubasa",
+      "Tadayoshi Mizukawa"
+    ],
+    [
+      "Riki-Oh 2: Horobi no Ko",
+      null,
+      "OP",
+      "JESUS JESUS",
+      "Eizo Sakamoto"
+    ],
+    [
+      "Riki-Oh 2: Horobi no Ko",
+      null,
+      "ED",
+      "Honoo no Requiem",
+      "Eizo Sakamoto"
+    ],
+    [
+      "Shin Captain Tsubasa (EP 13)",
+      null,
+      "IN",
+      "Moete Hero '89",
+      "Youko Ogai, Chika Sakamoto, Eiko Yamada"
+    ],
+    [
+      "Sore Ike! Anpanman: Baikinman no Gyakushuu",
+      null,
+      "IN",
+      "Yaada-hime no Bouken",
+      "Dreaming"
+    ],
+    [
+      "Sore Ike! Anpanman: Baikinman no Gyakushuu",
+      null,
+      "IN",
+      "Mori wa Karete mo",
+      "Dreaming"
+    ],
+    [
+      "Sore Ike! Anpanman: Omusubiman",
+      null,
+      "OP",
+      "Runrun Omusubi Jingi",
+      "Shino Yanagi"
+    ],
+    [
+      "Sore Ike! Anpanman: Omusubiman",
+      null,
+      "ED",
+      "Komusubiman Genki Tabi",
+      "Megumi Hayashibara"
+    ],
+    [
+      "Tengai Makyou: Ziria Oboro-hen",
+      null,
+      "ED",
+      "FAR EAST OF EDEN",
+      "Gallop"
+    ],
+    [
+      "Tengai Makyou: Ziria Oboro-hen (EP 1)",
+      null,
+      "IN",
+      "Tengai Makyou ZIRIA",
+      "Mitsuo Iwata with Gallop"
+    ],
+    [
+      "Tengai Makyou: Ziria Oboro-hen (EP 2)",
+      null,
+      "OP",
+      "Tengai Makyou ZIRIA",
+      "Mitsuo Iwata with Gallop"
+    ],
+    [
+      "Tenjou-hen: Utsunomiko",
+      null,
+      "OP",
+      "Mirai e no Shinwa",
+      "Yoshimi Hamada"
+    ],
+    [
+      "Tenjou-hen: Utsunomiko",
+      null,
+      "ED",
+      "Aoi Hitomi no Naka ni",
+      "Yoshimi Hamada"
+    ],
+    [
+      "Transformers Z",
+      null,
+      "OP",
+      "Transformers Z no Theme",
+      "Ichiro Mizuki"
+    ],
+    [
+      "Transformers Z",
+      null,
+      "ED",
+      "Ashita no Kimi e",
+      "Ichiro Mizuki"
+    ],
+    [
+      "Yankee Reppuu-tai (EP 3)",
+      null,
+      "OP",
+      "ROCK'N'ROLL HIGH SCHOOL",
+      "THE BELL'S"
+    ],
+    [
+      "Yankee Reppuu-tai (EP 3)",
+      null,
+      "ED",
+      "Go! Go! Go!",
+      "MOON DOGS"
+    ],
+    [
+      "Yankee Reppuu-tai (EP 3)",
+      null,
+      "IN",
+      "Hitotsu ni Narenakatta ne",
+      "Hiromi Yamaguchi"
+    ],
+    [
+      "Yaruki Manman (EP 3)",
+      null,
+      "ED",
+      "Yume no Tsubasa",
+      "Shinji Ogura"
+    ]
+  ]
+}

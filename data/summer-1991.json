@@ -1,0 +1,677 @@
+{
+  "newAnime": [
+    [
+      "Obake no... Holly Special",
+      1,
+      "OP",
+      "Yakusoku Suru yo",
+      "Yuu Aihara"
+    ],
+    [
+      "Obake no... Holly Special",
+      1,
+      "ED",
+      "Obake wa Oosawagi",
+      "Bakebake Gasshou-dan"
+    ],
+    [
+      "Onii-sama e...",
+      1,
+      "OP",
+      "Kin no Utsuwa Gin no Utsuwa",
+      "Satomi Takada"
+    ],
+    [
+      "Onii-sama e...",
+      1,
+      "ED",
+      "Kimagure na Yousei",
+      "Takako Noda"
+    ]
+  ],
+  "ongoingAnime": [
+    [
+      "21 Emon",
+      [
+        "2"
+      ],
+      "ED",
+      "Beethoven da ne Rock'n'Roll",
+      "Tenten"
+    ],
+    [
+      "Jankenman",
+      [
+        "2"
+      ],
+      "ED",
+      "Kumori Nochi Hare Watanabe-kun",
+      "Cotton"
+    ],
+    [
+      "Karakuri Kengou-den Musashi Lord",
+      [
+        "2"
+      ],
+      "ED",
+      "Nakinagara Taberu to Oishikunai!!",
+      "Aya Nozawa"
+    ],
+    [
+      "Kingyo Chuuihou!",
+      [
+        "2"
+      ],
+      "ED",
+      "Gyoppi Dance",
+      "Junko Uchida"
+    ],
+    [
+      "Obocchama-kun",
+      "2",
+      "OP",
+      "Chama-sama",
+      "Tanaka Yoshitake"
+    ],
+    [
+      "Obocchama-kun",
+      "5",
+      "ED",
+      "Moon wa Kimochi wa Osenchi",
+      "Mi-Ke"
+    ]
+  ],
+  "specialSongs": [
+    [
+      "Kobo-chan Special: Yume Ippai!!",
+      "1",
+      "OP",
+      "Yume no Okazu",
+      "Cherish"
+    ],
+    [
+      "Lupin III: Napoleon no Jisho wo Ubae",
+      "1",
+      "OP",
+      "THEME FROM LUPIN III '89",
+      "Yuji Ohno"
+    ],
+    [
+      "Lupin III: Napoleon no Jisho wo Ubae",
+      "1",
+      "ED",
+      "Mihatenu Yume wo Oikakete",
+      "Ruiko Kurahashi"
+    ],
+    [
+      "Mitsume ga Tooru",
+      "48",
+      "ED",
+      "FRIEND",
+      "CHIEMY"
+    ]
+  ],
+  "insertSongs": [],
+  "movieSongs": [
+    [
+      "Arslan Senki (Movie)",
+      null,
+      "ED",
+      "Kutsuato no Hana ~Arslan Senki yori~",
+      "Mimori Yusa"
+    ],
+    [
+      "Bubblegum Crash (EP 2)",
+      null,
+      "ED",
+      "Saigo ni...",
+      "Ryoko Tachikawa"
+    ],
+    [
+      "Bubblegum Crash (EP 2)",
+      null,
+      "IN",
+      "FLY AWAY",
+      "Ryoko Tachikawa"
+    ],
+    [
+      "Choujin Locke: Shinsekai Sentai",
+      null,
+      "ED",
+      "ELANA",
+      "Sayuri Saitou"
+    ],
+    [
+      "Detonator Orgun (EP 1)",
+      null,
+      "ED",
+      "Bandiria Ryokou-dan (Physical Navigation Version)",
+      "Susumu Hirasawa"
+    ],
+    [
+      "Dragon Ball Z Movie 05: Tobikkiri no Saikyou tai Saikyou",
+      null,
+      "ED",
+      "Tobikkiri no Saikyou tai Saikyou",
+      "Hironobu Kageyama & Ammy"
+    ],
+    [
+      "Exper Zenon",
+      null,
+      "ED",
+      "Dreaming Fantasy",
+      "AMMY"
+    ],
+    [
+      "Fujiko F. Fujio: Sukoshi Fushigi Tanpen Theater (EP 10)",
+      null,
+      "ED",
+      "Ashita wa Hareru kara",
+      "Daiji-MAN Brothers Band"
+    ],
+    [
+      "Gamba to Kawauso no Bouken",
+      null,
+      "OP",
+      "Ganbare Gamba",
+      "Dreaming"
+    ],
+    [
+      "Gamba to Kawauso no Bouken",
+      null,
+      "ED",
+      "Panpus wa Niawanai",
+      "Yumi Terao"
+    ],
+    [
+      "Hello Kitty: Mahou no Mori no Ohime-sama",
+      null,
+      "ED",
+      "Subarashii Mahou yo",
+      "Kyouko Matsumiya"
+    ],
+    [
+      "Hoshikuzu Paradise",
+      null,
+      "OP",
+      "Niji-iro Renai",
+      "Eriko Hara"
+    ],
+    [
+      "Hoshikuzu Paradise",
+      null,
+      "ED",
+      "Hoshikuzu Paradise",
+      "Takeshi Kusao"
+    ],
+    [
+      "Hoshikuzu Paradise",
+      null,
+      "IN",
+      "Kanashimi Rondo",
+      "Chieko Honda"
+    ],
+    [
+      "Hoshikuzu Paradise",
+      null,
+      "IN",
+      "Magical Kiss",
+      "Eriko Hara"
+    ],
+    [
+      "Hoshikuzu Paradise",
+      null,
+      "IN",
+      "Ohanabatake de Rattata",
+      "Yuuko Mizutani"
+    ],
+    [
+      "Izumo",
+      null,
+      "ED",
+      "Kanashimanaide",
+      "Ami Itabashi"
+    ],
+    [
+      "Izumo",
+      null,
+      "IN",
+      "Sora ni Saku Sumire",
+      "Ami Itabashi"
+    ],
+    [
+      "Kekko Kamen",
+      "1",
+      "ED",
+      "Kekko Kamen no Uta",
+      "Emi Shinohara"
+    ],
+    [
+      "Kerokero Keroppi no Sanjuushi",
+      null,
+      "ED",
+      "Kaiketsu D'Artagnan ga Yuku",
+      "Shin Fujishima"
+    ],
+    [
+      "Kidou Keisatsu Patlabor: New OVA",
+      "3",
+      "OP",
+      "YOU ARE THE ONE",
+      "DAIZO"
+    ],
+    [
+      "Kidou Keisatsu Patlabor: New OVA",
+      "3",
+      "ED",
+      "100 Carat no Mirai",
+      "Mako Hyoudou"
+    ],
+    [
+      "Kidou Senshi Gundam SD: Papal no Akatsuki Dai 103 Wa: Suginamu no Hanayome",
+      null,
+      "ED",
+      "Ikoku ni Fukarete",
+      "Chie Koujiro"
+    ],
+    [
+      "Licca-chan Fushigi na Mahou no Ring",
+      null,
+      "OP",
+      "Hitomi no Naka no Rondo",
+      "Rika Kayama"
+    ],
+    [
+      "Licca-chan Fushigi na Mahou no Ring",
+      null,
+      "ED",
+      "Yume no Shizuku",
+      "Rika Kayama"
+    ],
+    [
+      "Mad★Bull 34 (EP 2)",
+      null,
+      "ED",
+      "WE CAN MAKE IT",
+      "MAIZURAH"
+    ],
+    [
+      "NG Knight Ramune & 40 EX: Biku Biku Triangle Ai no Arashi Daisakusen",
+      null,
+      "OP",
+      "Ikuze! Power Trip",
+      "Takeshi Kusao feat. Chisa Yokoyama, Sakiko Tamagawa, Naoko Matsui"
+    ],
+    [
+      "NG Knight Ramune & 40 EX: Biku Biku Triangle Ai no Arashi Daisakusen",
+      null,
+      "ED",
+      "Yonshu no Jingi",
+      "Chisa Yokoyama・Sakiko Tamagawa・Naoko Matsui"
+    ],
+    [
+      "Ningyo no Mori",
+      null,
+      "ED",
+      "Mori wo Nukete ~Born to love you",
+      "Eri Fukatsu"
+    ],
+    [
+      "Ningyo no Mori",
+      null,
+      "IN",
+      "Aozora",
+      "Teiichi Futamura"
+    ],
+    [
+      "Omoide Poroporo",
+      null,
+      "ED",
+      "Ai wa Hana, Kimi wa Sono Tane",
+      "Harumi Miyako"
+    ],
+    [
+      "Omoide Poroporo",
+      null,
+      "IN",
+      "Omoide no Nagisa",
+      "The Wild Ones"
+    ],
+    [
+      "Omoide Poroporo",
+      null,
+      "IN",
+      "Poor Boy",
+      "Kazuo Kumakura"
+    ],
+    [
+      "Omoide Poroporo",
+      null,
+      "IN",
+      "Kokekokko no Uta",
+      "Arihiro Fujimura"
+    ],
+    [
+      "Omoide Poroporo",
+      null,
+      "IN",
+      "Hyokkori Hyoutanjima",
+      "Yoko Maekawa"
+    ],
+    [
+      "Omoide Poroporo",
+      null,
+      "IN",
+      "Tokyo Blues",
+      "Sachiko Nishida"
+    ],
+    [
+      "Omoide Poroporo",
+      null,
+      "IN",
+      "DILMANO, DILBERO",
+      "Bulgaria Kokuritsu Josei Gasshou-dan"
+    ],
+    [
+      "Omoide Poroporo",
+      null,
+      "IN",
+      "MALKA MOMA DVORI METE",
+      "Bulgaria Kokuritsu Josei Gasshou-dan"
+    ],
+    [
+      "Omoide Poroporo",
+      null,
+      "IN",
+      "STORNELLI",
+      "ITALIE ETERNELLE"
+    ],
+    [
+      "Omoide Poroporo",
+      null,
+      "IN",
+      "Sayonara wa Dance no Ato ni",
+      "Chieko Baisho"
+    ],
+    [
+      "Omoide Poroporo",
+      null,
+      "IN",
+      "Suki ni Natta Hito",
+      "Harumi Miyako"
+    ],
+    [
+      "Omoide Poroporo",
+      null,
+      "IN",
+      "TEREMTÉS",
+      "MÁRTA SEBESTYÉN MUZSIKAS"
+    ],
+    [
+      "Omoide Poroporo",
+      null,
+      "IN",
+      "FUVOM AZÉNEKEM",
+      "MÁRTA SEBESTYÉN MUZSIKAS"
+    ],
+    [
+      "Omoide Poroporo",
+      null,
+      "IN",
+      "HAJNALI NÓTA",
+      "MÁRTA SEBESTYÉN MUZSIKAS"
+    ],
+    [
+      "Otaku no Video",
+      null,
+      "OP",
+      "Tatakae! Otaking",
+      "Kouji Tsujitani"
+    ],
+    [
+      "Otaku no Video",
+      null,
+      "ED",
+      "Otaku no Mayoimichi",
+      "Toshiharu Sakurai & Kikuko Inoue"
+    ],
+    [
+      "Ozanari Dungeon: Kaze no Tou",
+      null,
+      "OP",
+      "Motto Be Myself",
+      "Hidemi Miura"
+    ],
+    [
+      "Ozanari Dungeon: Kaze no Tou",
+      null,
+      "ED",
+      "We are",
+      "Hidemi Miura"
+    ],
+    [
+      "Roujin Z",
+      null,
+      "ED",
+      "Hashire Jitensha",
+      "Mishio Ogawa"
+    ],
+    [
+      "Shakotan★Boogie",
+      null,
+      "ED",
+      "Visions of you~Natsu no Kakera",
+      "Noriyuki Asakura"
+    ],
+    [
+      "Shakotan★Boogie (EP 2)",
+      null,
+      "IN",
+      "French Kiss",
+      "Yukari Katou"
+    ],
+    [
+      "Shakotan★Boogie (EP 2)",
+      null,
+      "IN",
+      "Hold Me!",
+      "Yukari Katou"
+    ],
+    [
+      "Shakotan★Boogie (EP 2)",
+      null,
+      "IN",
+      "Remember",
+      "Noriyuki Asakura & GANG"
+    ],
+    [
+      "Shakotan★Boogie (EP 2)",
+      null,
+      "IN",
+      "Sailor Fuku wo Nugasanai de",
+      "Onyanko Club"
+    ],
+    [
+      "Shiawasette Naani",
+      null,
+      "OP",
+      "Shiawasette Naani",
+      "Tomogaki Kanawa"
+    ],
+    [
+      "Shiawasette Naani",
+      null,
+      "ED",
+      "Tenshi to Happy Catch",
+      "Tomogaki Kanawa"
+    ],
+    [
+      "Silent Möbius: The Motion Picture",
+      null,
+      "ED",
+      "Silent Möbius ~Sailing",
+      "Tokyo Shounen"
+    ],
+    [
+      "Silent Möbius: The Motion Picture",
+      null,
+      "IN",
+      "Sentou no Utage e",
+      "TOKYO PHILHARMONIC CHORUS"
+    ],
+    [
+      "Slow Step (EP 3)",
+      null,
+      "IN",
+      "Zensokuryoku no I Love You",
+      "Kappei Yamaguchi"
+    ],
+    [
+      "Slow Step (EP 4)",
+      null,
+      "IN",
+      "Kimi ga Kureta Rakugaki",
+      "Minami Takayama"
+    ],
+    [
+      "Sol Bianca (EP 2)",
+      null,
+      "ED",
+      "Shounen no Hitomi",
+      "ASAO"
+    ],
+    [
+      "Sore Ike! Anpanman: Dokin-chan no Dokidoki Calendar",
+      null,
+      "IN",
+      "Karen na Calendar Girl",
+      "Dreaming"
+    ],
+    [
+      "Sore Ike! Anpanman: Dokin-chan no Dokidoki Calendar",
+      null,
+      "IN",
+      "Anpanman Ekaki Uta '89",
+      "Keiko Toda & Dreaming"
+    ],
+    [
+      "Sore Ike! Anpanman: Dokin-chan no Dokidoki Calendar",
+      null,
+      "IN",
+      "Ikiteru Pan wo Tsukurou",
+      "Hiroshi Masuoka/Rei Sakuma"
+    ],
+    [
+      "Sore Ike! Anpanman: Tobe! Tobe! Chibigon",
+      null,
+      "IN",
+      "Tobe! Tobe! Chibigon",
+      "Dreaming"
+    ],
+    [
+      "Taabou no Ryuuguusei Daitanken",
+      null,
+      "ED",
+      "Uchuu Bouei-tai Taabou",
+      "Kazuyuki Komuro"
+    ],
+    [
+      "Tenkuu Senki Shurato: Sousei e no Antou",
+      null,
+      "OP",
+      "Keep Your Pure Love",
+      "SATOKO"
+    ],
+    [
+      "Tenkuu Senki Shurato: Sousei e no Antou",
+      null,
+      "ED",
+      "Glass no Shounen",
+      "SATOKO"
+    ],
+    [
+      "Urusei Yatsura Movie 6: Itsudatte My Darling",
+      null,
+      "ED",
+      "BIGIN THE Kirei",
+      "UL-SAYS [from T.P.D]"
+    ],
+    [
+      "Yajikita Gakuen Douchuuki (EP 2)",
+      null,
+      "ED",
+      "Blue Mint wo Sukoshi dake",
+      "Yuko Kawai"
+    ],
+    [
+      "Yoroiden Samurai Troopers Message (EP 5)",
+      null,
+      "IN",
+      "Hoshi no Lullaby",
+      "Kaori Honma"
+    ],
+    [
+      "Youjuu Kyoushitsu (EP 3)",
+      null,
+      "ED",
+      "",
+      ""
+    ],
+    [
+      "Yuukan Club (EP 1)",
+      null,
+      "ED",
+      "SHAKE DANCE",
+      "TOY BOYS"
+    ],
+    [
+      "Yuukan Club (EP 1)",
+      null,
+      "IN",
+      "PSYCHEDELIC BEAT",
+      "TOY BOYS"
+    ],
+    [
+      "Ziggy: Soreyuke! R&R Band",
+      null,
+      "OP",
+      "GOIN' CRAZY",
+      "ZIGGY"
+    ],
+    [
+      "Ziggy: Soreyuke! R&R Band",
+      null,
+      "ED",
+      "La Vie en Rose",
+      "ZIGGY"
+    ],
+    [
+      "Ziggy: Soreyuke! R&R Band",
+      null,
+      "IN",
+      "THE GHOST TOWN",
+      "ESSEX"
+    ],
+    [
+      "Ziggy: Soreyuke! R&R Band",
+      null,
+      "IN",
+      "I'M A LOSER",
+      "ZIGGY"
+    ],
+    [
+      "Ziggy: Soreyuke! R&R Band",
+      null,
+      "IN",
+      "LONG AND WINDING ROAD",
+      "ZIGGY"
+    ],
+    [
+      "Ziggy: Soreyuke! R&R Band",
+      null,
+      "IN",
+      "HOT LIPS",
+      "ZIGGY"
+    ]
+  ]
+}

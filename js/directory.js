@@ -9,12 +9,19 @@ $(document).ready(function() {
         return searchData[0].charAt(0).toUpperCase() === alphabetSearch;
     });
 
-    var table = $('#dataTable').DataTable({
-        data: JSON.parse($('#directorydata').text()),
+    var tableElement = $('#dataTable');
+    var table = tableElement.DataTable({
+        ajax: {
+            url: tableElement.data('source'),
+            dataSrc: ''
+        },
         columns: [{
             data: 'name',
             fnCreatedCell: function(nTd, sData, oData) {
-                $(nTd).html("<a href='../" + oData.address + "'>" + oData.name + "</a>");
+                var link = $('<a/>')
+                    .attr('href', '../' + oData.address)
+                    .text(oData.name);
+                $(nTd).empty().append(link);
             }
         }],
         language: {

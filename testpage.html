@@ -95,16 +95,8 @@ entry-title: Test Page
 
 <p><a href='https://docs.google.com/spreadsheets/d/1-J2nDswOsml_0oqfgn27G5eAFaPW-LB__VBo56WGmtA/' target='_blank'>Source</a><br />
 <script>
-var config = {
-    apiKey: "AIzaSyD01lwLfyYJZBa3zickc7h8V7vLpZVh1YQ",
-    databaseURL: "https://anison-charts.firebaseio.com/",
-};
-firebase.initializeApp(config);
-
 var dict = {'newAnime': 'table1', 'ongoingAnime': 'table2', 'movieSongs': 'table3', 'specialSongs': 'table4', 'insertSongs': 'table5'}
 var revDict = {'table1': 'newAnime', 'table2': 'ongoingAnime', 'table3': 'movieSongs', 'table4': 'specialSongs', 'table5': 'insertSongs'}
-
-reloadTable("{{ current_season }}", {{ season_year }}, '');
 
 var searchQuery = '';
 var sortingColumn = 0;
@@ -184,33 +176,69 @@ $(function() {
 });
 
 var obj
+var dataRequests = {};
+var dataDirectory = '{{ site.baseurl }}/data/';
+
+function loadDataFile(fileName, allowMissing) {
+    var url = dataDirectory + fileName;
+    if (!dataRequests[url]) {
+        dataRequests[url] = fetch(url).then(function(response) {
+            if (response.status == 404 && allowMissing) {
+                return null;
+            }
+            if (!response.ok) {
+                throw new Error('Failed to load ' + fileName + ': ' + response.status);
+            }
+            return response.json();
+        }).catch(function(error) {
+            delete dataRequests[url];
+            throw error;
+        });
+    }
+    return dataRequests[url];
+}
+
+function fullYear(year) {
+    var yearNumber = Number(year);
+    return yearNumber < 50 ? yearNumber + 2000 : yearNumber + 1900;
+}
+
+function yearFileName(year) {
+    return fullYear(year) + '.json';
+}
+
 function reloadTable(season, year, search) {
-    var database = firebase.database();
-    var url = '/season/' + season + ' ' + year;
-    if (season == 'Year') {
-        url = '/year/' + year;
-    }
-    if (search != '') {
-        url = '/fulldata/';
-    }
+    var fileName;
+    var isFullData = search != '' || year == 'All';
     if (year == 'All') {
-        url = '/fulldata/';
         search = 'SearchEverything';
     }
-    firebase.database().ref(url).once('value').then(function(snapshot) {
-        if(snapshot.exists()){
-            obj = JSON.parse(snapshot.val());
-            for(var key in dict) {
-                formatTable(obj[key], dict[key], search);
-            }
-        } else {
-            for(var key in dict) {
+    if (isFullData) {
+        fileName = 'full.json';
+    } else if (season == 'Year') {
+        fileName = yearFileName(year);
+    } else {
+        fileName = season.toLowerCase() + '-' + fullYear(year) + '.json';
+    }
+
+    loadDataFile(fileName, !isFullData).then(function(data) {
+        if (!data) {
+            for (var key in dict) {
                 $('.' + dict[key]).remove();
                 $('#' + dict[key]).hide();
             }
+            return;
         }
+        obj = data;
+        for (var key in dict) {
+            formatTable(obj[key], dict[key], search);
+        }
+    }).catch(function(error) {
+        console.error(error);
     });
 }
+
+reloadTable("{{ current_season }}", {{ season_year }}, '');
 
 function formatTable(fullData, tableName, search) {
     var showType = $("#showonly").children("option:selected").val();

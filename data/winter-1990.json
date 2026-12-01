@@ -1,0 +1,507 @@
+{
+  "newAnime": [
+    [
+      "Amusement Theater Batman",
+      1,
+      "OP",
+      "Criminal Fighter",
+      "THE PRIVATES"
+    ],
+    [
+      "Amusement Theater Batman",
+      1,
+      "ED",
+      "SHERRY",
+      "THE PRIVATES"
+    ],
+    [
+      "Chibi Maruko-chan",
+      1,
+      "OP",
+      "Yume Ippai",
+      "Yumiko Seki"
+    ],
+    [
+      "Chibi Maruko-chan",
+      1,
+      "ED",
+      "Odoru Ponpokorin",
+      "B.B.Queens"
+    ],
+    [
+      "Dragon Quest",
+      1,
+      "ED",
+      "Yume wo Shinjite",
+      "Hideaki Tokunaga"
+    ],
+    [
+      "Heisei Tensai Bakabon",
+      1,
+      "OP",
+      "Tarirariraan Rock 'n' Roll",
+      "Tatsuo Kamon"
+    ],
+    [
+      "Heisei Tensai Bakabon",
+      1,
+      "ED",
+      "Sono Hi wa Asa kara Yoru Datta",
+      "Tatsuo Kamon"
+    ],
+    [
+      "Kyattou Ninden Teyandee",
+      1,
+      "OP",
+      "Otto Dokkoi Nihonbare",
+      "Reina Yazawa"
+    ],
+    [
+      "Kyattou Ninden Teyandee",
+      1,
+      "ED",
+      "To be yourself",
+      "Reina Yazawa"
+    ],
+    [
+      "Ranma ½ Nettou-hen",
+      1,
+      "OP",
+      "Little★Date",
+      "ribbon"
+    ],
+    [
+      "Tsuruhime jaa!",
+      1,
+      "OP",
+      "Hachamecha Hime",
+      "Kamaitachi"
+    ],
+    [
+      "Tsuruhime jaa!",
+      1,
+      "ED",
+      "Henohenomoheji",
+      "Kamaitachi"
+    ],
+    [
+      "Watashi no Ashinaga Ojisan",
+      1,
+      "OP",
+      "Growing Up",
+      "Mitsuko Horie"
+    ],
+    [
+      "Watashi no Ashinaga Ojisan",
+      1,
+      "ED",
+      "Kimi no Kaze",
+      "Mitsuko Horie feat. SHINES"
+    ],
+    [
+      "Yuusha Exkaiser",
+      1,
+      "OP",
+      "Gatherway",
+      "Hidemi Miura"
+    ],
+    [
+      "Yuusha Exkaiser",
+      1,
+      "ED",
+      "Kore kara no Anata e",
+      "Hidemi Miura"
+    ]
+  ],
+  "ongoingAnime": [],
+  "specialSongs": [
+    [
+      "Idol Densetsu Eriko",
+      "51",
+      "ED",
+      "May be Dream",
+      "Eriko Tamura"
+    ],
+    [
+      "Kumo no You ni Kaze no You ni",
+      "1",
+      "ED",
+      "Kumo no You ni Kaze no You ni",
+      "Ryouko Sano"
+    ]
+  ],
+  "insertSongs": [],
+  "movieSongs": [
+    [
+      "Akuma-kun: Youkoso Akuma Land e!!",
+      null,
+      "ED",
+      "OH YES!",
+      "Koorogi '73, SHINES, WILD CATS"
+    ],
+    [
+      "Be-Bop Highschool",
+      "1",
+      "OP",
+      "BE A GOOD BOY (I AIN'T GONNA BE GOOD)",
+      "COOLS"
+    ],
+    [
+      "Be-Bop Highschool (EP 1)",
+      null,
+      "ED",
+      "THAT IS MY DESIRE",
+      "COOLS"
+    ],
+    [
+      "Be-Bop Highschool (EP 1)",
+      null,
+      "IN",
+      "Boku-tachi no Innocent",
+      "VOICE"
+    ],
+    [
+      "Bubblegum Crisis (EP 7)",
+      null,
+      "OP",
+      "Say Yes!",
+      "Maiko Hashimoto"
+    ],
+    [
+      "Bubblegum Crisis (EP 7)",
+      null,
+      "ED",
+      "Never The End",
+      "Maiko Hashimoto"
+    ],
+    [
+      "Carol",
+      null,
+      "ED",
+      "JUST ONE VICTORY",
+      "TM NETWORK"
+    ],
+    [
+      "Carol",
+      null,
+      "IN",
+      "Come On Everybody",
+      "TM NETWORK"
+    ],
+    [
+      "Carol",
+      null,
+      "IN",
+      "Carol (Carol's Theme II)",
+      "TM NETWORK"
+    ],
+    [
+      "Carol",
+      null,
+      "IN",
+      "Chase in Labyrinth",
+      "TM NETWORK"
+    ],
+    [
+      "Devilman: Youchou Sirene-hen",
+      null,
+      "IN",
+      "SHOW MUST GO ON!",
+      "Anthem"
+    ],
+    [
+      "Dirty Pair: Bouryaku no 005-bin",
+      null,
+      "IN",
+      "Jealous Eyes",
+      "Yoko Yamauchi"
+    ],
+    [
+      "Doraemon Movie 11: Nobita to Animal Planet",
+      null,
+      "ED",
+      "Ten made Todoke",
+      "Tetsuya Takeda"
+    ],
+    [
+      "Dragon Ball Z Movie 02: Kono Yo de Ichiban Tsuyoi Yatsu",
+      null,
+      "ED",
+      "I・KU・SA",
+      "Hironobu Kageyama"
+    ],
+    [
+      "Dragon Ball Z Movie 02: Kono Yo de Ichiban Tsuyoi Yatsu",
+      null,
+      "IN",
+      "Piccolo-san Daisuki♡",
+      "Masako Nozawa"
+    ],
+    [
+      "Eguchi Hisashi no Nantoka Narudesho!",
+      null,
+      "ED",
+      "Damatte Ore ni Tsuite Koi",
+      "Hitoshi Ueki"
+    ],
+    [
+      "Gdleen",
+      null,
+      "ED",
+      "IN MY ROOM",
+      "Hirofumi Banba"
+    ],
+    [
+      "Gosenzo-sama Banbanzai! (EP 6)",
+      null,
+      "ED",
+      "Toki no Banken",
+      "Tessyo Genda"
+    ],
+    [
+      "Hana no Asuka-gumi! 2: Lonely Cats Battle Royale",
+      null,
+      "ED",
+      "Hadashi de Dance",
+      "AKEMI"
+    ],
+    [
+      "Hana no Asuka-gumi! 2: Lonely Cats Battle Royale",
+      null,
+      "IN",
+      "Hiiragi",
+      "AKEMI"
+    ],
+    [
+      "Hidari no O'Clock!!",
+      null,
+      "OP",
+      "Ride On Heart",
+      "Norimasa Yamanaka"
+    ],
+    [
+      "Hidari no O'Clock!!",
+      null,
+      "ED",
+      "Good Luck & See You Again",
+      "Norimasa Yamanaka"
+    ],
+    [
+      "Kidou Senshi SD Gundam Mk-III (EP 1)",
+      null,
+      "ED",
+      "Tokyo Boogie Night",
+      "Chieko Honda & Megumi Hayashibara"
+    ],
+    [
+      "Kimama ni Idol",
+      null,
+      "ED",
+      "Yume ni Naritai",
+      "Geinou Idol-gumi"
+    ],
+    [
+      "Kimama ni Idol",
+      null,
+      "ED",
+      "Lucky Girl 'Ichido de Ii kara Atatte Mitai'",
+      "Toshitaro"
+    ],
+    [
+      "Kimama ni Idol",
+      null,
+      "ED",
+      "Chance For Me",
+      "Toshitaro"
+    ],
+    [
+      "Kimama ni Idol",
+      null,
+      "ED",
+      "Shaky Love",
+      "Toshitaro"
+    ],
+    [
+      "Kimama ni Idol",
+      null,
+      "IN",
+      "Kimama ni Idol",
+      "Geinou Idol-gumi"
+    ],
+    [
+      "Kimama ni Idol",
+      null,
+      "IN",
+      "Good Luck To You",
+      "Toshitaro"
+    ],
+    [
+      "Kimama ni Idol",
+      null,
+      "IN",
+      "Hypocrite",
+      "Toshitaro"
+    ],
+    [
+      "Mahoutsukai Sally (Movie)",
+      null,
+      "ED",
+      "Bara-iro no Toki",
+      "Hiroko Asakawa & SHINES"
+    ],
+    [
+      "Mahoutsukai Sally (Movie)",
+      null,
+      "IN",
+      "Wake up!",
+      "Hiroko Asakawa"
+    ],
+    [
+      "Mahoutsukai Sally (Movie)",
+      null,
+      "IN",
+      "Koi no Yokan",
+      "Hiroko Asakawa"
+    ],
+    [
+      "Noobow: Kieta Medal",
+      null,
+      "ED",
+      "Noobow no Theme",
+      "Tadashige Matsui"
+    ],
+    [
+      "Ojisan Kaizou Kouza",
+      null,
+      "OP",
+      "Alps no Salaryman",
+      "SHINE'S"
+    ],
+    [
+      "Ojisan Kaizou Kouza",
+      null,
+      "ED",
+      "OL Hakusho",
+      "SHINE'S"
+    ],
+    [
+      "Project Zeorymer (EP 4)",
+      null,
+      "ED",
+      "I LOVE YOU Aishiteru",
+      "Yukio Yamagata"
+    ],
+    [
+      "Satsujin Kippu wa Heart-iro",
+      null,
+      "ED",
+      "MAGICIAN ~in the midnight~",
+      "Takako Ohta"
+    ],
+    [
+      "Sol Bianca (EP 1)",
+      null,
+      "ED",
+      "Makenaide",
+      "NAO"
+    ],
+    [
+      "Super Real Mahjong: Miki Kasumi Shouko no Hajimemashite",
+      null,
+      "OP",
+      "Mune Ippai Seiippai",
+      "Yumiko Shibata"
+    ],
+    [
+      "Super Real Mahjong: Miki Kasumi Shouko no Hajimemashite",
+      null,
+      "ED",
+      "Sotsugyou ~GRADUATION~",
+      "Mayumi Shou, Yumiko Shibata, Yuriko Yamamoto"
+    ],
+    [
+      "Super Real Mahjong: Miki Kasumi Shouko no Hajimemashite",
+      null,
+      "IN",
+      "CALL YOUR NAME",
+      "Hiroshi Taguchi"
+    ],
+    [
+      "Super Real Mahjong: Miki Kasumi Shouko no Hajimemashite",
+      null,
+      "IN",
+      "Joyful Holy Night",
+      "Yuriko Yamamoto"
+    ],
+    [
+      "Tistou Midori no Oyayubi",
+      null,
+      "OP",
+      "Shiawase no Mitsu no Tobira",
+      "Kenji Iizawa"
+    ],
+    [
+      "Tistou Midori no Oyayubi",
+      null,
+      "ED",
+      "Shiawase no Mitsu no Tobira",
+      "Kenji Iizawa"
+    ],
+    [
+      "Tistou Midori no Oyayubi",
+      null,
+      "IN",
+      "Tsubame no 1/4",
+      "Mami Yamase"
+    ],
+    [
+      "Tistou Midori no Oyayubi",
+      null,
+      "IN",
+      "Boku no Gymnastique",
+      "Mami Yamase"
+    ],
+    [
+      "Toki-iro Kaima (EP 4)",
+      null,
+      "ED",
+      "Ayaka no Komoriuta",
+      "Wayu Suzumiya"
+    ],
+    [
+      "Toki-iro Kaima (EP 4)",
+      null,
+      "IN",
+      "Aoki Seija",
+      "Wayu Suzumiya & Kouichi Yamadera"
+    ],
+    [
+      "Umi Da! Funade Da! Nikoniko Pun",
+      null,
+      "OP",
+      "Niconico Pun",
+      "Kaneta Kimotsuki, Ryusei Nakao, Keiko Yokozawa"
+    ],
+    [
+      "Yaruki Manman (EP 2)",
+      null,
+      "ED",
+      "Otoko no Senjou",
+      "Kenichi Ogata & Bin Shimada"
+    ],
+    [
+      "Yaruki Manman (EP 2)",
+      null,
+      "IN",
+      "Tsukarete Iru Nara",
+      "Toyomaru"
+    ],
+    [
+      "Ys (EP 2)",
+      null,
+      "IN",
+      "Ruta no Uta",
+      "Kei Tomiyama"
+    ]
+  ]
+}
