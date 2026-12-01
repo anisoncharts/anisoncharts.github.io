@@ -1,0 +1,20 @@
+name: Purge data cache
+
+on:
+  deployment_status:
+
+jobs:
+  purge:
+    if: github.event.deployment_status.state == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Purge data files
+        env:
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          CF_ZONE_ID: ${{ secrets.CF_ZONE_ID }}
+        run: |
+          curl --fail-with-body --request POST \
+            "https://api.cloudflare.com/client/v4/zones/$CF_ZONE_ID/purge_cache" \
+            --header "Authorization: Bearer $CF_API_TOKEN" \
+            --header "Content-Type: application/json" \
+            --data '{"prefixes":["https://anisonpreviews.com/data/"]}'
