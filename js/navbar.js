@@ -1,3 +1,4 @@
+// Responsive navigation layout
 function fitTopNav() {
   var nav = document.getElementById("myTopnav");
   if (!nav) {
@@ -64,6 +65,7 @@ function fitTopNav() {
   });
 }
 
+// Navigation toggle and initialization
 function collapseTopNav() {
   var nav = document.getElementById("myTopnav");
   nav.classList.toggle("responsive");

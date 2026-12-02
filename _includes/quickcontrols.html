@@ -1,0 +1,63 @@
+<div class="quick-data-controls" data-directory="{{ site.baseurl }}/data/">
+  <div class="quick-data-grid">
+    <section class="quick-data-panel" aria-label="Browse by year and season">
+      <div class="quick-data-selects">
+        <label class="visually-hidden" for="season">Season</label>
+        <select id="season">
+          <option value="Year">Year</option>
+          {% for season in seasons %}
+            <option value="{{ season }}"
+              {% if season == current_season %}selected="selected"{% endif %}>
+              {{ season }}
+            </option>
+          {% endfor %}
+        </select>
+        <label class="visually-hidden" for="year">Year</label>
+        <select id="year">
+          {% for year in (1990..start_year) reversed %}
+            {% assign value = year | modulo: 100 %}
+            <option value="{{ value | prepend: '00' | slice: -2, 2 }}"
+              {% if value == season_year %}selected="selected"{% endif %}>
+              {{ year }}
+            </option>
+          {% endfor %}
+          <option value="All">All</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="quick-data-panel quick-search-panel" aria-label="Search all songs">
+      <form id="searchForm" role="search">
+        <label class="visually-hidden" for="searchBox">Search all songs</label>
+        <div class="quick-search-row">
+          <div class="quick-search-input">
+            <input type="search" placeholder="Search all songs" id="searchBox"
+              enterkeyhint="search" aria-describedby="siteSearchHint">
+            <span id="siteSearchHint" class="visually-hidden">Press Enter to search.</span>
+          </div>
+          <div class="quick-search-options-container">
+            <button type="button" id="siteSearchOptionsToggle" aria-label="Search fields"
+              aria-controls="siteSearchOptions" aria-expanded="false" title="Search fields">
+              <i class="fa fa-sliders" aria-hidden="true"></i>
+            </button>
+            <div id="siteSearchOptions" class="quick-search-options" hidden>
+              <fieldset>
+                <legend>Search fields</legend>
+                <label><input type="checkbox" id="searchAnime" checked> Anime name</label>
+                <label><input type="checkbox" id="searchTitle" checked> Song name</label>
+                <label><input type="checkbox" id="searchArtist" checked> Artist name</label>
+                <label><input type="checkbox" id="siteSearchExact"> Exact match</label>
+              </fieldset>
+            </div>
+          </div>
+          <span class="quick-loading-slot">
+            <span id="siteSearchLoading" role="status" hidden>
+              <i class="fa fa-spinner fa-spin" aria-hidden="true"></i>
+              <span class="visually-hidden">Loading data...</span>
+            </span>
+          </span>
+        </div>
+      </form>
+    </section>
+  </div>
+</div>

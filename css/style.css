@@ -1,4 +1,4 @@
-/* Main */
+/* Base layout */
 html {
   overflow-y: scroll;
 }
@@ -9,24 +9,371 @@ body {
   font-family: arial;
 }
 
+:root {
+	--content-max-width-base: 920px;
+	--table-max-width-base: var(--content-max-width-base);
+	--content-max-width: var(--content-max-width-base);
+	--table-max-width: var(--table-max-width-base);
+	--slider-accent-color: AccentColor;
+	--chart-anime-column-width: 32.3%;
+	--chart-anime-column-width-with-episode: 28.7%;
+	--chart-episode-column-width: 3.6%;
+	--chart-type-column-width: 33px;
+	--chart-artist-column-width: 30%;
+	--chart-song-column-width: 34.1%;
+	--chart-season-column-width: 100px;
+	--chart-year-column-width: 50px;
+}
+
 #content {
 	background: white;
 	width: 100%;
-	max-width: 920px;
+	max-width: var(--content-max-width, 920px);
   margin: auto;
 }
 
-/* Table */
+/* Page titles */
+.title {
+	display: flex;
+	align-items: center;
+}
+
+.title h1 {
+	display: block;
+	color: #000;
+	font-size: 21px;
+	font-weight: bold;
+	line-height: 1.3em;
+	margin: 0.67em 0;
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+
+.chart-title h1 {
+	margin-left: clamp(0px, calc(75px - 7.5vw), 10px);
+	margin-right: clamp(0px, calc(75px - 7.5vw), 10px);
+}
+
+.chart-title {
+	align-items: flex-start;
+	justify-content: space-between;
+}
+
+/* Quick controls */
+.quick-chart-title {
+	--quick-source-width: 396px;
+	--quick-browse-width: 188px;
+	--quick-year-width: 86px;
+	--quick-browse-min-width: 118px;
+	--quick-year-min-width: 65px;
+	display: grid;
+	grid-template-columns: minmax(0, var(--quick-source-start, calc(50% - 198px))) minmax(0, var(--quick-inline-source-width, var(--quick-source-width))) minmax(0, 1fr);
+	align-items: center;
+}
+
+@media screen and (max-width: 700px) {
+	.quick-chart-title {
+		--quick-source-width: 368px;
+		--quick-browse-width: 160px;
+		--quick-year-width: 72px;
+		--quick-browse-min-width: 104px;
+		--quick-year-min-width: 58px;
+	}
+}
+
+.quick-chart-title .quick-data-controls {
+	justify-self: center;
+}
+
+.quick-chart-title:not(.controls-stacked) .quick-data-grid {
+	flex-wrap: nowrap;
+}
+
+.quick-chart-title:not(.controls-stacked) .quick-search-panel {
+	flex: 1 1 0;
+	min-width: 48px;
+}
+
+.quick-chart-title:not(.controls-stacked) .quick-data-grid > .quick-data-panel:first-child {
+	min-width: var(--quick-browse-min-width);
+}
+
+.quick-chart-title:not(.controls-stacked) #year {
+	flex: 0 1 var(--quick-year-width);
+	min-width: var(--quick-year-min-width);
+}
+
+.quick-chart-title h1 {
+	justify-self: start;
+}
+
+.quick-chart-title .chart-controls {
+	align-self: start;
+	justify-self: end;
+}
+
+.quick-chart-title.controls-stacked {
+	grid-template-columns: minmax(0, 1fr) auto;
+	grid-template-areas: "source source" "title toolbar";
+	row-gap: 8px;
+	padding-top: 12px;
+}
+
+.quick-chart-title.controls-stacked h1 {
+	grid-area: title;
+}
+
+.quick-chart-title.controls-stacked .quick-data-controls {
+	grid-area: source;
+	width: var(--quick-source-width);
+	max-width: calc(100% - 48px);
+}
+
+.quick-chart-title.controls-stacked .quick-data-grid {
+	justify-content: center;
+}
+
+.quick-chart-title.controls-stacked .chart-controls {
+	grid-area: toolbar;
+}
+
+.quick-data-controls {
+	display: flex;
+	position: relative;
+	align-items: center;
+	width: 100%;
+	max-width: var(--quick-source-width);
+	min-width: 0;
+}
+
+.quick-data-grid {
+	display: flex;
+	flex: 1;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	gap: 8px;
+	min-width: 0;
+}
+
+.quick-data-panel {
+	flex: 0 1 200px;
+	min-width: 0;
+	color: #173c5c;
+}
+
+.quick-data-grid > .quick-data-panel:first-child {
+	flex-basis: var(--quick-browse-width);
+}
+
+.quick-search-panel {
+	flex: 1 1 156px;
+	min-width: 156px;
+	max-width: 200px;
+}
+
+.quick-data-selects {
+	display: flex;
+	gap: 8px;
+}
+
+.quick-data-selects select {
+	flex: 1;
+	min-width: 0;
+}
+
+.quick-data-selects #year {
+	flex: 0 0 var(--quick-year-width);
+}
+
+.quick-data-selects select,
+#searchBox {
+	box-sizing: border-box;
+	width: 100%;
+	height: 32px;
+	border: 1px solid #aebfcd;
+	border-radius: 5px;
+	background: #fff;
+	color: #173c5c;
+	font: inherit;
+}
+
+.quick-data-selects select {
+	display: block;
+	padding: 0 0 0 15px;
+	font-size: 14px;
+}
+
+@media screen and (max-width: 700px) {
+	.quick-data-selects select {
+		padding-left: 8px;
+	}
+}
+
+.quick-search-row {
+	display: flex;
+	position: relative;
+}
+
+#searchForm {
+	width: 100%;
+	min-width: 0;
+}
+
+.quick-search-input {
+	position: relative;
+	flex: 1;
+	min-width: 0;
+}
+
+#searchBox {
+	padding: 0 36px 0 10px;
+	font-size: 14px;
+}
+
+#searchBox::placeholder {
+	color: #647c90;
+}
+
+#searchBox::-webkit-search-cancel-button {
+	cursor: pointer;
+	transform: translateX(6px);
+}
+
+#searchBox:not(:placeholder-shown)::-webkit-search-cancel-button {
+	opacity: 1;
+	pointer-events: auto;
+}
+
+.quick-search-options-container {
+	position: absolute;
+	top: 2px;
+	right: 2px;
+}
+
+#siteSearchOptionsToggle {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 32px;
+	height: 28px;
+	padding: 0;
+	border: 0;
+	border-radius: 5px;
+	background: transparent;
+	color: #00468a;
+	font-size: 16px;
+	cursor: pointer;
+}
+
+.quick-loading-slot {
+	display: flex;
+	position: absolute;
+	top: 2px;
+	right: 2px;
+	width: 32px;
+	align-items: center;
+	justify-content: center;
+	height: 28px;
+	color: #00468a;
+	font-size: 14px;
+	pointer-events: none;
+}
+
+.quick-loading-slot [hidden] {
+	display: none;
+}
+
+.quick-search-row:has(#siteSearchLoading:not([hidden])) #siteSearchOptionsToggle i {
+	visibility: hidden;
+}
+
+#siteSearchOptionsToggle:hover,
+#siteSearchOptionsToggle[aria-expanded="true"] {
+	background: #eaf1f6;
+}
+
+.quick-data-controls :is(select, input, button):focus-visible {
+	outline: 2px solid #006cb8;
+	outline-offset: 2px;
+}
+
+.quick-search-options {
+	position: absolute;
+	top: calc(100% + 6px);
+	right: 0;
+	z-index: 4;
+	box-sizing: border-box;
+	min-width: 150px;
+	margin: 0;
+	padding: 10px 12px;
+	border: 1px solid #b7cddd;
+	border-radius: 6px;
+	background: #fff;
+	box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+}
+
+.quick-search-options[hidden] {
+	display: none;
+}
+
+.quick-search-options fieldset {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+.quick-search-options legend {
+	margin-bottom: 10px;
+	padding: 0;
+	font-size: 12px;
+	font-weight: bold;
+}
+
+.quick-search-options label {
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+	font-size: 13px;
+}
+
+.quick-search-options input {
+	margin: 0;
+	accent-color: #00468a;
+}
+
+#siteSearchStatus {
+	margin: 0 clamp(0px, calc(75px - 7.5vw), 10px) 20px;
+	padding: 10px 12px;
+	border: 1px solid #d5e1ea;
+	border-radius: 5px;
+	background: #f5f8fb;
+	color: #173c5c;
+	font-size: 14px;
+}
+
+/* Tables */
 table {
 	width: 100%;
-	max-width: 920px;
+	max-width: var(--table-max-width, 920px);
 	border: 0 !important;
 	line-height: 1.5em;
 	font-size: 13px;
 	text-align: left;
 	color: #00468A;
 	border-collapse: collapse;
-  margin: 20px 0px;
+  margin: 20px auto;
+}
+
+#tableContainer > table {
+	margin: 0 auto 20px;
+}
+
+#content > .title + table {
+	margin-top: 0;
 }
 
 thead tr {
@@ -47,6 +394,7 @@ td:last-of-type, th:last-of-type {
 	border-right: 0px solid #fff;
 }
 
+/* Table sorting */
 .table-sort {
 	background: transparent;
 	border: 0;
@@ -64,16 +412,17 @@ td:last-of-type, th:last-of-type {
 	width: auto;
 }
 
+th[data-column="year"] .table-sort {
+	box-sizing: border-box;
+	padding: 0 16px 0 4px;
+}
+
 .table-sort-icon {
 	opacity: 0.45;
 	position: absolute;
 	right: 6px;
 	top: 50%;
 	transform: translateY(-50%);
-}
-
-.table-sort.is-sorted .table-sort-icon {
-	opacity: 0.9;
 }
 
 .table-sort:focus {
@@ -85,30 +434,34 @@ td:last-of-type, th:last-of-type {
 	outline-offset: -2px;
 }
 
-tbody:nth-of-type(even) {
-	background-color: #e0e1e2;
-}
-
-tbody:nth-of-type(odd) {
+/* Table rows and legacy columns */
+table > tbody {
 	background-color: #f5f6f6;
 }
 
-td:nth-of-type(1) {
+table.alternate-rows > tbody:nth-of-type(even) {
+	background-color: #e0e1e2;
+}
+
+td:nth-of-type(1):not([data-column]) {
 	font-weight: bold;
 	padding: 3px 5px !important;
 }
 
-td:nth-of-type(2){
+td:nth-of-type(2):not([data-column]) {
 	text-align: center;
 	padding: 0;
 	height: 23px;
 }
 
-td:nth-of-type(3), td:nth-of-type(4), td:nth-of-type(5) {
+td:nth-of-type(3):not([data-column]),
+td:nth-of-type(4):not([data-column]),
+td:nth-of-type(5):not([data-column]) {
 	padding: 0 3px;
 }
 
-thead td:nth-of-type(2), thead th:nth-of-type(2) {
+thead td:nth-of-type(2):not([data-column]),
+thead th:nth-of-type(2):not([data-column]) {
 	padding: 0;
 }
 
@@ -116,39 +469,131 @@ thead td:nth-of-type(2), thead th:nth-of-type(2) {
 	display: none;
 }
 
-td:nth-of-type(1) {
-	width: 32.3%;
+td:nth-of-type(1):not([data-column]) {
+	width: var(--chart-anime-column-width);
 }
 
-td:nth-of-type(2) {
-	width: 33px;
+td:nth-of-type(2):not([data-column]) {
+	width: var(--chart-type-column-width);
 }
 
-td:nth-of-type(3) {
-	width: 30%;
+td:nth-of-type(3):not([data-column]) {
+	width: var(--chart-artist-column-width);
 }
 
-/* Table 4 & 5 with 5 columns */
-table.normal td:nth-of-type(1) {
-	width: 28.7%;
+/* Legacy tables 4 and 5 */
+table.normal td:nth-of-type(1):not([data-column]) {
+	width: var(--chart-anime-column-width-with-episode);
 }
 
-table.normal td:nth-of-type(2) {
-	width: 3.6%;
+table.normal td:nth-of-type(2):not([data-column]) {
+	width: var(--chart-episode-column-width);
 	font-weight: bold;
 }
 
-table.normal td:nth-of-type(3) {
+table.normal td:nth-of-type(3):not([data-column]) {
 	text-align: center;
-	width: 33px;
+	width: var(--chart-type-column-width);
 	padding: 0;
 }
 
-table.normal td:nth-of-type(4) {
-	width: 30%;
+table.normal td:nth-of-type(4):not([data-column]) {
+	width: var(--chart-artist-column-width);
 }
 
-/* Type Color */
+/* Dynamic chart columns */
+td[data-column="anime"] {
+	font-weight: bold;
+	padding: 3px 5px !important;
+	width: var(--anime-column-width, var(--chart-anime-column-width));
+}
+
+table.normal td[data-column="anime"] {
+	width: var(--anime-column-width, var(--chart-anime-column-width-with-episode));
+}
+
+td[data-column="animeEpisodeType"] {
+	font-weight: bold;
+	padding: 3px 5px !important;
+	width: calc(
+		var(--anime-column-width, var(--chart-anime-column-width)) +
+		var(--chart-type-column-width)
+	);
+}
+
+table.normal td[data-column="animeEpisodeType"],
+#table4 td[data-column="animeEpisodeType"],
+#table5 td[data-column="animeEpisodeType"] {
+	width: calc(
+		var(--anime-column-width, var(--chart-anime-column-width-with-episode)) +
+		var(--chart-episode-column-width) +
+		var(--chart-type-column-width)
+	);
+}
+
+td[data-column="episode"] {
+	font-weight: bold;
+	text-align: center;
+	padding: 0;
+	height: 23px;
+	width: var(--chart-episode-column-width);
+}
+
+td[data-column="type"] {
+	text-align: center;
+	padding: 0;
+	height: 23px;
+	width: var(--chart-type-column-width);
+}
+
+td[data-column="artist"] {
+	padding: 0 3px;
+	width: var(--artist-column-width, var(--chart-artist-column-width));
+}
+
+td[data-column="season"],
+th[data-column="season"] {
+	box-sizing: border-box;
+	width: var(--chart-season-column-width);
+}
+
+td[data-column="season"] {
+	padding: 0 3px;
+}
+
+td[data-column="year"],
+th[data-column="year"] {
+	box-sizing: border-box;
+	width: var(--chart-year-column-width);
+}
+
+td[data-column="year"] {
+	text-align: center;
+	padding: 0 3px;
+}
+
+td[data-column="song"] {
+	padding: 0 3px;
+	width: var(--song-column-width, var(--chart-song-column-width));
+}
+
+td[data-column="songArtist"] {
+	padding: 0 3px;
+	width: calc(
+		var(--artist-column-width, var(--chart-artist-column-width)) +
+		var(--song-column-width, var(--chart-song-column-width))
+	);
+}
+
+td.simple-song-artist {
+	text-align: center;
+}
+
+td.emptytd[data-column] {
+	padding: 0 !important;
+}
+
+/* Song type colors */
 
 .OP {
 	background-color: #f26522;
@@ -177,58 +622,251 @@ table.normal td:nth-of-type(4) {
 	border-radius: 3px;
 }
 
-/* Title */
-.title h1 {
-    display: inline-block;
-	color: #000;
-	font-size: 21px;
+/* Chart filters and settings */
+.chart-controls {
+	position: relative;
+	display: flex;
+	flex: 0 0 auto;
+	justify-content: flex-end;
+	margin: 18px 0 0;
+	min-height: 34px;
+	z-index: 2;
+}
+
+.chart-control-buttons {
+	display: flex;
+	align-items: center;
+	gap: 0;
+}
+
+.chart-control-toggle {
+	background: #fff;
+	border: 0;
+	border-radius: 4px;
+	color: #00468a;
+	cursor: pointer;
+	font-size: 17px;
+	height: 32px;
+	width: 36px;
+}
+
+.chart-control-toggle:hover,
+.chart-control-toggle[aria-expanded="true"] {
+	background: #e0e1e2;
+	color: #00468a;
+}
+
+.chart-popover[hidden],
+.chart-popover label[hidden],
+#defaultExactMatchControl[hidden],
+#filterExactMatchControl[hidden],
+#typeFilters[hidden],
+#columnSettings[hidden],
+#combineColumnSettings[hidden],
+#yearRangeFilter[hidden],
+#seasonFilters[hidden],
+#sectionFilters[hidden] {
+	display: none;
+}
+
+.chart-popover {
+	position: absolute;
+	top: 100%;
+	right: 0;
+	z-index: 5;
+	box-sizing: border-box;
+	width: 360px;
+	min-width: 300px;
+	max-width: min(420px, 94vw);
+	padding: 12px;
+	background: #fff;
+	border: 1px solid #d5d9de;
+	border-radius: 6px;
+	box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+	color: #222;
+	text-align: left;
+}
+
+.chart-popover.is-width-adjusting {
+	position: fixed;
+	top: var(--pinned-top);
+	right: auto;
+	left: var(--pinned-left);
+}
+
+.chart-popover fieldset {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 14px;
+	box-sizing: border-box;
+	margin: 0 0 12px;
+	padding: 8px;
+	border: 1px solid #d5d9de;
+}
+
+.chart-popover select {
+	box-sizing: border-box;
+	min-width: 0;
+	height: 30px;
+	padding: 1px 6px;
+	border: 1px solid #aebfcd;
+	border-radius: 5px;
+}
+
+#tableSearch {
+	box-sizing: border-box;
+	width: 100%;
+	height: 30px;
+	padding: 0 10px;
+	border: 1px solid #aebfcd;
+	border-radius: 5px;
+}
+
+.chart-setting-row {
+	display: flex !important;
+	flex: 1 1 100%;
+	align-items: center;
+	justify-content: flex-start;
+	gap: 12px !important;
+	margin: 0 !important;
+}
+
+.default-sort-row {
+	gap: 8px !important;
+}
+
+.default-sort-row label {
+	flex: 0 0 auto;
+	margin: 0;
+}
+
+.chart-setting-row select {
+	flex: 0 0 auto;
+	width: auto;
+	max-width: 100%;
+}
+
+.chart-popover fieldset:last-child {
+	margin-bottom: 0;
+}
+
+.chart-popover legend {
 	font-weight: bold;
-	line-height: 1.3em;
-	margin-bottom: -200px;
+	padding: 0 4px;
 }
 
-.title span {
-    float: right;
-    padding-top: 20px;
-    cursor: pointer;
+.chart-popover label {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	margin: 2px 6px 2px 0;
 }
 
-.check {
-    cursor: pointer;
-    display: inline-block;
-    margin: 0px 5px;
+.chart-popover input[type="range"] {
+	box-sizing: border-box;
+	width: 100%;
+	max-width: none;
 }
 
-.box {
-    display: inline-block;
-    margin: 0px 5px;
+#maxTableWidth {
+	accent-color: var(--slider-accent-color);
 }
 
-.filters {
-    margin-top: 14px;
-    display: block;
-    border-radius: 25px;
-    padding: 3px 0px;
-    text-align: center;
+/* Year range slider */
+.year-range-slider {
+	position: relative;
+	flex: 1 1 100%;
+	height: 28px;
+	margin: 2px 8px 0;
+	touch-action: none;
 }
 
-/* Margin for main elements on small screens */
-.title,
-.filters,
+.year-range-track {
+	position: absolute;
+	top: 50%;
+	right: 0;
+	left: 0;
+	height: 4px;
+	border-radius: 2px;
+	background: linear-gradient(
+		to right,
+		#d5d9de var(--range-start, 0%),
+		var(--slider-accent-color) var(--range-start, 0%),
+		var(--slider-accent-color) var(--range-end, 100%),
+		#d5d9de var(--range-end, 100%)
+	);
+	transform: translateY(-50%);
+	pointer-events: none;
+}
+
+.year-range-slider input[type="range"] {
+	position: absolute;
+	top: 0;
+	left: 0;
+	height: 28px;
+	margin: 0;
+	padding: 0;
+	background: transparent;
+	pointer-events: none;
+	-webkit-appearance: none;
+	appearance: none;
+}
+
+.year-range-slider input[type="range"]::-webkit-slider-runnable-track {
+	height: 4px;
+	background: transparent;
+}
+
+.year-range-slider input[type="range"]::-moz-range-track {
+	height: 4px;
+	background: transparent;
+}
+
+.year-range-slider input[type="range"]::-webkit-slider-thumb {
+	width: 16px;
+	height: 16px;
+	margin-top: -6px;
+	border: 2px solid #fff;
+	border-radius: 50%;
+	background: var(--slider-accent-color);
+	box-shadow: 0 0 0 1px var(--slider-accent-color);
+	cursor: pointer;
+	pointer-events: auto;
+	-webkit-appearance: none;
+}
+
+.year-range-slider input[type="range"]::-moz-range-thumb {
+	width: 12px;
+	height: 12px;
+	border: 2px solid #fff;
+	border-radius: 50%;
+	background: var(--slider-accent-color);
+	box-shadow: 0 0 0 1px var(--slider-accent-color);
+	cursor: pointer;
+	pointer-events: auto;
+}
+
+/* Accessibility */
+.visually-hidden {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+/* Responsive content spacing */
+.title:not(.chart-title),
 #tableContainer > p {
     margin-left: clamp(0px, calc(75px - 7.5vw), 10px);
     margin-right: clamp(0px, calc(75px - 7.5vw), 10px);
 }
 
-select {
-    min-width: 50px;
-}
-
-.filters label:nth-of-type(3) { /* gap after select boxes */
-    margin-left: 36px;
-}
-
-/* Seasonals Table */
+/* Seasons table */
 #seasonTable td:nth-of-type(1) {
     width: 10%;
     text-align: center;
@@ -240,7 +878,7 @@ select {
     padding: 3.5px 0px;
 }
 
-/* Navbar */
+/* Navigation */
 .topnav {
   position: relative;
   background-color: #00274C;
@@ -254,7 +892,6 @@ select {
   margin: auto;
 }
 
-/* Style the links inside the navigation bar */
 .topnav a {
   display: block;
   color: #fff;
@@ -266,7 +903,6 @@ select {
   font-size: 13px;
 }
 
-/* Change the color of links on hover */
 .topnav a:hover,
 .topnav a:focus-visible {
   background-color: #00386E;
@@ -316,7 +952,6 @@ select {
   justify-content: flex-end;
 }
 
-/* Hide the link that should open and close the topnav on small screens */
 .topnav .icon {
   display: none;
 }

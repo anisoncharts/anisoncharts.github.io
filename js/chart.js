@@ -1,34 +1,731 @@
+// Chart filter logic
+var ChartFilters = (function () {
+    var typeOptions = ["OP", "ED", "TM", "IN"];
+    var sectionOptions = [
+        "newAnime",
+        "ongoingAnime",
+        "movieSongs",
+        "specialSongs",
+        "insertSongs"
+    ];
+    var columnOrder = ["anime", "episode", "type", "artist", "song", "season", "year"];
+    var seasonGroups = [
+        { key: "winter", label: "Winter", codes: [1, 5] },
+        { key: "spring", label: "Spring", codes: [2] },
+        { key: "summer", label: "Summer", codes: [3] },
+        { key: "fall", label: "Fall", codes: [4] }
+    ];
+    var seasonKeys = ["winter", "spring", "summer", "fall", "unknown"];
+    // Saved settings and table widths
+    function validSort(value) {
+        return [
+            "anime",
+            "episode",
+            "type",
+            "artist",
+            "song",
+            "season",
+            "year",
+            "songArtist"
+        ].indexOf(value) >= 0;
+    }
+
+    function loadSettings(storage, tableWidthBase) {
+        storage = storage || {};
+        var storedColumns = storage.visibleColumns;
+        var columns = null;
+        if (storedColumns) {
+            try {
+                var parsedColumns = JSON.parse(storedColumns);
+                if (Array.isArray(parsedColumns)) {
+                    columns = {
+                        visible: columnOrder.filter(function (column) {
+                            return column !== "episode" &&
+                                parsedColumns.indexOf(column) >= 0;
+                        }),
+                        episode: parsedColumns.indexOf("episode") >= 0
+                    };
+                } else if (parsedColumns && Array.isArray(parsedColumns.visible)) {
+                    columns = {
+                        visible: columnOrder.filter(function (column) {
+                            return column !== "episode" &&
+                                parsedColumns.visible.indexOf(column) >= 0;
+                        }),
+                        episode: parsedColumns.episode === null ? null :
+                            parsedColumns.episode === true
+                    };
+                }
+            } catch (error) {
+                if (typeof console !== "undefined" && console.error) {
+                    console.error("Ignoring invalid saved table columns.", error);
+                }
+                columns = null;
+            }
+        }
+
+        var sortColumn = validSort(storage.defaultSortColumn) ?
+            storage.defaultSortColumn : "anime";
+        var sortDirection = storage.defaultSortDirection === "desc" ? "desc" : "asc";
+        return {
+            style: storage.displayType === "simple" ? "simple" : "normal",
+            alternateRows: storage.alternateRows !== "false",
+            exactMatch: storage.exactMatch === "true",
+            combineAnimeEpisodeType: storage.combineAnimeEpisodeType === "true",
+            combineSongArtist: storage.combineSongArtist === "true",
+            columns: columns,
+            defaultSort: {
+                column: sortColumn,
+                direction: sortDirection
+            },
+            seasons: null,
+            explicitlyUncheckedSeasons: [],
+            yearRange: null,
+            maxTableWidth: normalizeTableWidth(storage.maxTableWidth, tableWidthBase)
+        };
+    }
+
+    function normalizeTableWidth(value, tableWidthBase) {
+        if (!isFinite(tableWidthBase) || tableWidthBase <= 0) {
+            throw new Error("Invalid base table width: " + tableWidthBase);
+        }
+        var tableWidthMin = tableWidthBase * 0.5;
+        var tableWidthMax = tableWidthBase * 2;
+        var tableWidthStep = tableWidthBase * 0.05;
+        var width = Number(value);
+        if (!isFinite(width)) {
+            return tableWidthBase;
+        }
+        if (width < tableWidthMin) {
+            width = Math.max(50, Math.min(200, width)) * tableWidthBase / 100;
+        }
+        width = Math.max(tableWidthMin, Math.min(tableWidthMax, width));
+        return tableWidthMin +
+            Math.round((width - tableWidthMin) / tableWidthStep) * tableWidthStep;
+    }
+
+    function getTableWidthFromPercent(value, tableWidthBase) {
+        var percent = Number(value);
+        return isFinite(percent) ?
+            normalizeTableWidth(percent * tableWidthBase / 100, tableWidthBase) :
+            normalizeTableWidth(tableWidthBase, tableWidthBase);
+    }
+
+    function getTableWidthPercent(value, tableWidthBase) {
+        return Math.round(normalizeTableWidth(value, tableWidthBase) * 100 / tableWidthBase);
+    }
+
+    function saveSetting(storage, key, value) {
+        storage[key] = value;
+    }
+
+    // Data and date metadata
+    function collectRows(dataBySection) {
+        var rows = [];
+        Object.keys(dataBySection || {}).forEach(function (section) {
+            if (Array.isArray(dataBySection[section])) {
+                rows = rows.concat(dataBySection[section]);
+            }
+        });
+        return rows;
+    }
+
+    function hasSeasonMetadata(rows) {
+        return (rows || []).some(function (row) {
+            return seasonCode(row) !== null;
+        });
+    }
+
+    function hasYearMetadata(rows) {
+        return (rows || []).some(function (row) {
+            return getYearValue(row) !== null;
+        });
+    }
+
+    function normalizeYear(value) {
+        if (value == null || !/^\d{2,4}$/.test(String(value).trim())) {
+            return null;
+        }
+        var text = String(value).trim();
+        var year = Number(text);
+        if (text.length === 2) {
+            year += year < 50 ? 2000 : 1900;
+        }
+        return year;
+    }
+
+    function getYearRange(rows) {
+        var years = [];
+        (rows || []).forEach(function (row) {
+            var year = getYearValue(row);
+            if (year !== null) {
+                years.push(year);
+            }
+        });
+        if (years.length === 0) {
+            return null;
+        }
+        return {
+            min: Math.min.apply(Math, years),
+            max: Math.max.apply(Math, years)
+        };
+    }
+
+    function getYearValue(row) {
+        return Array.isArray(row) && row.length > 5 ? normalizeYear(row[5]) : null;
+    }
+
+    function getSeasonValue(row) {
+        var code = seasonCode(row);
+        if (code === 6) {
+            return "Unknown";
+        }
+        var year = getYearValue(row);
+        if (year === null || code === null) {
+            return null;
+        }
+        if (code === 5) {
+            return "Winter " + (year + 1);
+        }
+        var season = seasonGroups.filter(function (item) {
+            return item.codes.indexOf(code) >= 0;
+        })[0];
+        return season ? season.label + " " + year : null;
+    }
+
+    function getSeasonSortValue(row) {
+        var code = seasonCode(row);
+        var year = getYearValue(row);
+        if (code === null || code === 6 || year === null) {
+            return null;
+        }
+        return code === 5 ? (year + 1) * 10 + 1 : year * 10 + code;
+    }
+
+    function isYearRangeLocked(range) {
+        return !range || range.min === range.max;
+    }
+
+    function getYearRangeLabel(range) {
+        return range.min === range.max ? String(range.min) :
+            range.min + " - " + range.max;
+    }
+
+    function isYearRangeCollapsed(range) {
+        return range.min === range.max;
+    }
+
+    function getOverlappingYearHandle(range, direction) {
+        if (!isYearRangeCollapsed(range) || range.fullMin === range.fullMax || !direction) {
+            return null;
+        }
+        return direction < 0 ? "min" : "max";
+    }
+
+    function updateYearRangeHandle(range, handle, value) {
+        if (handle !== "min" && handle !== "max") {
+            throw new Error("Unsupported year range handle: " + handle);
+        }
+
+        var boundedValue = Math.max(
+            range.fullMin,
+            Math.min(range.fullMax, Math.round(Number(value)))
+        );
+        if (handle === "min") {
+            return {
+                min: Math.min(boundedValue, range.max),
+                max: range.max,
+                fullMin: range.fullMin,
+                fullMax: range.fullMax
+            };
+        }
+        return {
+            min: range.min,
+            max: Math.max(boundedValue, range.min),
+            fullMin: range.fullMin,
+            fullMax: range.fullMax
+        };
+    }
+
+    function getYearRangeTrack(range) {
+        var span = range.fullMax - range.fullMin;
+        if (span <= 0) {
+            return { start: 0, end: 100 };
+        }
+        return {
+            start: ((range.min - range.fullMin) / span) * 100,
+            end: ((range.max - range.fullMin) / span) * 100
+        };
+    }
+
+    function getYearRangeForPage(pageRange, savedRange) {
+        if (!pageRange) {
+            return null;
+        }
+        if (!savedRange) {
+            return {
+                min: pageRange.min,
+                max: pageRange.max,
+                fullMin: pageRange.min,
+                fullMax: pageRange.max
+            };
+        }
+
+        var min = Math.max(pageRange.min, savedRange.min);
+        var max = Math.min(pageRange.max, savedRange.max);
+        if (min > max) {
+            min = max = savedRange.max < pageRange.min ? pageRange.min : pageRange.max;
+        }
+        return {
+            min: min,
+            max: max,
+            fullMin: pageRange.min,
+            fullMax: pageRange.max
+        };
+    }
+
+    // Season options
+    function seasonCode(row) {
+        var code = Array.isArray(row) && row.length > 6 ? Number(row[6]) : NaN;
+        return [1, 2, 3, 4, 5, 6].indexOf(code) >= 0 ? code : null;
+    }
+
+    function getSeasonKey(row) {
+        var code = seasonCode(row);
+        if (code === 6) {
+            return "unknown";
+        }
+        var season = seasonGroups.filter(function (item) {
+            return item.codes.indexOf(code) >= 0;
+        })[0];
+        return season ? season.key : null;
+    }
+
+    function getSeasonOptions(rows) {
+        var codes = (rows || []).map(seasonCode);
+        var options = seasonGroups.map(function (season) {
+            var available = season.codes.some(function (code) {
+                return codes.indexOf(code) >= 0;
+            });
+            return {
+                key: season.key,
+                label: season.label,
+                codes: season.codes.slice(),
+                disabled: !available,
+                checked: available
+            };
+        });
+        if (codes.indexOf(6) >= 0) {
+            options.push({
+                key: "unknown",
+                label: "Unknown",
+                codes: [6],
+                disabled: false,
+                checked: true
+            });
+        }
+        return options;
+    }
+
+    function getSeasonSelection(options, savedSelection) {
+        if (Array.isArray(savedSelection)) {
+            return seasonKeys.filter(function (season) {
+                return savedSelection.indexOf(season) >= 0;
+            });
+        }
+        return options.filter(function (season) {
+            return season.checked;
+        }).map(function (season) {
+            return season.key;
+        });
+    }
+
+    // Column selection and sizing
+    function getDefaultColumns(tableName) {
+        var defaults = ["anime", "type", "artist", "song"];
+        if (supportsEpisodeColumn(tableName)) {
+            defaults.splice(1, 0, "episode");
+        }
+        return defaults;
+    }
+
+    function supportsEpisodeColumn(tableName) {
+        return tableName === "table4" || tableName === "table5";
+    }
+
+    function getVisibleColumns(tableName, savedColumns, availableColumns) {
+        availableColumns = availableColumns || columnOrder;
+        function isAvailable(column) {
+            return availableColumns.indexOf(column) >= 0;
+        }
+        if (Array.isArray(savedColumns)) {
+            return columnOrder.filter(function (column) {
+                return (column !== "episode" || supportsEpisodeColumn(tableName)) &&
+                    isAvailable(column) &&
+                    savedColumns.indexOf(column) >= 0;
+            });
+        }
+        if (savedColumns && Array.isArray(savedColumns.visible)) {
+            return columnOrder.filter(function (column) {
+                if (column === "episode" && !supportsEpisodeColumn(tableName)) {
+                    return false;
+                }
+                if (!isAvailable(column)) {
+                    return false;
+                }
+                if (column === "episode" && savedColumns.episode === null) {
+                    return getDefaultColumns(tableName).indexOf(column) >= 0;
+                }
+                return column === "episode" ?
+                    savedColumns.episode === true :
+                    savedColumns.visible.indexOf(column) >= 0;
+            });
+        }
+        return getDefaultColumns(tableName);
+    }
+
+    function getCombinedColumns(columns, combineAnimeEpisodeType, combineSongArtist) {
+        var combined = [];
+        columnOrder.forEach(function (column) {
+            if (combineAnimeEpisodeType && column === "anime") {
+                if (columns.indexOf("anime") >= 0) {
+                    combined.push("animeEpisodeType");
+                }
+                return;
+            }
+            if (
+                combineAnimeEpisodeType &&
+                (column === "episode" || column === "type")
+            ) {
+                return;
+            }
+            if (combineSongArtist && column === "artist") {
+                if (columns.indexOf("song") >= 0) {
+                    combined.push("songArtist");
+                }
+                return;
+            }
+            if (combineSongArtist && column === "song") {
+                return;
+            }
+            if (columns.indexOf(column) >= 0) {
+                combined.push(column);
+            }
+        });
+        return combined;
+    }
+
+    function shouldShowColumnSettings(style) {
+        return style === "normal";
+    }
+
+    function getColumnWidthScale(baseWidth, extraWidth) {
+        return baseWidth > 0 ?
+            Math.max(0, (baseWidth - extraWidth) / baseWidth) : 1;
+    }
+
+    function getColumnBaseWidths(tableName, columns, defaults) {
+        var hasEpisodeColumn = supportsEpisodeColumn(tableName) &&
+            columns.indexOf("episode") >= 0;
+        return {
+            anime: hasEpisodeColumn ? defaults.animeWithEpisode : defaults.anime,
+            artist: defaults.artist,
+            song: defaults.song
+        };
+    }
+
+    // Filter availability and matching
+    function supportsExactMatch(pathname) {
+        return /\/(anime|artist)\//i.test(pathname || "");
+    }
+
+    function getAvailableSections(dataBySection, filters) {
+        return sectionOptions.filter(function (section) {
+            return dataBySection &&
+                Array.isArray(dataBySection[section]) &&
+                dataBySection[section].length > 0 &&
+                (!filters || filterRows(dataBySection[section], filters).length > 0);
+        });
+    }
+
+    function getEnabledSections(dataBySection, selectedSections) {
+        selectedSections = selectedSections || [];
+        return getAvailableSections(dataBySection).filter(function (section) {
+            return selectedSections.indexOf(section) >= 0;
+        });
+    }
+
+    function getRowsForSections(dataBySection, selectedSections) {
+        var rows = [];
+        getEnabledSections(dataBySection, selectedSections).forEach(function (section) {
+            rows = rows.concat(dataBySection[section]);
+        });
+        return rows;
+    }
+
+    function getAvailableTypes(rows) {
+        return typeOptions.filter(function (type) {
+            return (rows || []).some(function (row) {
+                return row[2] === type;
+            });
+        });
+    }
+
+    function shouldShowFilterOption(available, checked, explicitlyUnchecked) {
+        return available || (!checked && explicitlyUnchecked);
+    }
+
+    function getFilteredYearRange(dataBySection, selectedSections, filters) {
+        filters = filters || {};
+        return getYearRange(filterRows(getRowsForSections(dataBySection, selectedSections), {
+            types: filters.types,
+            query: filters.query,
+            exactMatch: filters.exactMatch,
+            exactTitle: filters.exactTitle,
+            seasons: filters.seasons
+        }));
+    }
+
+    function matchesSearch(row, query) {
+        if (!query) {
+            return true;
+        }
+        var term = String(query).trim().toLowerCase();
+        if (!term) {
+            return true;
+        }
+        return [
+            row[0],
+            row[3],
+            row[4],
+            getSeasonValue(row),
+            getYearValue(row)
+        ].some(function (value) {
+            return value != null && String(value).toLowerCase().indexOf(term) >= 0;
+        });
+    }
+
+    function matchesSeason(row, selectedSeasons) {
+        if (selectedSeasons == null) {
+            return true;
+        }
+        var season = getSeasonKey(row);
+        if (season == null) {
+            return true;
+        }
+        return selectedSeasons.indexOf(season) >= 0;
+    }
+
+    function filterRows(rows, filters) {
+        filters = filters || {};
+        var selectedTypes = filters.types || typeOptions;
+        var allStandardTypes = typeOptions.every(function (type) {
+            return selectedTypes.indexOf(type) >= 0;
+        });
+        var range = filters.yearRange;
+
+        return (rows || []).filter(function (row) {
+            if (!allStandardTypes && selectedTypes.indexOf(row[2]) < 0) {
+                return false;
+            }
+
+            if (
+                filters.exactMatch &&
+                filters.exactTitle &&
+                row[0] !== filters.exactTitle &&
+                row[4] !== filters.exactTitle
+            ) {
+                return false;
+            }
+
+            if (!matchesSearch(row, filters.query)) {
+                return false;
+            }
+
+            if (range && row.length > 5) {
+                var year = normalizeYear(row[5]);
+                var isFullRange = year === null &&
+                    range.min === range.fullMin &&
+                    range.max === range.fullMax;
+                if (!isFullRange && (year === null || year < range.min || year > range.max)) {
+                    return false;
+                }
+            }
+
+            return matchesSeason(row, filters.seasons);
+        });
+    }
+
+    return {
+        columnOrder: columnOrder.slice(),
+        getDefaultColumns: getDefaultColumns,
+        getAvailableSections: getAvailableSections,
+        getEnabledSections: getEnabledSections,
+        getRowsForSections: getRowsForSections,
+        getAvailableTypes: getAvailableTypes,
+        shouldShowFilterOption: shouldShowFilterOption,
+        getFilteredYearRange: getFilteredYearRange,
+        hasSeasonMetadata: hasSeasonMetadata,
+        hasYearMetadata: hasYearMetadata,
+        getYearValue: getYearValue,
+        getSeasonValue: getSeasonValue,
+        getSeasonSortValue: getSeasonSortValue,
+        getOverlappingYearHandle: getOverlappingYearHandle,
+        isYearRangeCollapsed: isYearRangeCollapsed,
+        isYearRangeLocked: isYearRangeLocked,
+        getYearRangeLabel: getYearRangeLabel,
+        getSeasonOptions: getSeasonOptions,
+        getSeasonKey: getSeasonKey,
+        getSeasonSelection: getSeasonSelection,
+        getYearRangeForPage: getYearRangeForPage,
+        getVisibleColumns: getVisibleColumns,
+        getCombinedColumns: getCombinedColumns,
+        getColumnWidthScale: getColumnWidthScale,
+        getColumnBaseWidths: getColumnBaseWidths,
+        normalizeTableWidth: normalizeTableWidth,
+        getTableWidthFromPercent: getTableWidthFromPercent,
+        getTableWidthPercent: getTableWidthPercent,
+        getYearRange: getYearRange,
+        getYearRangeTrack: getYearRangeTrack,
+        loadSettings: loadSettings,
+        normalizeYear: normalizeYear,
+        collectRows: collectRows,
+        filterRows: filterRows,
+        saveSetting: saveSetting,
+        shouldShowColumnSettings: shouldShowColumnSettings,
+        supportsExactMatch: supportsExactMatch,
+        updateYearRangeHandle: updateYearRangeHandle,
+        sectionOptions: sectionOptions.slice(),
+        typeOptions: typeOptions.slice()
+    };
+})();
+
+if (typeof module !== "undefined" && module.exports) {
+    module.exports = ChartFilters;
+}
+
+// Chart page state
 var dict = {'newAnime': 'table1', 'ongoingAnime': 'table2', 'movieSongs': 'table3', 'specialSongs': 'table4', 'insertSongs': 'table5'}
 var revDict = {'table1': 'newAnime', 'table2': 'ongoingAnime', 'table3': 'movieSongs', 'table4': 'specialSongs', 'table5': 'insertSongs'}
 var tableSortStates;
+var filterSettings;
+var pageFilterData = {};
+var pageHasSeasonMetadata = false;
+var pageHasYearMetadata = false;
+var pageUnavailableColumns = [];
+var pageSeasonData = false;
+var pageYearFilterAvailable = false;
+var exactMatchAvailable = false;
+var pageExactMatch = false;
+var selectedColumns = null;
+var selectedSeasons = null;
+var currentYearRange = null;
+var searchQuery = '';
+var tableWidthBase;
 
+// Chart initialization and data updates
 window.onload=function() {
-	if (typeof(Storage) !== "undefined") {
-		var style = document.getElementById("displayType");
-		var exact = document.getElementById("exactMatch");
+    if ($(".data").length === 0) {
+        $(".chart-controls").hide();
+        return;
+    }
 
-		if (localStorage.displayType !== undefined && style.value) {
-			style.value = localStorage.displayType
-		}
+    pageSeasonData = $(".chart-title").attr("data-season-chart") === "true";
+    pageUnavailableColumns = pageSeasonData ? ["season", "year"] : [];
+    initializeChart(JSON.parse($(".data").text()));
+};
 
-		if (localStorage.exactMatch !== null && exact !== null) {
-			if (localStorage.exactMatch == 'true') {
-				exact.checked = true;
-			} else {
-				exact.checked = false;
-			}
-			$("#exactMatch").change();
-		} else {
-			reloadTable('');
-		}
-	} else {
-		reloadTable('');
-	}
-	$('#tableContainer').show();
+function initializeChart(data) {
+    pageFilterData = data;
+    initializeSectionFilters(pageFilterData);
+    var allRows = ChartFilters.collectRows(pageFilterData);
+    pageHasSeasonMetadata = ChartFilters.hasSeasonMetadata(allRows);
+    pageHasYearMetadata = ChartFilters.hasYearMetadata(allRows);
+    exactMatchAvailable = ChartFilters.supportsExactMatch(window.location.pathname);
+    var storage = typeof(Storage) !== "undefined" ? localStorage : {};
+    tableWidthBase = parseFloat(
+        getComputedStyle(document.documentElement).getPropertyValue("--content-max-width-base")
+    );
+    filterSettings = ChartFilters.loadSettings(storage, tableWidthBase);
+    tableSortStates = TableSort.createStates(TableSort.getPageDefaultSort(
+        filterSettings.defaultSort,
+        isColumnAvailable("year"),
+        isColumnAvailable("season")
+    ));
+    selectedColumns = filterSettings.columns;
+    syncCombinedColumnSelections(false);
+    pageExactMatch = filterSettings.exactMatch;
+    searchQuery = '';
+
+    $("#displayType").val(filterSettings.style);
+    $("#alternateRows").prop("checked", filterSettings.alternateRows);
+    $("#combineAnimeEpisodeType").prop("checked", filterSettings.combineAnimeEpisodeType);
+    $("#combineSongArtist").prop("checked", filterSettings.combineSongArtist);
+    $("#defaultSortColumn").val(filterSettings.defaultSort.column);
+    $("#defaultSortDirection").val(filterSettings.defaultSort.direction);
+    var tableWidthPercent = ChartFilters.getTableWidthPercent(
+        filterSettings.maxTableWidth, tableWidthBase
+    );
+    $("#maxTableWidth").val(tableWidthPercent);
+    $("#maxTableWidthValue").text(tableWidthPercent + "%");
+    $("#exactMatch").prop("checked", filterSettings.exactMatch);
+    $("#filterExactMatch").prop("checked", pageExactMatch);
+    $("#defaultExactMatchControl").prop("hidden", false);
+    $("#filterExactMatchControl").prop("hidden", !exactMatchAvailable);
+    updateColumnSettings();
+    updateTableWidth();
+    initializeYearFilters(allRows);
+    initializeSeasonFilters(allRows);
+
+    $(".chart-controls").show();
+    $("#tableContainer").show();
+    renderTables();
 }
 
-var searchQuery = '';
+function setChartData(data, unavailableColumns, seasonData) {
+    pageUnavailableColumns = unavailableColumns || [];
+    pageSeasonData = !!seasonData;
+    if (!filterSettings) {
+        initializeChart(data);
+        return;
+    }
 
+    pageFilterData = data;
+    var allRows = ChartFilters.collectRows(data);
+    pageHasSeasonMetadata = ChartFilters.hasSeasonMetadata(allRows);
+    pageHasYearMetadata = ChartFilters.hasYearMetadata(allRows);
+    Object.keys(tableSortStates).forEach(function (tableName) {
+        var state = tableSortStates[tableName];
+        if ((state.column === "year" || state.column === "season") &&
+            !isColumnAvailable(state.column)) {
+            tableSortStates[tableName] = TableSort.getPageDefaultSort(
+                filterSettings.defaultSort,
+                isColumnAvailable("year"),
+                isColumnAvailable("season")
+            );
+        }
+    });
+    initializeSectionFilters(data);
+    filterSettings.seasons = ChartFilters.getSeasonOptions(allRows)
+        .filter(function (season) {
+            return season.checked &&
+                filterSettings.explicitlyUncheckedSeasons.indexOf(season.key) < 0;
+        })
+        .map(function (season) {
+            return season.key;
+        });
+    updateColumnSettings();
+    initializeYearFilters(allRows);
+    if (currentYearRange && filterSettings.yearRange) {
+        filterSettings.yearRange =
+            currentYearRange.min === currentYearRange.fullMin &&
+            currentYearRange.max === currentYearRange.fullMax ? null :
+                { min: currentYearRange.min, max: currentYearRange.max };
+    }
+    initializeSeasonFilters(allRows);
+    renderTables();
+}
+
+// Table sorting controls
 $(document).on(
     "click",
     "#table1 .table-sort, #table2 .table-sort, #table3 .table-sort, #table4 .table-sort, #table5 .table-sort",
@@ -36,171 +733,740 @@ $(document).on(
         var tableName = $(this).closest("table").attr("id");
         var column = $(this).attr("data-sort-column");
         TableSort.updateState(tableSortStates, tableName, column);
-        formatTable(obj[revDict[tableName]], tableName, searchQuery);
+        renderTables();
     }
 );
 
-$(".show").change(function() {
-    if($(this).is(':checked') && ($('#' + dict[this.value] + " tr").length > 1)){
-        $('#' + dict[this.value]).show();
+// Filter and settings popovers
+$(document).on("click", ".chart-control-toggle", function () {
+    var popoverId = $(this).attr("aria-controls");
+    var popover = $("#" + popoverId);
+    var shouldOpen = popover.prop("hidden");
+
+    unpinSettingsPopover();
+    $(".chart-popover").prop("hidden", true);
+    $(".chart-control-toggle").attr("aria-expanded", "false");
+    if (shouldOpen) {
+        popover.prop("hidden", false);
+        $(this).attr("aria-expanded", "true");
+    }
+});
+
+$(document).on("click focusin", function (event) {
+    if ($(event.target).closest("#chartControls").length) {
+        return;
+    }
+
+    unpinSettingsPopover();
+    $("#filterPopover, #settingsPopover").prop("hidden", true);
+    $("#filterToggle, #settingsToggle").attr("aria-expanded", "false");
+});
+
+// Page filter controls
+$(document).on("change", ".type-filter, .section-filter", function () {
+    if (this.checked) {
+        delete this.dataset.explicitlyUnchecked;
     } else {
-        $('#' + dict[this.value]).hide();
+        this.dataset.explicitlyUnchecked = "true";
     }
+    renderTables();
 });
 
-$("#showonly").change(function() {
-    var showType = $("#showonly").children("option:selected").val();
-    for(var key in dict) {
-        formatTable(obj[key], dict[key], searchQuery)
-    }
+$(document).on("input", "#tableSearch", function () {
+    searchQuery = String($(this).val() || "");
+    renderTables();
 });
 
-$("#exactMatch").change(function() {
-	localStorage.exactMatch = $("#exactMatch").is(':checked');
-    if ($("#exactMatch").is(':checked') && (window.location.href.indexOf("anime") >= 0 || window.location.href.indexOf("artist") >= 0 )) {
-        searchQuery = $("h1").text();
-        reloadTable(searchQuery)
-    } else {
-        reloadTable('')
-    }
+$(document).on("change", "#filterExactMatch", function () {
+    pageExactMatch = $(this).is(":checked");
+    renderTables();
 });
 
-
-$("#displayType").change(function() {
-    var displayType = $(this).children("option:selected").val();
-	localStorage.displayType = displayType;
-    var selectedYear = $("#year").children("option:selected").val();
-    if (selectedYear == 'All') {
-        searchQuery = 'SearchEverything';
+$(document).on("input change", "#yearMin, #yearMax", function () {
+    var min = Number($("#yearMin").val());
+    var max = Number($("#yearMax").val());
+    if (this.id === "yearMin" && min > max) {
+        min = max;
+        $("#yearMin").val(min);
+    } else if (this.id === "yearMax" && max < min) {
+        max = min;
+        $("#yearMax").val(max);
     }
-    for(var key in dict) {
-        formatTable(obj[key], dict[key], searchQuery)
-    }
+    currentYearRange.min = min;
+    currentYearRange.max = max;
+    filterSettings.yearRange =
+        min === currentYearRange.fullMin && max === currentYearRange.fullMax ?
+            null : { min: min, max: max };
+    $("#yearRangeValue").text(min + " - " + max);
+    updateYearRangeTrack();
+    renderTables();
 });
 
-var obj;
-function reloadTable(search) {
-    if($(".data").length == 0) {
-        try {
-            $('.filter-button').hide();
-		} catch(err) {
+$(document).on("change", ".season-filter", function () {
+    var season = this.value;
+    var seasonIndex = selectedSeasons.indexOf(season);
+    var uncheckedIndex = filterSettings.explicitlyUncheckedSeasons.indexOf(season);
+    if (this.checked) {
+        if (seasonIndex < 0) {
+            selectedSeasons.push(season);
         }
-    } else {
-        var text = ($('.data').text());
-        obj = JSON.parse(text);
-        for(var key in dict) {
-            formatTable(obj[key], dict[key], search);
+        if (uncheckedIndex >= 0) {
+            filterSettings.explicitlyUncheckedSeasons.splice(uncheckedIndex, 1);
         }
+        delete this.dataset.explicitlyUnchecked;
+    } else {
+        if (seasonIndex >= 0) {
+            selectedSeasons.splice(seasonIndex, 1);
+        }
+        if (uncheckedIndex < 0) {
+            filterSettings.explicitlyUncheckedSeasons.push(season);
+        }
+        this.dataset.explicitlyUnchecked = "true";
+    }
+    filterSettings.seasons = selectedSeasons;
+    renderTables();
+});
+
+// Settings controls
+$(document).on("change", "#displayType", function () {
+    filterSettings.style = $(this).val();
+    saveSetting("displayType", filterSettings.style);
+    updateColumnSettings();
+    renderTables();
+});
+
+$(document).on("change", "#alternateRows", function () {
+    filterSettings.alternateRows = $(this).is(":checked");
+    saveSetting("alternateRows", String(filterSettings.alternateRows));
+    renderTables();
+});
+
+$(document).on("change", "#combineAnimeEpisodeType, #combineSongArtist", function () {
+    filterSettings[this.id] = $(this).is(":checked");
+    if (filterSettings[this.id]) {
+        syncCombinedColumnSelections(true);
+    }
+    saveSetting(this.id, String(filterSettings[this.id]));
+    updateColumnSettings();
+    renderTables();
+});
+
+$(document).on("change", "#exactMatch", function () {
+    filterSettings.exactMatch = $(this).is(":checked");
+    pageExactMatch = filterSettings.exactMatch;
+    $("#filterExactMatch").prop("checked", pageExactMatch);
+    saveSetting("exactMatch", String(filterSettings.exactMatch));
+    renderTables();
+});
+
+$(document).on("change", ".column-filter:not(:disabled)", function () {
+    var checkedColumns = $(".column-filter:checked").map(function () {
+        return this.value;
+    }).get();
+    ["season", "year"].forEach(function (column) {
+        var control = $('.column-filter[value="' + column + '"]')[0];
+        if (
+            control.disabled &&
+            selectedColumns &&
+            selectedColumns.visible.indexOf(column) >= 0 &&
+            checkedColumns.indexOf(column) < 0
+        ) {
+            checkedColumns.push(column);
+        }
+    });
+    var hasVisibleColumn = checkedColumns.some(function (column) {
+        if (!isColumnAvailable(column)) {
+            return false;
+        }
+        if (
+            filterSettings.combineAnimeEpisodeType &&
+            ["episode", "type"].indexOf(column) >= 0
+        ) {
+            return false;
+        }
+        if (
+            filterSettings.combineSongArtist &&
+            column === "artist"
+        ) {
+            return false;
+        }
+        return true;
+    });
+    if (!hasVisibleColumn && !this.checked) {
+        $(this).prop("checked", true);
+        return;
+    }
+    var episodeControl = $('.column-filter[value="episode"]')[0];
+    selectedColumns = {
+        visible: checkedColumns.filter(function (column) {
+            return column !== "episode";
+        }),
+        episode: episodeControl.indeterminate ? null : episodeControl.checked
+    };
+    filterSettings.columns = selectedColumns;
+    saveSetting("visibleColumns", JSON.stringify(selectedColumns));
+    renderTables();
+});
+
+$(document).on("change", "#defaultSortColumn, #defaultSortDirection", function () {
+    filterSettings.defaultSort = {
+        column: $("#defaultSortColumn").val(),
+        direction: $("#defaultSortDirection").val()
+    };
+    saveSetting("defaultSortColumn", filterSettings.defaultSort.column);
+    saveSetting("defaultSortDirection", filterSettings.defaultSort.direction);
+    tableSortStates = TableSort.createStates(TableSort.getPageDefaultSort(
+        filterSettings.defaultSort,
+        isColumnAvailable("year"),
+        isColumnAvailable("season")
+    ));
+    renderTables();
+});
+
+$(document).on("input", "#maxTableWidth", function () {
+    var tableWidthPercent = Number($(this).val());
+    filterSettings.maxTableWidth =
+        ChartFilters.getTableWidthFromPercent(tableWidthPercent, tableWidthBase);
+    $("#maxTableWidthValue").text(tableWidthPercent + "%");
+    pinSettingsPopover();
+    updateTableWidth();
+});
+
+$(document).on("focus", "#maxTableWidth", function () {
+    pinSettingsPopover();
+});
+
+$(document).on("change", "#maxTableWidth", function () {
+    filterSettings.maxTableWidth =
+        ChartFilters.getTableWidthFromPercent($(this).val(), tableWidthBase);
+    saveSetting("maxTableWidth", String(filterSettings.maxTableWidth));
+    updateTableWidth();
+});
+
+// Saved settings and column controls
+function saveSetting(key, value) {
+    if (typeof(Storage) !== "undefined") {
+        ChartFilters.saveSetting(localStorage, key, value);
     }
 }
 
-function formatTable(fullData, tableName, search) {
-    var showType = $("#showonly").children("option:selected").val();
-    var tableData = [];
-    var filteredData = [];
-    var identifiers = [" (EP", " (BD", " (DVD", " (LD"];
+function isColumnAvailable(column) {
+    return pageUnavailableColumns.indexOf(column) < 0 &&
+        (column !== "year" || pageHasYearMetadata) &&
+        (column !== "season" || pageHasSeasonMetadata);
+}
 
-    if (showType == 'All') {
-        tableData = fullData;
-    } else {
-        if (typeof fullData !== "undefined") {
-            fullData.forEach(function(data) {
-                cols = Math.min(data.length, 5)
-                if (data[[cols - 3]] == showType) {
-                    tableData.push(data);
-                }
-            });
+function updateColumnSettings() {
+    var showColumns = ChartFilters.shouldShowColumnSettings(filterSettings.style);
+    $("#columnSettings, #combineColumnSettings").prop("hidden", !showColumns);
+    $(".column-filter").each(function () {
+        var column = this.value;
+        var locked =
+            (filterSettings.combineAnimeEpisodeType &&
+                ["episode", "type"].indexOf(column) >= 0) ||
+            (filterSettings.combineSongArtist && column === "artist");
+        this.disabled = locked || !isColumnAvailable(column);
+        $(this).closest("label").prop("hidden", false);
+        if (locked) {
+            this.checked = true;
+            this.indeterminate = false;
+            return;
         }
-    }
-    if (search != '') {
-        if (typeof tableData !== "undefined") {
-            tableData.forEach(function(data) {
-                animeName = asSearchText(data[0]).trim();
-                songName = asSearchText(data[3]).trim();
-                artistName = asSearchText(data[4]).trim();
-                /* removing names from unrelated searches */
-                if (window.location.href.indexOf("anime") < 0) {
-                    animeName = ''
-                }
-                if (window.location.href.indexOf("artist") < 0) {
-                    artistName = ''
-                }
-                identifiers.forEach(identifier => {
-                    index = animeName.indexOf(identifier);
-                    if (index > 0) {
-                        animeName = animeName.substring(0, index);
-                    }
-                });
-
-                songName = ''
-                search = search.trim();
-
-                if ($("#exactMatch").is(':checked')) {
-                    if (songName == search || animeName == search || artistName == search) {
-                        filteredData.push(data);
-                    }
-                } else {
-                    if (songName.toUpperCase().includes(search.toUpperCase()) || animeName.toUpperCase().includes(search.toUpperCase()) || artistName.toUpperCase().includes(search.toUpperCase()) || checkReverseNames(artistName, search)) {
-                        filteredData.push(data);
-                    } else if (search == "SearchEverything") {
-                        filteredData.push(data);
-                    }
-                }
-            });
-            tableData = filteredData;
-        }
-    }
-
-    tableData = TableSort.sortRows(tableData, tableSortStates[tableName]);
-
-    var content = '';
-
-    var displayType = $("#displayType").children("option:selected").val();
-    if (displayType == 'normal') {
-		$('#table4').addClass('normal');
-		$('#table5').addClass('normal');
-        content += styleNormalTable(tableData, tableName, search);
-    } else if (displayType == 'simple') {
-		$('#table4').removeClass('normal');
-		$('#table5').removeClass('normal');
-        content += styleSimpleTable(tableData, tableName, search);
-    }
-
-    $('#' + tableName + ' thead, #' + tableName + ' tbody').remove();
-    createTableHead(tableName, displayType, TableSort.hasMultipleRows(tableData));
-    if (tableData && tableData.length > 0) {
-        $('#' + tableName).append(content);
-        if ($('#' + revDict[tableName]).is(":checked")){
-            $('#' + tableName).show();
+        if (column === "episode") {
+            this.checked = !!selectedColumns && selectedColumns.episode === true;
+            this.indeterminate = !selectedColumns || selectedColumns.episode === null;
         } else {
-            $('#' + tableName).hide();
+            this.checked = selectedColumns ?
+                selectedColumns.visible.indexOf(column) >= 0 :
+                column !== "year" && column !== "season";
+            this.indeterminate = false;
         }
-    } else {
-        $('#' + tableName).hide();
+    });
+    if (pageUnavailableColumns.length && selectedColumns &&
+        !ChartFilters.getVisibleColumns("table1", selectedColumns,
+            ChartFilters.columnOrder.filter(isColumnAvailable)).length) {
+        $('.column-filter[value="anime"]').prop("checked", true);
     }
-
 }
 
-function checkReverseNames(artistName, search) {
-    artistName = asSearchText(artistName).toUpperCase();
-    search = search.replace(/\s{2,}/g, ' ');
-    searches = search.toUpperCase().split(' ');
-    var i = 0
-    if (typeof searches !== "undefined") {
-        searches.forEach(function(data){
-            if (artistName.includes(data)) {
-                i++;
+function syncCombinedColumnSelections(createSelection) {
+    var lockedColumns = [];
+    if (filterSettings.combineAnimeEpisodeType) {
+        lockedColumns.push("episode", "type");
+    }
+    if (filterSettings.combineSongArtist) {
+        lockedColumns.push("artist");
+    }
+    if (!lockedColumns.length) {
+        return;
+    }
+
+    $(".column-filter").each(function () {
+        if (lockedColumns.indexOf(this.value) >= 0) {
+            this.checked = true;
+            this.indeterminate = false;
+        }
+    });
+
+    if (!selectedColumns && createSelection) {
+        var checkedColumns = $(".column-filter:checked").map(function () {
+            return this.value;
+        }).get();
+        var episodeControl = $('.column-filter[value="episode"]')[0];
+        selectedColumns = {
+            visible: checkedColumns.filter(function (column) {
+                return column !== "episode";
+            }),
+            episode: episodeControl.indeterminate ? null : episodeControl.checked
+        };
+    } else if (selectedColumns) {
+        var visibleColumns = selectedColumns.visible.slice();
+        lockedColumns.forEach(function (column) {
+            if (
+                column !== "episode" &&
+                visibleColumns.indexOf(column) < 0
+            ) {
+                visibleColumns.push(column);
             }
         });
+        selectedColumns = {
+            visible: visibleColumns,
+            episode: lockedColumns.indexOf("episode") >= 0 ?
+                true : selectedColumns.episode
+        };
     }
-    if (i >= searches.length) {
-        return true;
+
+    if (selectedColumns) {
+        filterSettings.columns = selectedColumns;
+        saveSetting("visibleColumns", JSON.stringify(selectedColumns));
     }
-    return false;
 }
 
-function asSearchText(value) {
-    return value == null ? '' : String(value);
+// Filter availability
+function initializeSectionFilters(dataBySection) {
+    var availableSections = ChartFilters.getAvailableSections(dataBySection);
+    $(".section-filter").each(function () {
+        var available = availableSections.indexOf(this.value) >= 0;
+        this.disabled = !available;
+        this.checked = available && this.dataset.explicitlyUnchecked !== "true";
+        $(this).closest("label").prop("hidden", !available);
+    });
+}
+
+function updateFilterAvailability() {
+    var selectedRows = ChartFilters.getRowsForSections(
+        pageFilterData,
+        getSelectedSections()
+    );
+    var typeRows = ChartFilters.filterRows(
+        selectedRows,
+        getFilterOptionsWithout("types")
+    );
+    var availableTypes = ChartFilters.getAvailableTypes(typeRows);
+    var visibleTypeCount = 0;
+    $(".type-filter").each(function () {
+        var available = availableTypes.indexOf(this.value) >= 0;
+        var explicitlyUnchecked = this.dataset.explicitlyUnchecked === "true";
+        var visible = ChartFilters.shouldShowFilterOption(
+            available,
+            this.checked,
+            explicitlyUnchecked
+        );
+        this.disabled = !available && !explicitlyUnchecked;
+        $(this).closest("label").prop("hidden", !visible);
+        if (visible) {
+            visibleTypeCount += 1;
+        }
+    });
+    $("#typeFilters").prop("hidden", visibleTypeCount === 0);
+
+    var seasonRows = ChartFilters.filterRows(
+        selectedRows,
+        getFilterOptionsWithout("seasons")
+    );
+    var availableSeasons = ChartFilters.getSeasonOptions(seasonRows)
+        .filter(function (season) {
+            return !season.disabled;
+        })
+        .map(function (season) {
+            return season.key;
+        });
+    var visibleSeasonCount = 0;
+    $(".season-filter").each(function () {
+        var available = availableSeasons.indexOf(this.value) >= 0;
+        var visible = available;
+        this.disabled = !available;
+        $(this).closest("label").prop("hidden", !visible);
+        if (visible) {
+            visibleSeasonCount += 1;
+        }
+    });
+    $("#seasonFilters").prop(
+        "hidden",
+        !pageHasSeasonMetadata || visibleSeasonCount === 0
+    );
+
+    var tableFilters = getFilterOptions();
+    var availableSections = ChartFilters.getAvailableSections(
+        pageFilterData,
+        tableFilters
+    );
+    var visibleSectionCount = 0;
+    $(".section-filter").each(function () {
+        var available = availableSections.indexOf(this.value) >= 0;
+        var explicitlyUnchecked = this.dataset.explicitlyUnchecked === "true";
+        var visible = ChartFilters.shouldShowFilterOption(
+            available,
+            this.checked,
+            explicitlyUnchecked
+        );
+        this.disabled = !available && !explicitlyUnchecked;
+        $(this).closest("label").prop("hidden", !visible);
+        if (visible) {
+            visibleSectionCount += 1;
+        }
+    });
+    $("#sectionFilters").prop("hidden", visibleSectionCount === 0);
+}
+
+// Table width and settings popover position
+function updateTableWidth() {
+    var width = ChartFilters.normalizeTableWidth(filterSettings.maxTableWidth, tableWidthBase) + "px";
+    document.documentElement.style.setProperty(
+        "--content-max-width",
+        width
+    );
+    document.documentElement.style.setProperty(
+        "--table-max-width",
+        width
+    );
+}
+
+function updateTableColumnWidths(tableName, columns) {
+    var table = document.getElementById(tableName);
+    var rootStyle = getComputedStyle(document.documentElement);
+    var tableWidth = table.getBoundingClientRect().width;
+    var baseWidths = ChartFilters.getColumnBaseWidths(tableName, columns, {
+        anime: parseFloat(rootStyle.getPropertyValue("--chart-anime-column-width")),
+        animeWithEpisode: parseFloat(
+            rootStyle.getPropertyValue("--chart-anime-column-width-with-episode")
+        ),
+        artist: parseFloat(rootStyle.getPropertyValue("--chart-artist-column-width")),
+        song: parseFloat(rootStyle.getPropertyValue("--chart-song-column-width"))
+    });
+    var episodeWidth = columns.indexOf("episode") >= 0 ?
+        parseFloat(rootStyle.getPropertyValue("--chart-episode-column-width")) : 0;
+    var baseWideWidth = tableWidth *
+        (baseWidths.anime + episodeWidth + baseWidths.artist + baseWidths.song) / 100;
+    var extraWidth = 0;
+    if (columns.indexOf("season") >= 0) {
+        extraWidth += parseFloat(rootStyle.getPropertyValue("--chart-season-column-width"));
+    }
+    if (columns.indexOf("year") >= 0) {
+        extraWidth += parseFloat(rootStyle.getPropertyValue("--chart-year-column-width"));
+    }
+    var scale = ChartFilters.getColumnWidthScale(baseWideWidth, extraWidth);
+
+    table.style.setProperty(
+        "--anime-column-width",
+        Math.max(0, (baseWidths.anime + episodeWidth) * scale - episodeWidth) + "%"
+    );
+    table.style.setProperty("--artist-column-width", baseWidths.artist * scale + "%");
+    table.style.setProperty("--song-column-width", baseWidths.song * scale + "%");
+}
+
+function pinSettingsPopover() {
+    var popover = document.getElementById("settingsPopover");
+    if (!popover || popover.hidden || popover.classList.contains("is-width-adjusting")) {
+        return;
+    }
+    var rect = popover.getBoundingClientRect();
+    popover.style.setProperty("--pinned-top", rect.top + "px");
+    popover.style.setProperty("--pinned-left", rect.left + "px");
+    popover.classList.add("is-width-adjusting");
+}
+
+function unpinSettingsPopover() {
+    var popover = document.getElementById("settingsPopover");
+    if (!popover) {
+        return;
+    }
+    popover.classList.remove("is-width-adjusting");
+    popover.style.removeProperty("--pinned-top");
+    popover.style.removeProperty("--pinned-left");
+}
+
+// Year range controls
+function initializeYearFilters(rows) {
+    var yearRange = ChartFilters.getYearRange(rows);
+    pageYearFilterAvailable = !!yearRange &&
+        (!pageSeasonData || !ChartFilters.isYearRangeLocked(yearRange));
+    if (!pageYearFilterAvailable) {
+        currentYearRange = null;
+        $("#yearMin, #yearMax").prop("disabled", true);
+        $("#yearRangeFilter").prop("hidden", true);
+        return;
+    }
+
+    $("#yearRangeFilter").prop("hidden", false);
+    setYearRangeControls(yearRange);
+    var track = document.getElementById("yearRangeSlider");
+    track.addEventListener("pointerdown", startOverlappingYearRangeDrag);
+    track.addEventListener("pointermove", moveOverlappingYearRangeDrag);
+    track.addEventListener("pointerup", finishOverlappingYearRangeDrag);
+    track.addEventListener("pointercancel", finishOverlappingYearRangeDrag);
+}
+
+function setYearRangeControls(yearRange) {
+    currentYearRange = ChartFilters.getYearRangeForPage(
+        yearRange,
+        filterSettings.yearRange
+    );
+    var locked = ChartFilters.isYearRangeLocked(yearRange);
+    var sliderMin = locked ? 0 : yearRange.min;
+    var sliderMax = locked ? 1 : yearRange.max;
+    $("#yearMin, #yearMax").attr({
+        min: sliderMin,
+        max: sliderMax
+    });
+    $("#yearRangeSlider").prop("hidden", false);
+    $("#yearMin").val(locked ? sliderMin : currentYearRange.min).prop("disabled", locked);
+    $("#yearMax").val(locked ? sliderMax : currentYearRange.max).prop("disabled", locked);
+    $("#yearRangeValue").text(ChartFilters.getYearRangeLabel(currentYearRange));
+    updateYearRangeTrack();
+}
+
+function updateDefaultYearRange() {
+    if (!pageYearFilterAvailable || filterSettings.yearRange) {
+        return;
+    }
+
+    var yearRange = ChartFilters.getFilteredYearRange(
+        pageFilterData,
+        getSelectedSections(),
+        getFilterOptions()
+    );
+    if (!yearRange) {
+        currentYearRange = null;
+        $("#yearMin, #yearMax").prop("disabled", true);
+        $("#yearRangeFilter").prop("hidden", true);
+        return;
+    }
+
+    $("#yearRangeFilter").prop("hidden", false);
+    setYearRangeControls(yearRange);
+}
+
+function updateYearRangeTrack() {
+    var track = document.getElementById("yearRangeSlider");
+    var percentages = ChartFilters.getYearRangeTrack(currentYearRange);
+    if (ChartFilters.isYearRangeCollapsed(currentYearRange)) {
+        track.classList.add("is-overlapping");
+    } else {
+        track.classList.remove("is-overlapping");
+    }
+    track.style.setProperty("--range-start", percentages.start + "%");
+    track.style.setProperty("--range-end", percentages.end + "%");
+}
+
+var overlappingYearRangeDrag = null;
+
+function startOverlappingYearRangeDrag(event) {
+    if (!currentYearRange ||
+        !ChartFilters.isYearRangeCollapsed(currentYearRange) ||
+        currentYearRange.fullMin === currentYearRange.fullMax ||
+        event.button !== 0) {
+        return;
+    }
+
+    event.preventDefault();
+    event.currentTarget.setPointerCapture(event.pointerId);
+    overlappingYearRangeDrag = {
+        pointerId: event.pointerId,
+        startX: event.clientX,
+        handle: null
+    };
+}
+
+function moveOverlappingYearRangeDrag(event) {
+    if (!overlappingYearRangeDrag ||
+        overlappingYearRangeDrag.pointerId !== event.pointerId) {
+        return;
+    }
+
+    event.preventDefault();
+    var drag = overlappingYearRangeDrag;
+    if (!drag.handle) {
+        drag.handle = ChartFilters.getOverlappingYearHandle(
+            currentYearRange,
+            event.clientX - drag.startX
+        );
+    }
+    if (!drag.handle) {
+        return;
+    }
+
+    var track = event.currentTarget;
+    var bounds = track.getBoundingClientRect();
+    var thumbRadius = 8;
+    var travel = Math.max(1, bounds.width - thumbRadius * 2);
+    var position = Math.max(
+        0,
+        Math.min(1, (event.clientX - bounds.left - thumbRadius) / travel)
+    );
+    var value = Math.round(
+        currentYearRange.fullMin +
+        position * (currentYearRange.fullMax - currentYearRange.fullMin)
+    );
+    var input;
+    if (drag.handle === "min") {
+        input = document.getElementById("yearMin");
+    } else {
+        input = document.getElementById("yearMax");
+    }
+    var nextRange = ChartFilters.updateYearRangeHandle(
+        currentYearRange,
+        drag.handle,
+        value
+    );
+    input.value = String(nextRange[drag.handle]);
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+}
+
+function finishOverlappingYearRangeDrag(event) {
+    if (!overlappingYearRangeDrag ||
+        overlappingYearRangeDrag.pointerId !== event.pointerId) {
+        return;
+    }
+
+    if (overlappingYearRangeDrag.handle) {
+        var input = document.getElementById(
+            overlappingYearRangeDrag.handle === "min" ? "yearMin" : "yearMax"
+        );
+        input.dispatchEvent(new Event("change", { bubbles: true }));
+    }
+    overlappingYearRangeDrag = null;
+}
+
+// Season controls
+function initializeSeasonFilters(rows) {
+    if (!pageHasSeasonMetadata) {
+        selectedSeasons = filterSettings.seasons || [];
+        $("#seasonFilters").prop("hidden", true);
+        return;
+    }
+
+    var options = ChartFilters.getSeasonOptions(rows);
+    selectedSeasons = ChartFilters.getSeasonSelection(options, filterSettings.seasons);
+    var html = options.map(function (season) {
+        var explicitlyUnchecked =
+            filterSettings.explicitlyUncheckedSeasons.indexOf(season.key) >= 0;
+        return '<label' + (season.disabled ? " hidden" : "") +
+            '><input type="checkbox" class="season-filter" value="' +
+            season.key + '"' + (selectedSeasons.indexOf(season.key) >= 0 ? " checked" : "") +
+            (explicitlyUnchecked ? ' data-explicitly-unchecked="true"' : "") +
+            (season.disabled ? " disabled" : "") +
+            "> " + season.label + "</label>";
+    }).join("");
+    $("#seasonFilterOptions").html(html);
+    filterSettings.seasons = selectedSeasons;
+    $("#seasonFilters").prop("hidden", false);
+}
+
+// Active filter selections
+function getFilterOptions() {
+    var typeSelection = $(".type-filter:checked").map(function () {
+        return this.value;
+    }).get();
+    return {
+        types: typeSelection,
+        query: searchQuery,
+        exactMatch: exactMatchAvailable && pageExactMatch,
+        exactTitle: $("h1").text().trim(),
+        yearRange: pageYearFilterAvailable ? filterSettings.yearRange : null,
+        seasons: pageHasSeasonMetadata ? selectedSeasons : null
+    };
+}
+
+function getFilterOptionsWithout(option) {
+    var filters = getFilterOptions();
+    delete filters[option];
+    return filters;
+}
+
+function getSelectedSections() {
+    return $(".section-filter:checked").map(function () {
+        return this.value;
+    }).get();
+}
+
+// Table rendering
+function renderTables() {
+    if (!pageFilterData || Object.keys(pageFilterData).length === 0) {
+        return;
+    }
+    updateDefaultYearRange();
+    updateFilterAvailability();
+    var filters = getFilterOptions();
+    var sections = ChartFilters.getEnabledSections(pageFilterData, getSelectedSections());
+    Object.keys(dict).forEach(function (section) {
+        var tableName = dict[section];
+        var rows = sections.indexOf(section) >= 0 ? pageFilterData[section] || [] : [];
+        rows = ChartFilters.filterRows(rows, filters);
+        formatTable(rows, tableName);
+    });
+}
+
+function formatTable(tableData, tableName) {
+    tableData = TableSort.sortRows(tableData, tableSortStates[tableName]);
+    var displayType = $("#displayType").val();
+    if (
+        tableData.length > 0 &&
+        $('.section-filter[value="' + revDict[tableName] + '"]').is(":checked")
+    ) {
+        $("#" + tableName).show();
+    }
+    $("#" + tableName).toggleClass("alternate-rows", filterSettings.alternateRows);
+    var content = "";
+    var availableColumns = ChartFilters.columnOrder.filter(isColumnAvailable);
+    var columns = ChartFilters.getVisibleColumns(
+        tableName,
+        selectedColumns,
+        availableColumns
+    );
+    if (pageUnavailableColumns.length && !columns.length) {
+        columns = ["anime"];
+    }
+    var widthColumns = displayType === "simple" ?
+        ChartFilters.getDefaultColumns(tableName) : columns;
+    updateTableColumnWidths(tableName, widthColumns);
+    var displayColumns = displayType === "normal" ?
+        ChartFilters.getCombinedColumns(
+            columns,
+            filterSettings.combineAnimeEpisodeType,
+            filterSettings.combineSongArtist
+        ) : columns;
+
+    if (displayType === "normal") {
+        $("#" + tableName).toggleClass("normal", tableName === "table4" || tableName === "table5");
+        content = styleNormalTable(tableData, tableName, displayColumns);
+    } else {
+        $("#" + tableName).removeClass("normal");
+        content = styleSimpleTable(tableData, tableName);
+    }
+
+    $("#" + tableName + " thead, #" + tableName + " tbody").remove();
+    createTableHead(tableName, displayType, TableSort.hasMultipleRows(tableData), displayColumns);
+    if (tableData.length > 0) {
+        $("#" + tableName).append(content);
+        if ($('.section-filter[value="' + revDict[tableName] + '"]').is(":checked")) {
+            $("#" + tableName).show();
+        } else {
+            $("#" + tableName).hide();
+        }
+    } else {
+        $("#" + tableName).hide();
+    }
 }
 
 function escapeHtml(string) {
@@ -215,96 +1481,138 @@ function escapeHtml(string) {
     });
 }
 
-function styleNormalTable(tableData, tableName, search) {
-    content = ''
-    var i = 0;
-    var previous = [0, 0, 0, 0, 0];
-    if (typeof tableData !== "undefined") {
-        tableData.forEach(function(data){
-            if (previous[0] == 0) {
-                content += "<tbody>";
-            }
-            cols = Math.min(data.length, 5)
-            content += "<tr>";
-            content += formatEntry(i, tableData, previous, 0);
-            if (tableName == 'table4' || tableName == 'table5') {
-                content += "<td>" + data[1] + "</td>";
-            }
-            content += "<td><span class='" + data[cols - 3] + "'>" + data[cols - 3] + "</span></td>"
-            content += formatEntry(i, tableData, previous, cols - 1);
-            content += formatEntry(i, tableData, previous, cols - 2);
-            content += "</tr>";
-            if (previous[0] == 0) {
-                content += "</tdbody>";
-                previous = [0, 0, 0, 0, 0];
-            }
-            i++;
-        });
+function getSimpleAnimeCellHtml(data, tableName) {
+    var cols = Math.min(data.length, 5);
+    var type = data[cols - 3];
+    if (tableName === "table1" || tableName === "table2") {
+        return escapeHtml(data[0]) + " " + type + data[1];
     }
-    return content;
+    if (tableName === "table4") {
+        return escapeHtml(data[0]) + " EP " + data[1] + " " + type;
+    }
+    if (tableName === "table5") {
+        if (data[1].includes(",") || data[1].includes("-")) {
+            return escapeHtml(data[0]) + " (EPs " + data[1] + ")";
+        }
+        return escapeHtml(data[0]) + " (EP " + data[1] + ")";
+    }
+
+    var formattedName = typeof data[0] === "string" ?
+        data[0].replace(/\((EP \d+)\)/, "$1") : data[0];
+    if (data[1] == null) {
+        return escapeHtml(formattedName) + " " + type;
+    }
+    return escapeHtml(formattedName) + " " + type + data[1];
 }
 
-function styleSimpleTable(tableData, tableName, search) {
-    content = '';
+function getSimpleSongArtistCellHtml(data, cols) {
+    if (data[cols - 2] == "" && data[cols - 1] == "") {
+        return "";
+    }
+    return '"' + escapeHtml(data[cols - 2]) + '" by ' +
+        escapeHtml(data[cols - 1]);
+}
+
+function styleNormalTable(tableData, tableName, columns) {
+    var fieldPositions = {
+        anime: 0,
+        artist: 4,
+        song: 3
+    };
+    var content = "";
+    var remainingSpans = {};
+    var animeGroupRowsRemaining = 0;
+    var animeGroupEndIndex = -1;
+
+    tableData.forEach(function (row, index) {
+        if (animeGroupRowsRemaining === 0) {
+            animeGroupRowsRemaining = getOccurrencess(index, tableData, 0);
+            animeGroupEndIndex = index + animeGroupRowsRemaining - 1;
+            remainingSpans = {};
+            if (index > 0) {
+                content += "</tbody>";
+            }
+            content += "<tbody>";
+        }
+        animeGroupRowsRemaining -= 1;
+        content += "<tr>";
+        columns.forEach(function (column) {
+            var position = fieldPositions[column];
+            var value = column === "animeEpisodeType" || column === "songArtist" ? null :
+                column === "episode" ? row[1] :
+                column === "type" ? row[2] :
+                column === "year" ? ChartFilters.getYearValue(row) :
+                column === "season" ? ChartFilters.getSeasonValue(row) :
+                row[position];
+            var rowspan = "";
+
+            if (Object.prototype.hasOwnProperty.call(fieldPositions, column)) {
+                if (remainingSpans[column] > 0) {
+                    remainingSpans[column] -= 1;
+                    content += '<td class="emptytd" data-column="' + column + '"></td>';
+                    return;
+                }
+                var span = Math.min(
+                    getOccurrencess(index, tableData, position),
+                    animeGroupEndIndex - index + 1
+                );
+                if (span > 1) {
+                    remainingSpans[column] = span - 1;
+                    rowspan = ' rowspan="' + span + '"';
+                }
+            }
+
+            var cellContent;
+            if (column === "animeEpisodeType") {
+                cellContent = getSimpleAnimeCellHtml(row, tableName);
+            } else if (column === "songArtist") {
+                cellContent = getSimpleSongArtistCellHtml(row, Math.min(row.length, 5));
+            } else if (column === "type") {
+                cellContent = '<span class="' + escapeHtml(value) + '">' +
+                    escapeHtml(value) + "</span>";
+            } else {
+                if (Array.isArray(value)) {
+                    value = value.join(", ");
+                }
+                cellContent = escapeHtml(value == null ? "" : value);
+            }
+
+            content += '<td data-column="' + column + '"' + rowspan + ">" +
+                cellContent + "</td>";
+        });
+        content += "</tr>";
+    });
+    return content + (tableData.length > 0 ? "</tbody>" : "");
+}
+
+function styleSimpleTable(tableData, tableName) {
+    var content = '';
     var i = 0;
     var previous = [0];
-    var types = [];
     if (typeof tableData !== "undefined") {
         tableData.forEach(function(data){
             if (previous[0] == 0) {
                 content += "<tbody>";
-                rowSpan = getOccurrencess(i, tableData, 0);
+                var rowSpan = getOccurrencess(i, tableData, 0);
                 if (rowSpan > 1) {
                     previous[0] = rowSpan - 1;
                 }
             } else {
                 previous[0] = previous[0] - 1;
             }
-            cols = Math.min(data.length, 5)
+            var cols = Math.min(data.length, 5);
             content += "<tr>";
 
-            var type = data[cols - 3];
-            types.push(type);
-            var opNumber = countInArray(type, types);
+            content += '<td data-column="animeEpisodeType">' +
+                getSimpleAnimeCellHtml(data, tableName) + "</td>";
 
-            // anime name
-            if (tableName == 'table1' || tableName == 'table2') {
-                content += "<td>" + escapeHtml(data[0]) + " " + type + data[1] + "</td>";
-            } else if (tableName == 'table4') {
-                content += "<td>" + escapeHtml(data[0]) + " EP " + data[1] + " " + type + "</td>";
-            } else if (tableName == 'table5') {
-                if (data[1].includes(",") || data[1].includes("-")) {
-                    content += "<td>" + escapeHtml(data[0]) + " (EPs " + data[1] + ")</td>";
-                } else {
-                    content += "<td>" + escapeHtml(data[0]) + " (EP " + data[1] + ")</td>";
-                }
-            } else {
-                // Change (EP 1) to EP 1
-                if (typeof data[0] === 'string') {
-                    formattedname = data[0].replace(/\((EP \d+)\)/, '$1');
-                } else {
-                    formattedname = data[0]
-                }
-
-                if (data[1] == null) {
-                    content += "<td>" + escapeHtml(formattedname) + " " + type + "</td>";
-                } else {
-                    content += "<td>" + escapeHtml(formattedname) + " " + type + data[1] + "</td>";
-                }
-            }
-
-            // song and aritst
-            if (data[cols - 2] == '' && data[cols - 1] == '') {
-                content += '<td></td>';
-            } else {
-                content += '<td>"' + escapeHtml(data[cols - 2]) + '" by ' + escapeHtml(data[cols - 1]) + '</td>';
-            }
+            content += '<td class="simple-song-artist" data-column="songArtist">' +
+                getSimpleSongArtistCellHtml(data, cols) + "</td>";
 
             content += "</tr>";
             if (previous[0] == 0) {
                 content += "</tdbody>";
                 previous = [0, 0, 0, 0, 0];
-                types = [];
             }
             i++;
         });
@@ -312,25 +1620,8 @@ function styleSimpleTable(tableData, tableName, search) {
     return content;
 }
 
-function formatEntry(i, data, previous, pos) {
-    content = "";
-    if (previous[pos] == 0) {
-        rowSpan = getOccurrencess(i, data, pos);
-        if (rowSpan > 1) { // ideally should check previous3 first
-            content += "<td rowspan='" + rowSpan + "'>" + escapeHtml(data[i][pos]) + "</td>";
-            previous[pos] = rowSpan - 1;
-        } else {
-            content += "<td>" + escapeHtml(data[i][pos]) + "</td>";
-        }
-    } else {
-        content += "<td class='emptytd'></td>";
-        previous[pos] = previous[pos] - 1;
-    }
-    return content;
-}
-
 function getOccurrencess(i, data, pos) {
-    occurrences = 1;
+    var occurrences = 1;
     if (i + 1 < data.length) {
         while ((data[i][pos] == data[i+1][pos]) && data[i][pos] != "") {
             occurrences++;
@@ -343,76 +1634,42 @@ function getOccurrencess(i, data, pos) {
     return occurrences;
 }
 
-function countInArray(search, array) {
-    var count = array.reduce(function(n, val) {
-        return n + (val === search);
-    }, 0);
-    return count;
-}
-
-function createTableHead(tableName, displayType, allowSorting) {
-    content = '';
-    content += '<thead>';
-    content += '<tr>';
-    var rowNames = {'head0': '', 'head1': '', 'head2': '', 'head3': '', 'head4': ''};
-    var tableNames = [];
-    if (displayType == 'normal') {
-        switch (tableName) {
-            case 'table1':
-                tableNames.push('Anime', 'Type', 'Artist', 'Song');
-                break;
-            case 'table2':
-                tableNames.push('Ongoing Anime', 'Type', 'Artist', 'Song');
-                break;
-            case 'table3':
-                tableNames.push('Movies / OVAs', 'Type', 'Artist', 'Song');
-                break;
-            case 'table4':
-                tableNames.push('Single Episode Songs', 'Ep', 'Type', 'Artist', 'Song');
-                break;
-            case 'table5':
-                tableNames.push('Insert Songs', 'Ep', 'Type', 'Artist', 'Song');
-        }
-    } else if (displayType == 'simple') {
-        switch (tableName) {
-            case 'table1':
-                tableNames.push('Anime', 'Song & Artist');
-                break;
-            case 'table2':
-                tableNames.push('Ongoing Anime', 'Song & Artist');
-                break;
-            case 'table3':
-                tableNames.push('Movies / OVAs', 'Song & Artist');
-                break;
-            case 'table4':
-                tableNames.push('Single Episode Songs', 'Song & Artist');
-                break;
-            case 'table5':
-                tableNames.push('Insert Songs', 'Song & Artist');
-        }
-    }
-
-    var i = 0;
-    for(i = 0; i < tableNames.length; i++) {
-        rowNames['head' + i] = tableNames[i];
-    }
-    for(var key in rowNames) {
-        if(rowNames[key] != '') {
+function createTableHead(tableName, displayType, allowSorting, columns) {
+    var content = "<thead><tr>";
+    var state = tableSortStates[tableName];
+    var animeLabel = tableName === "table2" ? "Ongoing Anime" :
+        tableName === "table3" ? "Movies / OVAs" :
+        tableName === "table4" ? "Single Episode Songs" :
+        tableName === "table5" ? "Insert Songs" : "Anime";
+    if (displayType === "normal") {
+        var labels = {
+            anime: animeLabel,
+            animeEpisodeType: animeLabel,
+            episode: "Ep",
+            type: "Type",
+            artist: "Artist",
+            song: "Song",
+            songArtist: "Song & Artist",
+            season: "Season",
+            year: "Year"
+        };
+        columns.forEach(function (column) {
             content += TableSort.headerCell(
-                rowNames[key],
-                tableSortStates[tableName],
-                allowSorting
+                labels[column],
+                state,
+                allowSorting,
+                column === "songArtist" ? "songArtist" : null
             );
-        }
+        });
+    } else {
+        content += TableSort.headerCell(animeLabel, state, allowSorting);
+        content += TableSort.headerCell("Song & Artist", state, allowSorting);
     }
-    content += '</tr>';
-    $('#' + tableName).append(content);
+    content += "</tr></thead>";
+    $("#" + tableName).append(content);
 }
 
-function showFilters() {
-    $('.filters').slideToggle();
-}
-
+// Table sorting
 var TableSort = (function () {
     var columns = {
         anime: 0,
@@ -420,6 +1677,8 @@ var TableSort = (function () {
         type: 2,
         song: 3,
         artist: 4,
+        year: null,
+        season: null,
         songArtist: null
     };
     var typeOrder = {
@@ -447,6 +1706,9 @@ var TableSort = (function () {
         if (normalized === "type") {
             return "type";
         }
+        if (normalized === "season" || normalized === "year") {
+            return normalized;
+        }
         if (normalized === "song & artist") {
             return "songArtist";
         }
@@ -469,8 +1731,8 @@ var TableSort = (function () {
         });
     }
 
-    function headerCell(label, state, allowSort) {
-        var column = getSortColumn(label);
+    function headerCell(label, state, allowSort, sortColumn) {
+        var column = sortColumn || getSortColumn(label);
         var escapedLabel = escapeHtml(label);
         if (!column || allowSort === false) {
             return '<th scope="col">' + escapedLabel + "</th>";
@@ -489,18 +1751,37 @@ var TableSort = (function () {
         var sortIcon = iconless ? "" :
             '<i class="fa ' + icon + ' table-sort-icon" aria-hidden="true"></i>';
 
-        return '<th scope="col"' + ariaSort + '><button type="button" class="table-sort' +
+        return '<th scope="col" data-column="' + column + '"' + ariaSort +
+            '><button type="button" class="table-sort' +
             sortedClass + iconlessClass + '" ' +
             'data-sort-column="' + column + '" aria-label="' + escapeHtml(accessibleLabel) + '">' +
             "<span>" + escapedLabel + "</span>" + sortIcon + "</button></th>";
     }
 
-    function createStates() {
+    function getPageDefaultSort(defaultSort, pageHasYearMetadata, pageHasSeasonMetadata) {
+        defaultSort = defaultSort || { column: "anime", direction: "asc" };
+        if (
+            (defaultSort.column === "year" && !pageHasYearMetadata) ||
+            (defaultSort.column === "season" && !pageHasSeasonMetadata)
+        ) {
+            return { column: "anime", direction: "asc" };
+        }
+        return {
+            column: defaultSort.column,
+            direction: defaultSort.direction
+        };
+    }
+
+    function createStates(defaultSort) {
+        defaultSort = defaultSort || {
+            column: "anime",
+            direction: "asc"
+        };
         var states = {};
         ["table1", "table2", "table3", "table4", "table5"].forEach(function (tableName) {
             states[tableName] = {
-                column: "anime",
-                direction: "asc"
+                column: defaultSort.column,
+                direction: defaultSort.direction
             };
         });
         return states;
@@ -600,7 +1881,7 @@ var TableSort = (function () {
         var column = state && columns[state.column];
         if (
             typeof column !== "number" &&
-            (!state || state.column !== "songArtist")
+            (!state || ["songArtist", "season", "year"].indexOf(state.column) < 0)
         ) {
             return rows.slice();
         }
@@ -661,6 +1942,18 @@ var TableSort = (function () {
                     left.index - right.index : songArtistOrder;
             }
 
+            if (state.column === "year" || state.column === "season") {
+                var leftValue = state.column === "year" ?
+                    ChartFilters.getYearValue(left.row) :
+                    ChartFilters.getSeasonSortValue(left.row);
+                var rightValue = state.column === "year" ?
+                    ChartFilters.getYearValue(right.row) :
+                    ChartFilters.getSeasonSortValue(right.row);
+                var valueOrder = compareWithDirection(leftValue, rightValue, direction);
+                return valueOrder === 0 ?
+                    left.index - right.index : valueOrder;
+            }
+
             var leftValue = left.row[column];
             var rightValue = right.row[column];
             var valueOrder = compareWithDirection(leftValue, rightValue, direction);
@@ -676,6 +1969,7 @@ var TableSort = (function () {
     return {
         createStates: createStates,
         getSortColumn: getSortColumn,
+        getPageDefaultSort: getPageDefaultSort,
         hasMultipleRows: hasMultipleRows,
         headerCell: headerCell,
         sortRows: sortRows,

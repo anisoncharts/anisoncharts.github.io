@@ -16,9 +16,9 @@
 <script type="text/javascript" charset="utf8" src="https://cdn.datatables.net/1.13.11/js/jquery.dataTables.js"></script>
 <script defer src="{{ site.baseurl }}/js/directory.js"></script>
 {% endif %}
-{% if page.testpage %}
-{% else %}
 <script defer src="{{ site.baseurl }}/js/chart.js"></script>
+{% if page.quickcontrols %}
+<script defer src="{{ site.baseurl }}/js/load.js"></script>
 {% endif %}
 {% include analytics.html %}
 </head>
@@ -31,10 +31,10 @@
         </div>
         <div class="topnav-menu">
             <div class="topnav-centered">
-                <a href="{{ site.baseurl }}/winter-2026">Winter 2026</a>
-                <a href="{{ site.baseurl }}/spring-2026">Spring 2026</a>
                 <a href="{{ site.baseurl }}/summer-2026">Summer 2026</a>
                 <a href="{{ site.baseurl }}/fall-2026">Fall 2026</a>
+                <a href="{{ site.baseurl }}/winter-2027">Winter 2027</a>
+                <a href="{{ site.baseurl }}/spring-2027">Spring 2027</a>
             </div>
             <div class="topnav-right">
                 <a href="{{ site.baseurl }}/to-be-confirmed">TBC</a>
@@ -52,50 +52,31 @@
 
 <main>
 <div id="content" role="main">
-<div class="title">
-    <h1>{{ page.entry-title }}</h1>
-{% if page.directory %}
+{% if page.quickcontrols %}
+{% assign start_year = "now" | date: "%Y" | plus: 1 %}
+{% assign current_month = "now" | date: "%-m" | plus: 0 %}
+{% assign seasons = "Winter,Spring,Summer,Fall" | split: "," %}
+{% assign season_year = "now" | date: "%y" | plus: 0 %}
+{% if current_month <= 3 %}
+  {% assign current_season = "Winter" %}
+{% elsif current_month <= 6 %}
+  {% assign current_season = "Spring" %}
+{% elsif current_month <= 9 %}
+  {% assign current_season = "Summer" %}
+{% elsif current_month <= 11 %}
+  {% assign current_season = "Fall" %}
 {% else %}
-    {% if page.testpage %}
-    {% endif %}
-    <span href="javascript:void(0);" class="icon filter-button" onclick="showFilters()">
-        Filter <i class="fa fa-cog"></i>
-    </span>
+  {% assign current_season = "Winter" %}
+  {% assign season_year = season_year | plus: 1 %}
 {% endif %}
-</div>
-
-{% if page.testpage %}
-{% else %}
-<div class="filters" style="display:none">
-<label class="box" for="showonly">Type:</label>
-<select id="showonly">
-  <option value="All" selected="selected">All</option>
-  <option value="OP">OP</option>
-  <option value="ED">ED</option>
-  <option value="TM">TM</option>
-  <option value="IN">IN</option>
-</select>
-
-<label class="box" for="displayType">Style:</label>
-<select id="displayType">
-  <option value="normal" selected="selected">Normal</option>
-  <option value="simple">Simple</option>
-</select>
-  {% if page.season %}
-<label class="check"><input type="checkbox" class="show" value="newAnime" id="newAnime" checked> New </label>
-<label class="check"><input type="checkbox" class="show" value="ongoingAnime" id="ongoingAnime" checked> Ongoing </label>
-  {% else %}
-<label class="check"><input type="checkbox" class="show" value="newAnime" id="newAnime" checked> Anime </label>
-  {% endif %}
-<label class="check"><input type="checkbox" class="show" value="movieSongs" id="movieSongs" checked> Movie </label>
-<label class="check"><input type="checkbox" class="show" value="specialSongs" id="specialSongs" checked> Special </label>
-<label class="check"><input type="checkbox" class="show" value="insertSongs" id="insertSongs" checked> Insert </label>
-  {% if page.season %}
-  {% else %}
-<label class="check"><input type="checkbox" class="show" value="exactMatch" id="exactMatch"> Exact Match </label>
-  {% endif %}
-</div>
 {% endif %}
+<div class="title{% unless page.directory %} chart-title{% endunless %}{% if page.quickcontrols %} quick-chart-title{% endif %}"{% if page.season %} data-season-chart="true"{% endif %}>
+    <h1>{% if page.quickcontrols %}{{ current_season }} {{ season_year | plus: 2000 }}{% else %}{{ page.entry-title }}{% endif %}</h1>
+{% if page.quickcontrols %}{% include quickcontrols.html %}{% endif %}
+{% unless page.directory %}
+{% include filters.html %}
+{% endunless %}
+</div>
 {{ content }}
 <br>
 </main>

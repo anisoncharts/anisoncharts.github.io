@@ -1,3 +1,4 @@
+// Directory data and page addresses
 function buildDirectoryRows(rows, sourceUrl) {
     var fileName = sourceUrl.split('/').pop().replace(/\.json(?:[?#].*)?$/, '');
     var usedUrls = Object.create(null);
@@ -39,6 +40,7 @@ function buildDirectoryRows(rows, sourceUrl) {
     }, []);
 }
 
+// Directory table and alphabet filter
 $(document).ready(function() {
     var alphabetSearch = '';
 
@@ -74,6 +76,7 @@ $(document).ready(function() {
         pageLength: 25
     });
 
+    // Alphabet controls
     var alphabet = $('<div class="alphabet"/>');
 
     $('<span class="active"/>')

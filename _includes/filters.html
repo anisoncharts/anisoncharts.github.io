@@ -1,0 +1,108 @@
+<div class="chart-controls" id="chartControls" style="display:none">
+    <div class="chart-control-buttons" role="group" aria-label="Table controls">
+        <button type="button" class="chart-control-toggle" id="filterToggle" aria-controls="filterPopover" aria-expanded="false" aria-label="Filters">
+            <i class="fa fa-filter" aria-hidden="true"></i>
+        </button>
+        <button type="button" class="chart-control-toggle" id="settingsToggle" aria-controls="settingsPopover" aria-expanded="false" aria-label="Settings">
+            <i class="fa fa-cog" aria-hidden="true"></i>
+        </button>
+    </div>
+
+<section class="chart-popover" id="filterPopover" aria-label="Filters" hidden>
+    <fieldset>
+        <legend>Text</legend>
+        <label class="visually-hidden" for="tableSearch">Filter by content on this page</label>
+        <input id="tableSearch" type="search" placeholder="Filter by content on this page" autocomplete="off">
+    </fieldset>
+    <fieldset id="filterExactMatchControl" hidden>
+        <legend>Match</legend>
+        <label><input type="checkbox" id="filterExactMatch"> Exact match</label>
+    </fieldset>
+    <fieldset id="typeFilters">
+        <legend>Song Type</legend>
+        <label><input type="checkbox" class="type-filter" value="OP" checked> OP</label>
+        <label><input type="checkbox" class="type-filter" value="ED" checked> ED</label>
+        <label><input type="checkbox" class="type-filter" value="TM" checked> TM</label>
+        <label><input type="checkbox" class="type-filter" value="IN" checked> IN</label>
+    </fieldset>
+    <fieldset id="yearRangeFilter" hidden>
+        <legend>Year</legend>
+        <output id="yearRangeValue" aria-live="polite"></output>
+        <div class="year-range-slider" id="yearRangeSlider">
+            <div class="year-range-track" aria-hidden="true"></div>
+            <input type="range" id="yearMin" aria-label="Earliest year">
+            <input type="range" id="yearMax" aria-label="Latest year">
+        </div>
+    </fieldset>
+    <fieldset id="seasonFilters" hidden>
+        <legend>Season</legend>
+        <div id="seasonFilterOptions"></div>
+    </fieldset>
+    <fieldset id="sectionFilters">
+        <legend>Table</legend>
+        <label><input type="checkbox" class="section-filter" value="newAnime" checked> Anime</label>
+        <label><input type="checkbox" class="section-filter" value="ongoingAnime" checked> Ongoing</label>
+        <label><input type="checkbox" class="section-filter" value="movieSongs" checked> Movie</label>
+        <label><input type="checkbox" class="section-filter" value="specialSongs" checked> Single ep</label>
+        <label><input type="checkbox" class="section-filter" value="insertSongs" checked> Insert</label>
+    </fieldset>
+</section>
+
+<section class="chart-popover" id="settingsPopover" aria-label="Settings" hidden>
+    <fieldset>
+        <legend>Table</legend>
+        <label class="chart-setting-row" for="displayType">
+            <span>Style</span>
+            <select id="displayType">
+                <option value="normal">Normal</option>
+                <option value="simple">Simple</option>
+            </select>
+        </label>
+        <label for="maxTableWidth">Width <output id="maxTableWidthValue">100%</output></label>
+        <input type="range" id="maxTableWidth" min="50" max="200" step="5" value="100">
+        <label><input type="checkbox" id="alternateRows" checked> Alternate row background colors</label>
+    </fieldset>
+
+    <fieldset id="columnSettings">
+        <legend>Columns</legend>
+        <label><input type="checkbox" class="column-filter" value="anime" checked> Anime</label>
+        <label><input type="checkbox" class="column-filter" value="episode"> Episode</label>
+        <label><input type="checkbox" class="column-filter" value="type" checked> Type</label>
+        <label><input type="checkbox" class="column-filter" value="artist" checked> Artist</label>
+        <label><input type="checkbox" class="column-filter" value="song" checked> Song</label>
+        <label><input type="checkbox" class="column-filter" value="season"> Season</label>
+        <label><input type="checkbox" class="column-filter" value="year"> Year</label>
+    </fieldset>
+
+    <fieldset id="combineColumnSettings">
+        <legend>Combine columns</legend>
+        <label><input type="checkbox" id="combineAnimeEpisodeType"> Anime and type</label>
+        <label><input type="checkbox" id="combineSongArtist"> Song and artist</label>
+    </fieldset>
+
+    <fieldset>
+        <legend>Default</legend>
+        <div class="chart-setting-row default-sort-row">
+            <label for="defaultSortColumn">Sort</label>
+            <select id="defaultSortColumn">
+                <option value="anime">Anime</option>
+                <option value="episode">Episode</option>
+                <option value="type">Type</option>
+                <option value="artist">Artist</option>
+                <option value="song">Song</option>
+                <option value="season">Season</option>
+                <option value="year">Year</option>
+                <option value="songArtist">Song &amp; Artist</option>
+            </select>
+            <select id="defaultSortDirection" aria-label="Sort direction">
+                <option value="asc">Ascending</option>
+                <option value="desc">Descending</option>
+            </select>
+        </div>
+        <label id="defaultExactMatchControl" hidden>
+            <input type="checkbox" id="exactMatch">
+            Exact match
+        </label>
+    </fieldset>
+</section>
+</div>
