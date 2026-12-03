@@ -6,293 +6,290 @@ layout: default
 entry-title: >
   UNDER17
 ---
-<div id="tableContainer" style="display:none">
-    <table id="table1">
+<head>
+    <style>
+        #tableContainer { display: none; }
+    </style>
+</head>
+<div id="tableContainer">
+    <table class="alt-row" id="anime">
         <thead>
             <tr>
-                <td>
+                <th data-column="anime" scope="col">
                     Anime
-                </td>
-                <td>
+                </th>
+                <th data-column="type" scope="col">
                     Type
-                </td>
-                <td>
+                </th>
+                <th data-column="artist" scope="col">
                     Artist
-                </td>
-                <td>
+                </th>
+                <th data-column="song" scope="col">
                     Song
-                </td>
+                </th>
             </tr>
         </thead>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     DearS
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td rowspan="4">
+                <td data-column="artist">
                     UNDER17
                 </td>
-                <td>
+                <td data-column="song">
                     Love Slave
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td rowspan="2">
+                <td data-column="anime" rowspan="2">
                     Mouse
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td rowspan="3">
+                <td data-column="artist" rowspan="2">
                     UNDER17
                 </td>
-                <td>
+                <td data-column="song">
                     Mouse Chu Mouse
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="song">
                     I・N・Te・Li MOUSE (Optical Mix)
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Popotan
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     UNDER17
                 </td>
-                <td>
+                <td data-column="song">
                     Popotan Batake de Tsukamaete
                 </td>
             </tr>
         </tbody>
     </table>
-    <table id="table2">
+    <table class="alt-row" id="ongoing" style="display:none">
         <thead>
             <tr>
-                <td>
+                <th data-column="anime" scope="col">
                     Ongoing Anime
-                </td>
-                <td>
+                </th>
+                <th data-column="type" scope="col">
                     Type
-                </td>
-                <td>
+                </th>
+                <th data-column="artist" scope="col">
                     Artist
-                </td>
-                <td>
+                </th>
+                <th data-column="song" scope="col">
                     Song
-                </td>
+                </th>
             </tr>
         </thead>
     </table>
-    <table id="table3">
+    <table class="alt-row" id="movie">
         <thead>
             <tr>
-                <td>
+                <th data-column="anime" scope="col">
                     Movies / OVAs
-                </td>
-                <td>
+                </th>
+                <th data-column="type" scope="col">
                     Type
-                </td>
-                <td>
+                </th>
+                <th data-column="artist" scope="col">
                     Artist
-                </td>
-                <td>
+                </th>
+                <th data-column="song" scope="col">
                     Song
-                </td>
+                </th>
             </tr>
         </thead>
         <tbody>
             <tr>
-                <td rowspan="2">
+                <td data-column="anime" rowspan="2">
                     Kujibiki Unbalance
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td rowspan="6">
+                <td data-column="artist" rowspan="2">
                     UNDER17
                 </td>
-                <td>
+                <td data-column="song">
                     Kujibiki Unbalance
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="song">
                     Kagayaki Cyalume
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Milkyway (EP 1)
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td rowspan="4">
+                <td data-column="artist">
                     UNDER17
                 </td>
-                <td>
+                <td data-column="song">
                     Uwakishite Moee yo
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Milkyway (EP 2)
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td rowspan="3">
+                <td data-column="artist">
                     UNDER17
                 </td>
-                <td>
+                <td data-column="song">
                     Kimochi Tomaranainai
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Natsu-iro no Sunadokei
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td rowspan="2">
+                <td data-column="artist">
                     UNDER17
                 </td>
-                <td>
+                <td data-column="song">
                     Hajimete no Natsu
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Tenbatsu Angel Rabbie☆
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     UNDER17
                 </td>
-                <td>
+                <td data-column="song">
                     Tenbatsu! Angel Rabbie ~desu ver~
                 </td>
             </tr>
         </tbody>
     </table>
-    <table class="normal" id="table4">
+    <table class="alt-row ep-col" id="episode">
         <thead>
             <tr>
-                <td>
+                <th data-column="anime" scope="col">
                     Single Episode Songs
-                </td>
-                <td>
+                </th>
+                <th data-column="episode" scope="col">
                     Ep
-                </td>
-                <td>
+                </th>
+                <th data-column="type" scope="col">
                     Type
-                </td>
-                <td>
+                </th>
+                <th data-column="artist" scope="col">
                     Artist
-                </td>
-                <td>
+                </th>
+                <th data-column="song" scope="col">
                     Song
-                </td>
+                </th>
             </tr>
         </thead>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Genshiken
                 </td>
-                <td>
+                <td data-column="episode">
                     1
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     UNDER17
                 </td>
-                <td>
+                <td data-column="song">
                     Kujibiki Unbalance
                 </td>
             </tr>
         </tbody>
     </table>
-    <table class="normal" id="table5">
+    <table class="alt-row ep-col" id="insert" style="display:none">
         <thead>
             <tr>
-                <td>
+                <th data-column="anime" scope="col">
                     Insert Songs
-                </td>
-                <td>
+                </th>
+                <th data-column="episode" scope="col">
                     Ep
-                </td>
-                <td>
+                </th>
+                <th data-column="type" scope="col">
                     Type
-                </td>
-                <td>
+                </th>
+                <th data-column="artist" scope="col">
                     Artist
-                </td>
-                <td>
+                </th>
+                <th data-column="song" scope="col">
                     Song
-                </td>
+                </th>
             </tr>
         </thead>
     </table>
@@ -316,6 +313,6 @@ entry-title: >
 </div>
 <noscript>
     <style>
-        #tableContainer { display: block !important; }
+        #tableContainer { display: block; }
     </style>
 </noscript>

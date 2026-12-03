@@ -6,245 +6,240 @@ layout: default
 entry-title: >
   Mairimashita! Iruma-kun 2nd Season
 ---
-<div id="tableContainer" style="display:none">
-    <table id="table1">
+<head>
+    <style>
+        #tableContainer { display: none; }
+    </style>
+</head>
+<div id="tableContainer">
+    <table class="alt-row" id="anime">
         <thead>
             <tr>
-                <td>
+                <th data-column="anime" scope="col">
                     Anime
-                </td>
-                <td>
+                </th>
+                <th data-column="type" scope="col">
                     Type
-                </td>
-                <td>
+                </th>
+                <th data-column="artist" scope="col">
                     Artist
-                </td>
-                <td>
+                </th>
+                <th data-column="song" scope="col">
                     Song
-                </td>
+                </th>
             </tr>
         </thead>
         <tbody>
             <tr>
-                <td rowspan="2">
+                <td data-column="anime" rowspan="2">
                     Mairimashita! Iruma-kun 2nd Season
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     DA PUMP
                 </td>
-                <td>
+                <td data-column="song">
                     No! No! Satisfaction!
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Amatsuki
                 </td>
-                <td>
+                <td data-column="song">
                     Kokoro Showtime
                 </td>
             </tr>
         </tbody>
     </table>
-    <table id="table2">
+    <table class="alt-row" id="ongoing" style="display:none">
         <thead>
             <tr>
-                <td>
+                <th data-column="anime" scope="col">
                     Ongoing Anime
-                </td>
-                <td>
+                </th>
+                <th data-column="type" scope="col">
                     Type
-                </td>
-                <td>
+                </th>
+                <th data-column="artist" scope="col">
                     Artist
-                </td>
-                <td>
+                </th>
+                <th data-column="song" scope="col">
                     Song
-                </td>
+                </th>
             </tr>
         </thead>
     </table>
-    <table id="table3">
+    <table class="alt-row" id="movie" style="display:none">
         <thead>
             <tr>
-                <td>
+                <th data-column="anime" scope="col">
                     Movies / OVAs
-                </td>
-                <td>
+                </th>
+                <th data-column="type" scope="col">
                     Type
-                </td>
-                <td>
+                </th>
+                <th data-column="artist" scope="col">
                     Artist
-                </td>
-                <td>
+                </th>
+                <th data-column="song" scope="col">
                     Song
-                </td>
+                </th>
             </tr>
         </thead>
     </table>
-    <table class="normal" id="table4">
+    <table class="alt-row ep-col" id="episode">
         <thead>
             <tr>
-                <td>
+                <th data-column="anime" scope="col">
                     Single Episode Songs
-                </td>
-                <td>
+                </th>
+                <th data-column="episode" scope="col">
                     Ep
-                </td>
-                <td>
+                </th>
+                <th data-column="type" scope="col">
                     Type
-                </td>
-                <td>
+                </th>
+                <th data-column="artist" scope="col">
                     Artist
-                </td>
-                <td>
+                </th>
+                <th data-column="song" scope="col">
                     Song
-                </td>
+                </th>
             </tr>
         </thead>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Mairimashita! Iruma-kun 2nd Season
                 </td>
-                <td>
+                <td data-column="episode">
                     21
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Akuma Gakkou Babyls Seito no Minasan
                 </td>
-                <td>
+                <td data-column="song">
                     Akuma Gakkou Babyls Kouka
                 </td>
             </tr>
         </tbody>
     </table>
-    <table class="normal" id="table5">
+    <table class="alt-row ep-col" id="insert">
         <thead>
             <tr>
-                <td>
+                <th data-column="anime" scope="col">
                     Insert Songs
-                </td>
-                <td>
+                </th>
+                <th data-column="episode" scope="col">
                     Ep
-                </td>
-                <td>
+                </th>
+                <th data-column="type" scope="col">
                     Type
-                </td>
-                <td>
+                </th>
+                <th data-column="artist" scope="col">
                     Artist
-                </td>
-                <td>
+                </th>
+                <th data-column="song" scope="col">
                     Song
-                </td>
+                </th>
             </tr>
         </thead>
         <tbody>
             <tr>
-                <td rowspan="5">
+                <td data-column="anime" rowspan="5">
                     Mairimashita! Iruma-kun 2nd Season
                 </td>
-                <td>
+                <td data-column="episode">
                     3, 4
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Tatsuhisa Suzuki
                 </td>
-                <td>
+                <td data-column="song">
                     Ronove no Musical
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     12
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Valac Ikka
                 </td>
-                <td>
+                <td data-column="song">
                     Mai Mai Teacher
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     16
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Nao Touyama
                 </td>
-                <td>
+                <td data-column="song">
                     Koi Suru Otome wa Saikyou Muteki
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     19
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Valac Ikka
                 </td>
-                <td>
+                <td data-column="song">
                     Gaya Gaya Mori wa Supermarket
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     19
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Ayaka Asai
                 </td>
-                <td>
+                <td data-column="song">
                     Clara no Komoriuta
                 </td>
             </tr>
@@ -267,6 +262,6 @@ entry-title: >
 </div>
 <noscript>
     <style>
-        #tableContainer { display: block !important; }
+        #tableContainer { display: block; }
     </style>
 </noscript>

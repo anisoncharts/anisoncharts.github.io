@@ -6,223 +6,214 @@ layout: default
 entry-title: >
   Gintama°
 ---
-<div id="tableContainer" style="display:none">
-    <table id="table1">
+<head>
+    <style>
+        #tableContainer { display: none; }
+    </style>
+</head>
+<div id="tableContainer">
+    <table class="alt-row" id="anime">
         <thead>
             <tr>
-                <td>
+                <th data-column="anime" scope="col">
                     Anime
-                </td>
-                <td>
+                </th>
+                <th data-column="type" scope="col">
                     Type
-                </td>
-                <td>
+                </th>
+                <th data-column="artist" scope="col">
                     Artist
-                </td>
-                <td>
+                </th>
+                <th data-column="song" scope="col">
                     Song
-                </td>
+                </th>
             </tr>
         </thead>
         <tbody>
             <tr>
-                <td rowspan="8">
+                <td data-column="anime" rowspan="8">
                     Gintama°
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     BLUE ENCOUNT
                 </td>
-                <td>
+                <td data-column="song">
                     DAY×DAY
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     CHiCO with HoneyWorks
                 </td>
-                <td>
+                <td data-column="song">
                     Pride Kakumei
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     OKAMOTO'S
                 </td>
-                <td>
+                <td data-column="song">
                     Beautiful Days
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     DOES
                 </td>
-                <td>
+                <td data-column="song">
                     KNOW KNOW KNOW
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     NEGOTO
                 </td>
-                <td>
+                <td data-column="song">
                     DESTINY
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Aqua Timez
                 </td>
-                <td>
+                <td data-column="song">
                     Saigo made II
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     THREE LIGHTS DOWN KINGS
                 </td>
-                <td>
+                <td data-column="song">
                     Glorious Days
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Swimy
                 </td>
-                <td>
+                <td data-column="song">
                     Acchi Muite
                 </td>
             </tr>
         </tbody>
     </table>
-    <table id="table2">
+    <table class="alt-row" id="ongoing" style="display:none">
         <thead>
             <tr>
-                <td>
+                <th data-column="anime" scope="col">
                     Ongoing Anime
-                </td>
-                <td>
+                </th>
+                <th data-column="type" scope="col">
                     Type
-                </td>
-                <td>
+                </th>
+                <th data-column="artist" scope="col">
                     Artist
-                </td>
-                <td>
+                </th>
+                <th data-column="song" scope="col">
                     Song
-                </td>
+                </th>
             </tr>
         </thead>
     </table>
-    <table id="table3">
+    <table class="alt-row" id="movie" style="display:none">
         <thead>
             <tr>
-                <td>
+                <th data-column="anime" scope="col">
                     Movies / OVAs
-                </td>
-                <td>
+                </th>
+                <th data-column="type" scope="col">
                     Type
-                </td>
-                <td>
+                </th>
+                <th data-column="artist" scope="col">
                     Artist
-                </td>
-                <td>
+                </th>
+                <th data-column="song" scope="col">
                     Song
-                </td>
+                </th>
             </tr>
         </thead>
     </table>
-    <table class="normal" id="table4">
+    <table class="alt-row ep-col" id="episode" style="display:none">
         <thead>
             <tr>
-                <td>
+                <th data-column="anime" scope="col">
                     Single Episode Songs
-                </td>
-                <td>
+                </th>
+                <th data-column="episode" scope="col">
                     Ep
-                </td>
-                <td>
+                </th>
+                <th data-column="type" scope="col">
                     Type
-                </td>
-                <td>
+                </th>
+                <th data-column="artist" scope="col">
                     Artist
-                </td>
-                <td>
+                </th>
+                <th data-column="song" scope="col">
                     Song
-                </td>
+                </th>
             </tr>
         </thead>
     </table>
-    <table class="normal" id="table5">
+    <table class="alt-row ep-col" id="insert" style="display:none">
         <thead>
             <tr>
-                <td>
+                <th data-column="anime" scope="col">
                     Insert Songs
-                </td>
-                <td>
+                </th>
+                <th data-column="episode" scope="col">
                     Ep
-                </td>
-                <td>
+                </th>
+                <th data-column="type" scope="col">
                     Type
-                </td>
-                <td>
+                </th>
+                <th data-column="artist" scope="col">
                     Artist
-                </td>
-                <td>
+                </th>
+                <th data-column="song" scope="col">
                     Song
-                </td>
+                </th>
             </tr>
         </thead>
     </table>
@@ -241,6 +232,6 @@ entry-title: >
 </div>
 <noscript>
     <style>
-        #tableContainer { display: block !important; }
+        #tableContainer { display: block; }
     </style>
 </noscript>

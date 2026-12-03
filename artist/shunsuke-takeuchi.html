@@ -6,546 +6,535 @@ layout: default
 entry-title: >
   Shunsuke Takeuchi
 ---
-<div id="tableContainer" style="display:none">
-    <table id="table1">
+<head>
+    <style>
+        #tableContainer { display: none; }
+    </style>
+</head>
+<div id="tableContainer">
+    <table class="alt-row" id="anime">
         <thead>
             <tr>
-                <td>
+                <th data-column="anime" scope="col">
                     Anime
-                </td>
-                <td>
+                </th>
+                <th data-column="type" scope="col">
                     Type
-                </td>
-                <td>
+                </th>
+                <th data-column="artist" scope="col">
                     Artist
-                </td>
-                <td>
+                </th>
+                <th data-column="song" scope="col">
                     Song
-                </td>
+                </th>
             </tr>
         </thead>
         <tbody>
             <tr>
-                <td rowspan="2">
+                <td data-column="anime" rowspan="2">
                     Bakugan: Armored Alliance
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Rie Takahashi・Shunsuke Takeuchi
                 </td>
-                <td>
+                <td data-column="song">
                     PLANET HERO
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Shunsuke Takeuchi・Rie Takahashi
                 </td>
-                <td>
+                <td data-column="song">
                     Go! Bakugan Blow!
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Caligula
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Chiharu Sawashiro &amp; Shunsuke Takeuchi
                 </td>
-                <td>
+                <td data-column="song">
                     Paradigm Box
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Dame x Prince Anime Caravan
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Tomoaki Maeno, Shunsuke Takeuchi, Eiji Takemoto
                 </td>
-                <td>
+                <td data-column="song">
                     Promise
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Pop Team Epic
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Kenji Akabane &amp; Shunsuke Takeuchi
                 </td>
-                <td>
+                <td data-column="song">
                     POPPY PAPPY DAY
                 </td>
             </tr>
         </tbody>
     </table>
-    <table id="table2">
+    <table class="alt-row" id="ongoing" style="display:none">
         <thead>
             <tr>
-                <td>
+                <th data-column="anime" scope="col">
                     Ongoing Anime
-                </td>
-                <td>
+                </th>
+                <th data-column="type" scope="col">
                     Type
-                </td>
-                <td>
+                </th>
+                <th data-column="artist" scope="col">
                     Artist
-                </td>
-                <td>
+                </th>
+                <th data-column="song" scope="col">
                     Song
-                </td>
+                </th>
             </tr>
         </thead>
     </table>
-    <table id="table3">
+    <table class="alt-row" id="movie">
         <thead>
             <tr>
-                <td>
+                <th data-column="anime" scope="col">
                     Movies / OVAs
-                </td>
-                <td>
+                </th>
+                <th data-column="type" scope="col">
                     Type
-                </td>
-                <td>
+                </th>
+                <th data-column="artist" scope="col">
                     Artist
-                </td>
-                <td>
+                </th>
+                <th data-column="song" scope="col">
                     Song
-                </td>
+                </th>
             </tr>
         </thead>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Boku to Roboco Movie
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Shunsuke Takeuchi
                 </td>
-                <td>
+                <td data-column="song">
                     Ima, Koko de
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     King of Prism by Pretty Rhythm
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Toshiki Masuda VS Shunsuke Takeuchi
                 </td>
-                <td>
+                <td data-column="song">
                     EZ DO DANCE -K.O.P. REMIX-
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     King of Prism: Dramatic Prism.1
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Shunsuke Takeuchi
                 </td>
-                <td>
+                <td data-column="song">
                     survival dAnce ~no no cry more~ -Dramatic ver.-
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     King of Prism: Pride the Hero
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Shunsuke Takeuchi VS Tasuku Hatanaka
                 </td>
-                <td>
+                <td data-column="song">
                     EZ DO DANCE -THUNDER STORM ver.-
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Ryouma! The Prince of Tennis Shinsei Movie: Tennis no Ouji-sama
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Junko Minagawa &amp; Tomokazu Sugita, Shunsuke Takeuchi, Ryouta Takeuchi
                 </td>
-                <td>
+                <td data-column="song">
                     RAP FESTIVAL
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Starmyu in Halloween
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Soichiro Hoshi, Ryoutarou Okiayu, Nobunaga Shimazaki, Kengo Takanashi, Shunsuke Takeuchi
                 </td>
-                <td>
+                <td data-column="song">
                     Wanna be Scream?
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Versailles no Bara (Movie)
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Shunsuke Takeuchi
                 </td>
-                <td>
+                <td data-column="song">
                     Never surrender
                 </td>
             </tr>
         </tbody>
     </table>
-    <table class="normal" id="table4">
+    <table class="alt-row ep-col" id="episode">
         <thead>
             <tr>
-                <td>
+                <th data-column="anime" scope="col">
                     Single Episode Songs
-                </td>
-                <td>
+                </th>
+                <th data-column="episode" scope="col">
                     Ep
-                </td>
-                <td>
+                </th>
+                <th data-column="type" scope="col">
                     Type
-                </td>
-                <td>
+                </th>
+                <th data-column="artist" scope="col">
                     Artist
-                </td>
-                <td>
+                </th>
+                <th data-column="song" scope="col">
                     Song
-                </td>
+                </th>
             </tr>
         </thead>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     King of Prism: Shiny Seven Stars
                 </td>
-                <td>
+                <td data-column="episode">
                     9
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Shunsuke Takeuchi
                 </td>
-                <td>
+                <td data-column="song">
                     Silver and Gold dance
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Pop Team Epic
                 </td>
-                <td>
+                <td data-column="episode">
                     5
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Kenji Akabane &amp; Shunsuke Takeuchi
                 </td>
-                <td>
+                <td data-column="song">
                     POPPY PAPPY DAY (Route66 Mix)
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td rowspan="2">
+                <td data-column="anime" rowspan="2">
                     Tsukipro The Animation 2
                 </td>
-                <td>
+                <td data-column="episode">
                     6
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Toshiyuki Toyonaga, Taishi Murata, Chiharu Sawashiro, Natsuki Hanae, Yuuichirou Umehara, Shunsuke Takeuchi
                 </td>
-                <td>
+                <td data-column="song">
                     Kami Toke ni Ataru Toki
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     12
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Toshiyuki Toyonaga, Junta Terashima, Takuya Eguchi, Shunsuke Takeuchi
                 </td>
-                <td>
+                <td data-column="song">
                     Elements
                 </td>
             </tr>
         </tbody>
     </table>
-    <table class="normal" id="table5">
+    <table class="alt-row ep-col" id="insert">
         <thead>
             <tr>
-                <td>
+                <th data-column="anime" scope="col">
                     Insert Songs
-                </td>
-                <td>
+                </th>
+                <th data-column="episode" scope="col">
                     Ep
-                </td>
-                <td>
+                </th>
+                <th data-column="type" scope="col">
                     Type
-                </td>
-                <td>
+                </th>
+                <th data-column="artist" scope="col">
                     Artist
-                </td>
-                <td>
+                </th>
+                <th data-column="song" scope="col">
                     Song
-                </td>
+                </th>
             </tr>
         </thead>
         <tbody>
             <tr>
-                <td rowspan="2">
+                <td data-column="anime" rowspan="2">
                     King of Prism: Shiny Seven Stars
                 </td>
-                <td>
+                <td data-column="episode">
                     9
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Shunsuke Takeuchi
                 </td>
-                <td>
+                <td data-column="song">
                     survival dAnce ~no no cry more~
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     10
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Toshiki Masuda VS Shunsuke Takeuchi
                 </td>
-                <td>
+                <td data-column="song">
                     EZ DO DANCE -K.O.P. REMIX-
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td rowspan="2">
+                <td data-column="anime" rowspan="2">
                     Pop Team Epic
                 </td>
-                <td>
+                <td data-column="episode">
                     2
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td rowspan="2">
+                <td data-column="artist" rowspan="2">
                     Kenji Akabane &amp; Shunsuke Takeuchi
                 </td>
-                <td>
+                <td data-column="song">
                     Koishite♥Pop Team Epic
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     4
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="song">
                     LET'S POP TOGETHER
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td rowspan="2">
+                <td data-column="anime" rowspan="2">
                     Starmyu 2nd Season
                 </td>
-                <td>
+                <td data-column="episode">
                     5
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Nobunaga Shimazaki, Nobuhiko Okamoto, Arthur Lounsbery, Shunsuke Takeuchi
                 </td>
-                <td>
+                <td data-column="song">
                     Chinmoku no Dialogue
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     12
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     team Ootori, team Hiiragi, Kaou-kai, Ancient, Nobunaga Shimazaki, Kengo Takanashi, Yuuichirou Umehara, Shunsuke Takeuchi
                 </td>
-                <td>
+                <td data-column="song">
                     Gift ~Curtain Call~
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td rowspan="2">
+                <td data-column="anime" rowspan="2">
                     Starmyu 3rd Season
                 </td>
-                <td>
+                <td data-column="episode">
                     5
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td rowspan="2">
+                <td data-column="artist" rowspan="2">
                     Yuuichirou Umehara &amp; Shunsuke Takeuchi
                 </td>
-                <td>
+                <td data-column="song">
                     REFLECTION
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     5
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="song">
                     FIND OUT
                 </td>
             </tr>
@@ -585,6 +574,6 @@ entry-title: >
 </div>
 <noscript>
     <style>
-        #tableContainer { display: block !important; }
+        #tableContainer { display: block; }
     </style>
 </noscript>

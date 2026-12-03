@@ -6,546 +6,501 @@ layout: default
 entry-title: >
   Love Live! Nijigasaki Gakuen School Idol Doukoukai 2nd Season
 ---
-<div id="tableContainer" style="display:none">
-    <table id="table1">
+<head>
+    <style>
+        #tableContainer { display: none; }
+    </style>
+</head>
+<div id="tableContainer">
+    <table class="alt-row" id="anime">
         <thead>
             <tr>
-                <td>
+                <th data-column="anime" scope="col">
                     Anime
-                </td>
-                <td>
+                </th>
+                <th data-column="type" scope="col">
                     Type
-                </td>
-                <td>
+                </th>
+                <th data-column="artist" scope="col">
                     Artist
-                </td>
-                <td>
+                </th>
+                <th data-column="song" scope="col">
                     Song
-                </td>
+                </th>
             </tr>
         </thead>
         <tbody>
             <tr>
-                <td rowspan="2">
+                <td data-column="anime" rowspan="2">
                     Love Live! Nijigasaki Gakuen School Idol Doukoukai 2nd Season
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td rowspan="2">
+                <td data-column="artist" rowspan="2">
                     Nijigasaki Gakuen School Idol Doukoukai
                 </td>
-                <td>
+                <td data-column="song">
                     Colorful Dreams! Colorful Smiles!
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="song">
                     Yume ga Bokura no Taiyou sa
                 </td>
             </tr>
         </tbody>
     </table>
-    <table id="table2">
+    <table class="alt-row" id="ongoing" style="display:none">
         <thead>
             <tr>
-                <td>
+                <th data-column="anime" scope="col">
                     Ongoing Anime
-                </td>
-                <td>
+                </th>
+                <th data-column="type" scope="col">
                     Type
-                </td>
-                <td>
+                </th>
+                <th data-column="artist" scope="col">
                     Artist
-                </td>
-                <td>
+                </th>
+                <th data-column="song" scope="col">
                     Song
-                </td>
+                </th>
             </tr>
         </thead>
     </table>
-    <table id="table3">
+    <table class="alt-row" id="movie" style="display:none">
         <thead>
             <tr>
-                <td>
+                <th data-column="anime" scope="col">
                     Movies / OVAs
-                </td>
-                <td>
+                </th>
+                <th data-column="type" scope="col">
                     Type
-                </td>
-                <td>
+                </th>
+                <th data-column="artist" scope="col">
                     Artist
-                </td>
-                <td>
+                </th>
+                <th data-column="song" scope="col">
                     Song
-                </td>
+                </th>
             </tr>
         </thead>
     </table>
-    <table class="normal" id="table4">
+    <table class="alt-row ep-col" id="episode" style="display:none">
         <thead>
             <tr>
-                <td>
+                <th data-column="anime" scope="col">
                     Single Episode Songs
-                </td>
-                <td>
+                </th>
+                <th data-column="episode" scope="col">
                     Ep
-                </td>
-                <td>
+                </th>
+                <th data-column="type" scope="col">
                     Type
-                </td>
-                <td>
+                </th>
+                <th data-column="artist" scope="col">
                     Artist
-                </td>
-                <td>
+                </th>
+                <th data-column="song" scope="col">
                     Song
-                </td>
+                </th>
             </tr>
         </thead>
     </table>
-    <table class="normal" id="table5">
+    <table class="alt-row ep-col" id="insert">
         <thead>
             <tr>
-                <td>
+                <th data-column="anime" scope="col">
                     Insert Songs
-                </td>
-                <td>
+                </th>
+                <th data-column="episode" scope="col">
                     Ep
-                </td>
-                <td>
+                </th>
+                <th data-column="type" scope="col">
                     Type
-                </td>
-                <td>
+                </th>
+                <th data-column="artist" scope="col">
                     Artist
-                </td>
-                <td>
+                </th>
+                <th data-column="song" scope="col">
                     Song
-                </td>
+                </th>
             </tr>
         </thead>
         <tbody>
             <tr>
-                <td rowspan="23">
+                <td data-column="anime" rowspan="23">
                     Love Live! Nijigasaki Gakuen School Idol Doukoukai 2nd Season
                 </td>
-                <td>
+                <td data-column="episode">
                     1
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Akina Homoto
                 </td>
-                <td>
+                <td data-column="song">
                     Eutopia
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     3
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     QU4RTZ
                 </td>
-                <td>
+                <td data-column="song">
                     ENJOY IT!
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     4
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     DiverDiva
                 </td>
-                <td>
+                <td data-column="song">
                     Eternal Light
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     6
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td rowspan="2">
+                <td data-column="artist" rowspan="2">
                     A・ZU・NA
                 </td>
-                <td>
+                <td data-column="song">
                     Infinity! Our wings!!
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     6, 7
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="song">
                     Dream Land! Dream World!
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     7
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Moeka Koizumi
                 </td>
-                <td>
+                <td data-column="song">
                     EMOTION
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     8
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Akina Homoto
                 </td>
-                <td>
+                <td data-column="song">
                     Queendom
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     8
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Nijigasaki Gakuen School Idol Doukoukai
                 </td>
-                <td>
+                <td data-column="song">
                     TOKIMEKI Runners (TV Anime Insert Song Ver.)
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     9
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Shu Uchida
                 </td>
-                <td>
+                <td data-column="song">
                     stars we chase
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     10
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Nijigasaki Gakuen School Idol Doukoukai
                 </td>
-                <td>
+                <td data-column="song">
                     Love U my friends (TV Anime Insert Song Ver.)
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     13
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Akina Homoto
                 </td>
-                <td>
+                <td data-column="song">
                     Ye Mingzhu
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     13
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Mayu Sagara
                 </td>
-                <td>
+                <td data-column="song">
                     ☆Wonderland☆
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     13
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Akari Kitou
                 </td>
-                <td>
+                <td data-column="song">
                     My Own Fairy-Tale
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     13
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Maria Sashide
                 </td>
-                <td>
+                <td data-column="song">
                     Koe Tsunagou yo
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     13
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Chiemi Tanaka
                 </td>
-                <td>
+                <td data-column="song">
                     Teretelepathy
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     13
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Shu Uchida
                 </td>
-                <td>
+                <td data-column="song">
                     Toy Doll
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     13
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Miyu Kubota
                 </td>
-                <td>
+                <td data-column="song">
                     Wish
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     13
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Natsumi Murakami
                 </td>
-                <td>
+                <td data-column="song">
                     Yuu &amp; Ai
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     13
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Moeka Koizumi
                 </td>
-                <td>
+                <td data-column="song">
                     Aoi Canaria
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     13
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Kaori Maeda
                 </td>
-                <td>
+                <td data-column="song">
                     Audrey
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     13
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Tomori Kusunoki
                 </td>
-                <td>
+                <td data-column="song">
                     MELODY
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     13
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Aguri Oonishi
                 </td>
-                <td>
+                <td data-column="song">
                     Kaika Sengen
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     13
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Nijigasaki Gakuen School Idol Doukoukai
                 </td>
-                <td>
+                <td data-column="song">
                     Future Parade
                 </td>
             </tr>
@@ -584,6 +539,6 @@ entry-title: >
 </div>
 <noscript>
     <style>
-        #tableContainer { display: block !important; }
+        #tableContainer { display: block; }
     </style>
 </noscript>

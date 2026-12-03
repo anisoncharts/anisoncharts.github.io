@@ -6,347 +6,344 @@ layout: default
 entry-title: >
   T.M.Revolution
 ---
-<div id="tableContainer" style="display:none">
-    <table id="table1">
+<head>
+    <style>
+        #tableContainer { display: none; }
+    </style>
+</head>
+<div id="tableContainer">
+    <table class="alt-row" id="anime">
         <thead>
             <tr>
-                <td>
+                <th data-column="anime" scope="col">
                     Anime
-                </td>
-                <td>
+                </th>
+                <th data-column="type" scope="col">
                     Type
-                </td>
-                <td>
+                </th>
+                <th data-column="artist" scope="col">
                     Artist
-                </td>
-                <td>
+                </th>
+                <th data-column="song" scope="col">
                     Song
-                </td>
+                </th>
             </tr>
         </thead>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Kakumeiki Valvrave
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     T.M.Revolution×Nana Mizuki
                 </td>
-                <td>
+                <td data-column="song">
                     Preserved Roses
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Kakumeiki Valvrave 2nd Season
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Nana Mizuki×T.M.Revolution
                 </td>
-                <td>
+                <td data-column="song">
                     Kakumei Dualism
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Kidou Senshi Gundam SEED
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td rowspan="8">
+                <td data-column="artist">
                     T.M.Revolution
                 </td>
-                <td>
+                <td data-column="song">
                     INVOKE
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Kidou Senshi Gundam SEED Destiny
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td rowspan="7">
+                <td data-column="artist">
                     T.M.Revolution
                 </td>
-                <td>
+                <td data-column="song">
                     ignited
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Kidou Senshi Gundam SEED Destiny HD Remaster
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td rowspan="6">
+                <td data-column="artist">
                     T.M.Revolution
                 </td>
-                <td>
+                <td data-column="song">
                     vestige
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td rowspan="2">
+                <td data-column="anime" rowspan="2">
                     Marvel Disk Wars: The Avengers
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td rowspan="5">
+                <td data-column="artist" rowspan="2">
                     T.M.Revolution
                 </td>
-                <td>
+                <td data-column="song">
                     Tsuki Yabureru -Time to SMASH!
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="song">
                     Thread of fate
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Rurouni Kenshin: Meiji Kenkaku Romantan
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td rowspan="3">
+                <td data-column="artist">
                     T.M.Revolution
                 </td>
-                <td>
+                <td data-column="song">
                     HEART OF SWORD ~Yoake Mae~
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Sengoku Basara Ni
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td rowspan="2">
+                <td data-column="artist">
                     T.M.Revolution
                 </td>
-                <td>
+                <td data-column="song">
                     SWORD SUMMIT
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Soul Eater
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     T.M.Revolution
                 </td>
-                <td>
+                <td data-column="song">
                     resonance
                 </td>
             </tr>
         </tbody>
     </table>
-    <table id="table2">
+    <table class="alt-row" id="ongoing" style="display:none">
         <thead>
             <tr>
-                <td>
+                <th data-column="anime" scope="col">
                     Ongoing Anime
-                </td>
-                <td>
+                </th>
+                <th data-column="type" scope="col">
                     Type
-                </td>
-                <td>
+                </th>
+                <th data-column="artist" scope="col">
                     Artist
-                </td>
-                <td>
+                </th>
+                <th data-column="song" scope="col">
                     Song
-                </td>
+                </th>
             </tr>
         </thead>
     </table>
-    <table id="table3">
+    <table class="alt-row" id="movie">
         <thead>
             <tr>
-                <td>
+                <th data-column="anime" scope="col">
                     Movies / OVAs
-                </td>
-                <td>
+                </th>
+                <th data-column="type" scope="col">
                     Type
-                </td>
-                <td>
+                </th>
+                <th data-column="artist" scope="col">
                     Artist
-                </td>
-                <td>
+                </th>
+                <th data-column="song" scope="col">
                     Song
-                </td>
+                </th>
             </tr>
         </thead>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Bleach Movie 4: Jigoku-hen
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td rowspan="3">
+                <td data-column="artist">
                     T.M.Revolution
                 </td>
-                <td>
+                <td data-column="song">
                     Save The One, Save The All
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td rowspan="2">
+                <td data-column="anime" rowspan="2">
                     Sengoku Basara Movie: The Last Party
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td rowspan="2">
+                <td data-column="artist" rowspan="2">
                     T.M.Revolution
                 </td>
-                <td>
+                <td data-column="song">
                     FLAGS
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="song">
                     The party must go on
                 </td>
             </tr>
         </tbody>
     </table>
-    <table class="normal" id="table4">
+    <table class="alt-row ep-col" id="episode">
         <thead>
             <tr>
-                <td>
+                <th data-column="anime" scope="col">
                     Single Episode Songs
-                </td>
-                <td>
+                </th>
+                <th data-column="episode" scope="col">
                     Ep
-                </td>
-                <td>
+                </th>
+                <th data-column="type" scope="col">
                     Type
-                </td>
-                <td>
+                </th>
+                <th data-column="artist" scope="col">
                     Artist
-                </td>
-                <td>
+                </th>
+                <th data-column="song" scope="col">
                     Song
-                </td>
+                </th>
             </tr>
         </thead>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     ReLIFE
                 </td>
-                <td>
+                <td data-column="episode">
                     2
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     T.M.Revolution
                 </td>
-                <td>
+                <td data-column="song">
                     HOT LIMIT
                 </td>
             </tr>
         </tbody>
     </table>
-    <table class="normal" id="table5">
+    <table class="alt-row ep-col" id="insert" style="display:none">
         <thead>
             <tr>
-                <td>
+                <th data-column="anime" scope="col">
                     Insert Songs
-                </td>
-                <td>
+                </th>
+                <th data-column="episode" scope="col">
                     Ep
-                </td>
-                <td>
+                </th>
+                <th data-column="type" scope="col">
                     Type
-                </td>
-                <td>
+                </th>
+                <th data-column="artist" scope="col">
                     Artist
-                </td>
-                <td>
+                </th>
+                <th data-column="song" scope="col">
                     Song
-                </td>
+                </th>
             </tr>
         </thead>
     </table>
@@ -373,6 +370,6 @@ entry-title: >
 </div>
 <noscript>
     <style>
-        #tableContainer { display: block !important; }
+        #tableContainer { display: block; }
     </style>
 </noscript>

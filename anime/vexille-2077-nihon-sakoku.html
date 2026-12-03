@@ -6,297 +6,276 @@ layout: default
 entry-title: >
   Vexille: 2077 Nihon Sakoku
 ---
-<div id="tableContainer" style="display:none">
-    <table id="table1">
+<head>
+    <style>
+        #tableContainer { display: none; }
+    </style>
+</head>
+<div id="tableContainer">
+    <table class="alt-row" id="anime" style="display:none">
         <thead>
             <tr>
-                <td>
+                <th data-column="anime" scope="col">
                     Anime
-                </td>
-                <td>
+                </th>
+                <th data-column="type" scope="col">
                     Type
-                </td>
-                <td>
+                </th>
+                <th data-column="artist" scope="col">
                     Artist
-                </td>
-                <td>
+                </th>
+                <th data-column="song" scope="col">
                     Song
-                </td>
+                </th>
             </tr>
         </thead>
     </table>
-    <table id="table2">
+    <table class="alt-row" id="ongoing" style="display:none">
         <thead>
             <tr>
-                <td>
+                <th data-column="anime" scope="col">
                     Ongoing Anime
-                </td>
-                <td>
+                </th>
+                <th data-column="type" scope="col">
                     Type
-                </td>
-                <td>
+                </th>
+                <th data-column="artist" scope="col">
                     Artist
-                </td>
-                <td>
+                </th>
+                <th data-column="song" scope="col">
                     Song
-                </td>
+                </th>
             </tr>
         </thead>
     </table>
-    <table id="table3">
+    <table class="alt-row" id="movie">
         <thead>
             <tr>
-                <td>
+                <th data-column="anime" scope="col">
                     Movies / OVAs
-                </td>
-                <td>
+                </th>
+                <th data-column="type" scope="col">
                     Type
-                </td>
-                <td>
+                </th>
+                <th data-column="artist" scope="col">
                     Artist
-                </td>
-                <td>
+                </th>
+                <th data-column="song" scope="col">
                     Song
-                </td>
+                </th>
             </tr>
         </thead>
         <tbody>
             <tr>
-                <td rowspan="13">
+                <td data-column="anime" rowspan="13">
                     Vexille: 2077 Nihon Sakoku
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Basement Jaxx feat. Linda Lewis
                 </td>
-                <td>
+                <td data-column="song">
                     Close Your Eyes
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     mink
                 </td>
-                <td>
+                <td data-column="song">
                     Together again
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td rowspan="2">
+                <td data-column="artist" rowspan="2">
                     BOOM BOOM SATELLITES
                 </td>
-                <td>
+                <td data-column="song">
                     EASY ACTION
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="song">
                     FIENDS
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     The Prodigy
                 </td>
-                <td>
+                <td data-column="song">
                     The Shadow
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Underworld
                 </td>
-                <td>
+                <td data-column="song">
                     Food A Ready
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Asian Dub Foundation
                 </td>
-                <td>
+                <td data-column="song">
                     Target Practice
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     DJ Shadow
                 </td>
-                <td>
+                <td data-column="song">
                     Outsider Intro - Instrumental
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     M.I.A
                 </td>
-                <td>
+                <td data-column="song">
                     Bird Flu
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Carl Craig
                 </td>
-                <td>
+                <td data-column="song">
                     Future Love Theme
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Black Strobe
                 </td>
-                <td>
+                <td data-column="song">
                     Brenn Di Ega Kjerke - Vexille Mix
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Various
                 </td>
-                <td>
+                <td data-column="song">
                     Cutz
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Dead Can Dance
                 </td>
-                <td>
+                <td data-column="song">
                     Host of Seraphim
                 </td>
             </tr>
         </tbody>
     </table>
-    <table class="normal" id="table4">
+    <table class="alt-row ep-col" id="episode" style="display:none">
         <thead>
             <tr>
-                <td>
+                <th data-column="anime" scope="col">
                     Single Episode Songs
-                </td>
-                <td>
+                </th>
+                <th data-column="episode" scope="col">
                     Ep
-                </td>
-                <td>
+                </th>
+                <th data-column="type" scope="col">
                     Type
-                </td>
-                <td>
+                </th>
+                <th data-column="artist" scope="col">
                     Artist
-                </td>
-                <td>
+                </th>
+                <th data-column="song" scope="col">
                     Song
-                </td>
+                </th>
             </tr>
         </thead>
     </table>
-    <table class="normal" id="table5">
+    <table class="alt-row ep-col" id="insert" style="display:none">
         <thead>
             <tr>
-                <td>
+                <th data-column="anime" scope="col">
                     Insert Songs
-                </td>
-                <td>
+                </th>
+                <th data-column="episode" scope="col">
                     Ep
-                </td>
-                <td>
+                </th>
+                <th data-column="type" scope="col">
                     Type
-                </td>
-                <td>
+                </th>
+                <th data-column="artist" scope="col">
                     Artist
-                </td>
-                <td>
+                </th>
+                <th data-column="song" scope="col">
                     Song
-                </td>
+                </th>
             </tr>
         </thead>
     </table>
@@ -320,6 +299,6 @@ entry-title: >
 </div>
 <noscript>
     <style>
-        #tableContainer { display: block !important; }
+        #tableContainer { display: block; }
     </style>
 </noscript>

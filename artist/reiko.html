@@ -6,399 +6,390 @@ layout: default
 entry-title: >
   Reiko
 ---
-<div id="tableContainer" style="display:none">
-    <table id="table1">
+<head>
+    <style>
+        #tableContainer { display: none; }
+    </style>
+</head>
+<div id="tableContainer">
+    <table class="alt-row" id="anime">
         <thead>
             <tr>
-                <td>
+                <th data-column="anime" scope="col">
                     Anime
-                </td>
-                <td>
+                </th>
+                <th data-column="type" scope="col">
                     Type
-                </td>
-                <td>
+                </th>
+                <th data-column="artist" scope="col">
                     Artist
-                </td>
-                <td>
+                </th>
+                <th data-column="song" scope="col">
                     Song
-                </td>
+                </th>
             </tr>
         </thead>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Ima, Soko ni Iru Boku
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td rowspan="2">
+                <td data-column="artist">
                     Reiko Yasuhara
                 </td>
-                <td>
+                <td data-column="song">
                     Komoriuta...
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Kazemakase Tsukikage Ran
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Reiko Yasuhara
                 </td>
-                <td>
+                <td data-column="song">
                     Kazemakase 2
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td rowspan="2">
+                <td data-column="anime" rowspan="2">
                     Mahou no Stage Fancy Lala
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td rowspan="2">
+                <td data-column="artist" rowspan="2">
                     Reiko Omori
                 </td>
-                <td>
+                <td data-column="song">
                     LaLaLa~Kuchibiru ni Negai wo Komete~
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="song">
                     Shiawase na Ki・Bu・N
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Marshmallow Times
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Nao with Misato Fukuen &amp; Reiko Takagi
                 </td>
-                <td>
+                <td data-column="song">
                     Spicy Days
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td rowspan="2">
+                <td data-column="anime" rowspan="2">
                     Nyani ga Nyandaa Nyandaa Kamen
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td rowspan="2">
+                <td data-column="artist" rowspan="2">
                     Reiko Omori
                 </td>
-                <td>
+                <td data-column="song">
                     Yume no Manto
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="song">
                     Kokoro no Mori de
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Ojarumaru 11th Season
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Reiko Mizumachi
                 </td>
-                <td>
+                <td data-column="song">
                     Bokura no Sekai
                 </td>
             </tr>
         </tbody>
     </table>
-    <table id="table2">
+    <table class="alt-row" id="ongoing" style="display:none">
         <thead>
             <tr>
-                <td>
+                <th data-column="anime" scope="col">
                     Ongoing Anime
-                </td>
-                <td>
+                </th>
+                <th data-column="type" scope="col">
                     Type
-                </td>
-                <td>
+                </th>
+                <th data-column="artist" scope="col">
                     Artist
-                </td>
-                <td>
+                </th>
+                <th data-column="song" scope="col">
                     Song
-                </td>
+                </th>
             </tr>
         </thead>
     </table>
-    <table id="table3">
+    <table class="alt-row" id="movie">
         <thead>
             <tr>
-                <td>
+                <th data-column="anime" scope="col">
                     Movies / OVAs
-                </td>
-                <td>
+                </th>
+                <th data-column="type" scope="col">
                     Type
-                </td>
-                <td>
+                </th>
+                <th data-column="artist" scope="col">
                     Artist
-                </td>
-                <td>
+                </th>
+                <th data-column="song" scope="col">
                     Song
-                </td>
+                </th>
             </tr>
         </thead>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Animation Seisaku Shinkou Kuromi-chan
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Kazuya Ichijou, Mieko Ichikawa, Eiji Itou, Rika Komatsu, Yoshiaki Matsumoto, Mayumi Misawa, Masahito Yabe, Reiko Yasuhara
                 </td>
-                <td>
+                <td data-column="song">
                     Taijani Ondo
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Animation Seisaku Shinkou Kuromi-chan 2
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Reiko Yasuhara
                 </td>
-                <td>
+                <td data-column="song">
                     Tsubasa
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Korasho no Kaitei Wakuwaku Daibouken! Movie
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Reiko Ooshima
                 </td>
-                <td>
+                <td data-column="song">
                     Kirari Kirari
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Meitantei Conan Movie 07: Meikyuu no Crossroad
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Reiko
                 </td>
-                <td>
+                <td data-column="song">
                     Kimi ga Ireba
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td rowspan="2">
+                <td data-column="anime" rowspan="2">
                     Shou-chan Sora wo Tobu
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td rowspan="2">
+                <td data-column="artist" rowspan="2">
                     Reiko Ishikawa
                 </td>
-                <td rowspan="2">
+                <td data-column="song" rowspan="2">
                     Dokoka de Shiawase ga
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
-                </td>
-                <td class="emptytd">
-                </td>
-                <td class="emptytd">
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Wakuwaku Hakubutsukan Adventure
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Reiko Ooshima
                 </td>
-                <td>
+                <td data-column="song">
                     Kirari Kirari
                 </td>
             </tr>
         </tbody>
     </table>
-    <table class="normal" id="table4">
+    <table class="alt-row ep-col" id="episode">
         <thead>
             <tr>
-                <td>
+                <th data-column="anime" scope="col">
                     Single Episode Songs
-                </td>
-                <td>
+                </th>
+                <th data-column="episode" scope="col">
                     Ep
-                </td>
-                <td>
+                </th>
+                <th data-column="type" scope="col">
                     Type
-                </td>
-                <td>
+                </th>
+                <th data-column="artist" scope="col">
                     Artist
-                </td>
-                <td>
+                </th>
+                <th data-column="song" scope="col">
                     Song
-                </td>
+                </th>
             </tr>
         </thead>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     ClassicaLoid
                 </td>
-                <td>
+                <td data-column="episode">
                     11
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Tsunku feat. Meruo Hisaoka, Kaori Horiuchi, Reiko Kubota &amp; The Icchoume Choir
                 </td>
-                <td>
+                <td data-column="song">
                     SHALALA Nayandetemo Kaiketsusen ~Kurumi Wari Ningyou yori~
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Love Hina Christmas Special: Silent Eve
                 </td>
-                <td>
+                <td data-column="episode">
                     1
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Yui Horie, Masayo Kurata, Yuu Asakawa, Reiko Takagi, Junko Noda, Satsuki Yukino, Yumiko Kobayashi
                 </td>
-                <td>
+                <td data-column="song">
                     Shukufuku
                 </td>
             </tr>
         </tbody>
     </table>
-    <table class="normal" id="table5">
+    <table class="alt-row ep-col" id="insert" style="display:none">
         <thead>
             <tr>
-                <td>
+                <th data-column="anime" scope="col">
                     Insert Songs
-                </td>
-                <td>
+                </th>
+                <th data-column="episode" scope="col">
                     Ep
-                </td>
-                <td>
+                </th>
+                <th data-column="type" scope="col">
                     Type
-                </td>
-                <td>
+                </th>
+                <th data-column="artist" scope="col">
                     Artist
-                </td>
-                <td>
+                </th>
+                <th data-column="song" scope="col">
                     Song
-                </td>
+                </th>
             </tr>
         </thead>
     </table>
@@ -428,6 +419,6 @@ entry-title: >
 </div>
 <noscript>
     <style>
-        #tableContainer { display: block !important; }
+        #tableContainer { display: block; }
     </style>
 </noscript>

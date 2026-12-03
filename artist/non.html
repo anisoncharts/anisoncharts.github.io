@@ -6,323 +6,328 @@ layout: default
 entry-title: >
   NON
 ---
-<div id="tableContainer" style="display:none">
-    <table id="table1">
+<head>
+    <style>
+        #tableContainer { display: none; }
+    </style>
+</head>
+<div id="tableContainer">
+    <table class="alt-row" id="anime">
         <thead>
             <tr>
-                <td>
+                <th data-column="anime" scope="col">
                     Anime
-                </td>
-                <td>
+                </th>
+                <th data-column="type" scope="col">
                     Type
-                </td>
-                <td>
+                </th>
+                <th data-column="artist" scope="col">
                     Artist
-                </td>
-                <td>
+                </th>
+                <th data-column="song" scope="col">
                     Song
-                </td>
+                </th>
             </tr>
         </thead>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Ganbare Goemon
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     NONKEYS
                 </td>
-                <td>
+                <td data-column="song">
                     You're mine
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     GetBackers
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     NONA REEVES feat. YOU THE ROCK★
                 </td>
-                <td>
+                <td data-column="song">
                     CHANGIN'
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Keroro Gunsou
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     NON STYLE
                 </td>
-                <td>
+                <td data-column="song">
                     Nikoniko Champ
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Parappa the Rapper
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     NONA REEVES
                 </td>
-                <td>
+                <td data-column="song">
                     LOVE TOGETHER~Parappa Rapper MIX~
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Rurouni Kenshin: Meiji Kenkaku Romantan (2023)
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td rowspan="2">
+                <td data-column="artist">
                     KID PHENOMENON
                 </td>
-                <td>
+                <td data-column="song">
                     Sonzai Shoumei
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Tensei Akujo no Kuro Rekishi
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     KID PHENOMENON
                 </td>
-                <td>
+                <td data-column="song">
                     Black Flame
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Vanitas no Karte 2nd Season
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     MONONKVL
                 </td>
-                <td>
+                <td data-column="song">
                     salvation
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Yozakura-san Chi no Daisakusen 2nd Season Part 2
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     KID PHENOMENON
                 </td>
-                <td>
+                <td data-column="song">
                     I'm still breathing
                 </td>
             </tr>
         </tbody>
     </table>
-    <table id="table2">
+    <table class="alt-row" id="ongoing" style="display:none">
         <thead>
             <tr>
-                <td>
+                <th data-column="anime" scope="col">
                     Ongoing Anime
-                </td>
-                <td>
+                </th>
+                <th data-column="type" scope="col">
                     Type
-                </td>
-                <td>
+                </th>
+                <th data-column="artist" scope="col">
                     Artist
-                </td>
-                <td>
+                </th>
+                <th data-column="song" scope="col">
                     Song
-                </td>
+                </th>
             </tr>
         </thead>
     </table>
-    <table id="table3">
+    <table class="alt-row" id="movie">
         <thead>
             <tr>
-                <td>
+                <th data-column="anime" scope="col">
                     Movies / OVAs
-                </td>
-                <td>
+                </th>
+                <th data-column="type" scope="col">
                     Type
-                </td>
-                <td>
+                </th>
+                <th data-column="artist" scope="col">
                     Artist
-                </td>
-                <td>
+                </th>
+                <th data-column="song" scope="col">
                     Song
-                </td>
+                </th>
             </tr>
         </thead>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Lion Shounen
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     NON
                 </td>
-                <td>
+                <td data-column="song">
                     Kono Hibi yo Uta ni Nare
                 </td>
             </tr>
         </tbody>
     </table>
-    <table class="normal" id="table4">
+    <table class="alt-row ep-col" id="episode">
         <thead>
             <tr>
-                <td>
+                <th data-column="anime" scope="col">
                     Single Episode Songs
-                </td>
-                <td>
+                </th>
+                <th data-column="episode" scope="col">
                     Ep
-                </td>
-                <td>
+                </th>
+                <th data-column="type" scope="col">
                     Type
-                </td>
-                <td>
+                </th>
+                <th data-column="artist" scope="col">
                     Artist
-                </td>
-                <td>
+                </th>
+                <th data-column="song" scope="col">
                     Song
-                </td>
+                </th>
             </tr>
         </thead>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Osananajimi no Carbou
                 </td>
-                <td>
+                <td data-column="episode">
                     1
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     RUI・TAIKI・KANON
                 </td>
-                <td>
+                <td data-column="song">
                     Forked Road
                 </td>
             </tr>
         </tbody>
     </table>
-    <table class="normal" id="table5">
+    <table class="alt-row ep-col" id="insert">
         <thead>
             <tr>
-                <td>
+                <th data-column="anime" scope="col">
                     Insert Songs
-                </td>
-                <td>
+                </th>
+                <th data-column="episode" scope="col">
                     Ep
-                </td>
-                <td>
+                </th>
+                <th data-column="type" scope="col">
                     Type
-                </td>
-                <td>
+                </th>
+                <th data-column="artist" scope="col">
                     Artist
-                </td>
-                <td>
+                </th>
+                <th data-column="song" scope="col">
                     Song
-                </td>
+                </th>
             </tr>
         </thead>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     New Panty &amp; Stocking with Garterbelt
                 </td>
-                <td>
+                <td data-column="episode">
                     1
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     KM &amp; ☆Taku Takahashi with Lil'Leise But Gold &amp; MANON
                 </td>
-                <td>
+                <td data-column="song">
                     Trouble Maker
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Star Wars: Visions
                 </td>
-                <td>
+                <td data-column="episode">
                     2
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     NONPE
                 </td>
-                <td>
+                <td data-column="song">
                     GALACTIC DREAMER
                 </td>
             </tr>
@@ -350,6 +355,6 @@ entry-title: >
 </div>
 <noscript>
     <style>
-        #tableContainer { display: block !important; }
+        #tableContainer { display: block; }
     </style>
 </noscript>

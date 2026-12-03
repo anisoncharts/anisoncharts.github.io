@@ -6,1285 +6,1226 @@ layout: default
 entry-title: >
   Kana Asumi
 ---
-<div id="tableContainer" style="display:none">
-    <table id="table1">
+<head>
+    <style>
+        #tableContainer { display: none; }
+    </style>
+</head>
+<div id="tableContainer">
+    <table class="alt-row" id="anime">
         <thead>
             <tr>
-                <td>
+                <th data-column="anime" scope="col">
                     Anime
-                </td>
-                <td>
+                </th>
+                <th data-column="type" scope="col">
                     Type
-                </td>
-                <td>
+                </th>
+                <th data-column="artist" scope="col">
                     Artist
-                </td>
-                <td>
+                </th>
+                <th data-column="song" scope="col">
                     Song
-                </td>
+                </th>
             </tr>
         </thead>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     3-Nen D-gumi Glass no Kamen
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Kana Asumi &amp; Rumi Ookubo feat. Yuki Kaji
                 </td>
-                <td>
+                <td data-column="song">
                     Tasogare no End
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Busou Shinki
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Kana Asumi, Minori Chihara, Kaori Mizuhashi, Megumi Nakajima
                 </td>
-                <td>
+                <td data-column="song">
                     Install x Dream
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Hidamari Sketch
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td rowspan="2">
+                <td data-column="artist">
                     Kana Asumi, Kaori Mizuhashi, Yuuko Gotou, Ryoko Shintani
                 </td>
-                <td>
+                <td data-column="song">
                     Sketch Switch
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Hidamari Sketch x 365
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Kana Asumi, Kaori Mizuhashi, Yuuko Gotou, Ryoko Shintani
                 </td>
-                <td>
+                <td data-column="song">
                     ? de Wasshoi
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Hidamari Sketch x Honeycomb
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Kana Asumi, Kaori Mizuhashi, Yuuko Gotou, Ryoko Shintani, Hitomi Harada, Chiaki Omigawa
                 </td>
-                <td>
+                <td data-column="song">
                     Open☆Canvas
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Hidamari Sketch x SP
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td rowspan="2">
+                <td data-column="artist">
                     Kana Asumi, Kaori Mizuhashi, Yuuko Gotou, Ryoko Shintani
                 </td>
-                <td>
+                <td data-column="song">
                     Kimagure, Janken Pon!
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Hidamari Sketch x ☆☆☆
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Kana Asumi, Kaori Mizuhashi, Yuuko Gotou, Ryoko Shintani
                 </td>
-                <td>
+                <td data-column="song">
                     Dekiru Kanatte☆☆☆
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Itsudatte Bokura no Koi wa 10 cm Datta.
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     HoneyWorks feat. Hiroshi Kamiya, Haruka Tomatsu, Yuki Kaji, Kana Asumi, Kenichi Suzumura, Aki Toyosaki
                 </td>
-                <td>
+                <td data-column="song">
                     Tokyo Winter Session
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Jigoku Youchien
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Kana Asumi to Sakebu Jigoku-tai
                 </td>
-                <td>
+                <td data-column="song">
                     Zekkyou★Jigocremation
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Nisekoi
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Kana Asumi
                 </td>
-                <td>
+                <td data-column="song">
                     Hanagonomi
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Nisekoi:
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Nao Touyama, Kana Hanazawa, Mikako Komatsu, Kana Asumi
                 </td>
-                <td>
+                <td data-column="song">
                     Aimai Hertz
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Non Non Biyori
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td rowspan="3">
+                <td data-column="artist">
                     Kotori Koiwai, Rie Murakawa, Ayane Sakura, Kana Asumi
                 </td>
-                <td>
+                <td data-column="song">
                     Non Non Biyori
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Non Non Biyori Nonstop
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td rowspan="2">
+                <td data-column="artist">
                     Kotori Koiwai, Rie Murakawa, Ayane Sakura, Kana Asumi
                 </td>
-                <td>
+                <td data-column="song">
                     Tadaima
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Non Non Biyori Repeat
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Kotori Koiwai, Rie Murakawa, Ayane Sakura, Kana Asumi
                 </td>
-                <td>
+                <td data-column="song">
                     Okaeri
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Sasami-san@Ganbaranai
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Kana Asumi
                 </td>
-                <td>
+                <td data-column="song">
                     Shintouatsu Symphony
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Valkyrie no Shokutaku
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Rie Kugimiya, Miyuki Sawashiro, Kana Asumi, Rie Tanaka
                 </td>
-                <td>
+                <td data-column="song">
                     Taste of home
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Working!!
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td rowspan="3">
+                <td data-column="artist">
                     Kana Asumi, Saki Fujita, Eri Kitamura
                 </td>
-                <td>
+                <td data-column="song">
                     SOMEONE ELSE
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Working!!!
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td rowspan="2">
+                <td data-column="artist">
                     Kana Asumi, Saki Fujita, Eri Kitamura
                 </td>
-                <td>
+                <td data-column="song">
                     NOW!!!GAMBLE
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Working'!!
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Kana Asumi, Saki Fujita, Eri Kitamura
                 </td>
-                <td>
+                <td data-column="song">
                     COOLISH WALK
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Yama no Susume
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td rowspan="3">
+                <td data-column="artist">
                     Yuka Iguchi &amp; Kana Asumi
                 </td>
-                <td>
+                <td data-column="song">
                     Staccato Days
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td rowspan="2">
+                <td data-column="anime" rowspan="2">
                     Yama no Susume: Next Summit
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td rowspan="2">
+                <td data-column="artist" rowspan="2">
                     Yuka Iguchi &amp; Kana Asumi
                 </td>
-                <td>
+                <td data-column="song">
                     Omoi Nochi Hare
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="song">
                     Tobira wo Akete Bell wo Narasou
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td rowspan="3">
+                <td data-column="anime" rowspan="3">
                     Yama no Susume: Second Season
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Yuka Iguchi, Kana Asumi, Yoko Hikasa, Yui Ogura
                 </td>
-                <td>
+                <td data-column="song">
                     Natsu-iro Present
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td rowspan="2">
+                <td data-column="artist" rowspan="2">
                     Yuka Iguchi &amp; Kana Asumi
                 </td>
-                <td>
+                <td data-column="song">
                     Mainichi Koharu Biyori
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="song">
                     Staccato Days
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td rowspan="2">
+                <td data-column="anime" rowspan="2">
                     Yama no Susume: Third Season
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Yuka Iguchi, Kana Asumi, Yoko Hikasa, Yui Ogura
                 </td>
-                <td>
+                <td data-column="song">
                     Chiheisen Stride
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Yuka Iguchi &amp; Kana Asumi
                 </td>
-                <td>
+                <td data-column="song">
                     Irochigai no Tsubasa
                 </td>
             </tr>
         </tbody>
     </table>
-    <table id="table2">
+    <table class="alt-row" id="ongoing" style="display:none">
         <thead>
             <tr>
-                <td>
+                <th data-column="anime" scope="col">
                     Ongoing Anime
-                </td>
-                <td>
+                </th>
+                <th data-column="type" scope="col">
                     Type
-                </td>
-                <td>
+                </th>
+                <th data-column="artist" scope="col">
                     Artist
-                </td>
-                <td>
+                </th>
+                <th data-column="song" scope="col">
                     Song
-                </td>
+                </th>
             </tr>
         </thead>
     </table>
-    <table id="table3">
+    <table class="alt-row" id="movie">
         <thead>
             <tr>
-                <td>
+                <th data-column="anime" scope="col">
                     Movies / OVAs
-                </td>
-                <td>
+                </th>
+                <th data-column="type" scope="col">
                     Type
-                </td>
-                <td>
+                </th>
+                <th data-column="artist" scope="col">
                     Artist
-                </td>
-                <td>
+                </th>
+                <th data-column="song" scope="col">
                     Song
-                </td>
+                </th>
             </tr>
         </thead>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Amagami SS: Tachibana Miya-hen - Imouto
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td rowspan="2">
+                <td data-column="artist">
                     Kana Asumi
                 </td>
-                <td>
+                <td data-column="song">
                     Suteki na Aru Hi
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Haiyoru! Nyaruani
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Kana Asumi
                 </td>
-                <td>
+                <td data-column="song">
                     Suki, Suki, Daisuki.
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Hidamari Sketch: Sae Hiro Sotsugyou-hen (EP 2)
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Kana Asumi &amp; Kaori Mizuhashi
                 </td>
-                <td>
+                <td data-column="song">
                     Mata ne, Youkoso, Hidamari-sou
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Kami nomi zo Shiru Sekai: 4-nin to Idol
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Kana Asumi
                 </td>
-                <td>
+                <td data-column="song">
                     Hajimete Koi wo Shita Kioku
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Nisekoi (BD)
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td rowspan="2">
+                <td data-column="artist">
                     Nao Touyama, Kana Hanazawa, Mikako Komatsu, Kana Asumi
                 </td>
-                <td rowspan="2">
+                <td data-column="song">
                     Souzou Diary
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Nisekoi OVA
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Nao Touyama, Kana Hanazawa, Mikako Komatsu, Kana Asumi
                 </td>
-                <td>
+                <td data-column="song">
                     Souzou Diary
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Non Non Biyori Movie: Vacation
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Kotori Koiwai, Rie Murakawa, Ayane Sakura, Kana Asumi
                 </td>
-                <td>
+                <td data-column="song">
                     Omoide
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Umi Monogatari: Anata ga Ite Kureta Koto - Shinjiau Kokoro
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Kana Asumi &amp; Yui Horie
                 </td>
-                <td>
+                <td data-column="song">
                     Tidanuhikyari
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Yama no Susume: Omoide Present
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Yuka Iguchi &amp; Kana Asumi
                 </td>
-                <td>
+                <td data-column="song">
                     Omoide Creators
                 </td>
             </tr>
         </tbody>
     </table>
-    <table class="normal" id="table4">
+    <table class="alt-row ep-col" id="episode">
         <thead>
             <tr>
-                <td>
+                <th data-column="anime" scope="col">
                     Single Episode Songs
-                </td>
-                <td>
+                </th>
+                <th data-column="episode" scope="col">
                     Ep
-                </td>
-                <td>
+                </th>
+                <th data-column="type" scope="col">
                     Type
-                </td>
-                <td>
+                </th>
+                <th data-column="artist" scope="col">
                     Artist
-                </td>
-                <td>
+                </th>
+                <th data-column="song" scope="col">
                     Song
-                </td>
+                </th>
             </tr>
         </thead>
         <tbody>
             <tr>
-                <td rowspan="12">
+                <td data-column="anime" rowspan="12">
                     Boku no Imouto wa "Osaka Okan"
                 </td>
-                <td>
+                <td data-column="episode">
                     1
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td rowspan="14">
+                <td data-column="artist" rowspan="12">
                     Kana Asumi
                 </td>
-                <td>
+                <td data-column="song">
                     Osaka Beautiful Name
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     2
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="song">
                     I'm proud Osaka
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     3
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="song">
                     Sasubee wa Itsumo Ame
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     4
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="song">
                     Namika no Love Song
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     5
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="song">
                     Hanshin no Omoide ga Ippai
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     6
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="song">
                     Negiri no Ballad
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     7
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="song">
                     Kiyou yo Doubutsu Gara no Fuku
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     8
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="song">
                     Jishuu Yokoku no Uta
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     9
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="song">
                     Motteke! Taisou Fuku
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     10
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="song">
                     Mahou no Kotoba ~Osaka-Ben~
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     11
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="song">
                     Omrice no Onna
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     12
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="song">
                     LA LA LA OINARI SONG
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Busou Shinki
                 </td>
-                <td>
+                <td data-column="episode">
                     8
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td rowspan="2">
+                <td data-column="artist">
                     Kana Asumi
                 </td>
-                <td>
+                <td data-column="song">
                     Install x Dream
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td rowspan="3">
+                <td data-column="anime" rowspan="3">
                     Ebiten: Kouritsu Ebisugawa Koukou Tenmonbu (TV)
                 </td>
-                <td>
+                <td data-column="episode">
                     7
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Kana Asumi
                 </td>
-                <td>
+                <td data-column="song">
                     Mirai-iro no Yakusoku ~KYOKO IRO solo mix~
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     8
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Kana Asumi feat. Hoshi no Shoujo-tai☆
                 </td>
-                <td>
+                <td data-column="song">
                     Mirai-iro no Yakusoku ~KYOKO IRO mix~
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     10
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td rowspan="2">
+                <td data-column="artist">
                     Kana Asumi
                 </td>
-                <td>
+                <td data-column="song">
                     Ai wa Boomerang ~KYOKO PARADISE mix~
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Kami nomi zo Shiru Sekai: Megami-hen
                 </td>
-                <td>
+                <td data-column="episode">
                     7
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Kana Asumi
                 </td>
-                <td>
+                <td data-column="song">
                     Hajimete Koi wo Shita Kioku ~Piano Bansou~
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Nisekoi
                 </td>
-                <td>
+                <td data-column="episode">
                     20
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Nao Touyama, Kana Hanazawa, Mikako Komatsu, Kana Asumi
                 </td>
-                <td>
+                <td data-column="song">
                     Souzou Diary
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Nisekoi:
                 </td>
-                <td>
+                <td data-column="episode">
                     5
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Kana Asumi
                 </td>
-                <td>
+                <td data-column="song">
                     MatadoLove
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Tamayura: Hitotose
                 </td>
-                <td>
+                <td data-column="episode">
                     11
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Ayana Taketatsu, Yuka Iguchi, Kana Asumi, Yuko Gibu
                 </td>
-                <td>
+                <td data-column="song">
                     Ashita no Hidamari
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Valkyrie no Shokutaku II
                 </td>
-                <td>
+                <td data-column="episode">
                     8
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Rie Kugimiya, Miyuki Sawashiro, Kana Asumi, Rie Tanaka, Yukari Tamura
                 </td>
-                <td>
+                <td data-column="song">
                     Kitto, Mata Mirai de
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Yama no Susume: Next Summit
                 </td>
-                <td>
+                <td data-column="episode">
                     9
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Kana Asumi
                 </td>
-                <td>
+                <td data-column="song">
                     Tobira wo Akete Bell wo Narasou
                 </td>
             </tr>
         </tbody>
     </table>
-    <table class="normal" id="table5">
+    <table class="alt-row ep-col" id="insert">
         <thead>
             <tr>
-                <td>
+                <th data-column="anime" scope="col">
                     Insert Songs
-                </td>
-                <td>
+                </th>
+                <th data-column="episode" scope="col">
                     Ep
-                </td>
-                <td>
+                </th>
+                <th data-column="type" scope="col">
                     Type
-                </td>
-                <td>
+                </th>
+                <th data-column="artist" scope="col">
                     Artist
-                </td>
-                <td>
+                </th>
+                <th data-column="song" scope="col">
                     Song
-                </td>
+                </th>
             </tr>
         </thead>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Boku-tachi wa Benkyou ga Dekinai!
                 </td>
-                <td>
+                <td data-column="episode">
                     12
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     You Taichi &amp; Kana Asumi
                 </td>
-                <td>
+                <td data-column="song">
                     Wonder Pure Magic!
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Island
                 </td>
-                <td>
+                <td data-column="episode">
                     4
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Kana Asumi
                 </td>
-                <td>
+                <td data-column="song">
                     Purest Summer
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Kyuujitsu no Warumono-san
                 </td>
-                <td>
+                <td data-column="episode">
                     5
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Kana Asumi, Yoko Hikasa, Ryoko Shintani
                 </td>
-                <td>
+                <td data-column="song">
                     Tokimeki wa Mahou ne! Angel☆Anima
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Non Non Biyori Nonstop
                 </td>
-                <td>
+                <td data-column="episode">
                     12
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Kotori Koiwai, Rie Murakawa, Ayane Sakura, Kana Asumi
                 </td>
-                <td>
+                <td data-column="song">
                     Asahigaoka Bunkou Kouka
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td rowspan="3">
+                <td data-column="anime" rowspan="3">
                     Yama no Susume: Third Season
                 </td>
-                <td>
+                <td data-column="episode">
                     4
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Kana Asumi
                 </td>
-                <td>
+                <td data-column="song">
                     Gakujin no Uta
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     4
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Yuka Iguchi, Kana Asumi, Ai Yamamoto, Kanon Takao, Ayaka Nanase
                 </td>
-                <td>
+                <td data-column="song">
                     Natsu-iro Present
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     12
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Kana Asumi
                 </td>
-                <td>
+                <td data-column="song">
                     Teppen Mezashi-tai
                 </td>
             </tr>
@@ -1365,6 +1306,6 @@ entry-title: >
 </div>
 <noscript>
     <style>
-        #tableContainer { display: block !important; }
+        #tableContainer { display: block; }
     </style>
 </noscript>

@@ -6,649 +6,642 @@ layout: default
 entry-title: >
   Mayumi Gojou
 ---
-<div id="tableContainer" style="display:none">
-    <table id="table1">
+<head>
+    <style>
+        #tableContainer { display: none; }
+    </style>
+</head>
+<div id="tableContainer">
+    <table class="alt-row" id="anime">
         <thead>
             <tr>
-                <td>
+                <th data-column="anime" scope="col">
                     Anime
-                </td>
-                <td>
+                </th>
+                <th data-column="type" scope="col">
                     Type
-                </td>
-                <td>
+                </th>
+                <th data-column="artist" scope="col">
                     Artist
-                </td>
-                <td>
+                </th>
+                <th data-column="song" scope="col">
                     Song
-                </td>
+                </th>
             </tr>
         </thead>
         <tbody>
             <tr>
-                <td rowspan="2">
+                <td data-column="anime" rowspan="2">
                     Futari wa Precure
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td rowspan="3">
+                <td data-column="artist" rowspan="2">
                     Mayumi Gojou
                 </td>
-                <td>
+                <td data-column="song">
                     DANZEN! Futari wa Precure
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="song">
                     Get You! Love Love?!
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td rowspan="3">
+                <td data-column="anime" rowspan="3">
                     Futari wa Precure: Max Heart
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Mayumi Gojou
                 </td>
-                <td>
+                <td data-column="song">
                     DANZEN! Futari wa Precure (Ver.Max Heart)
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Mayumi Gojou &amp; Young Fresh
                 </td>
-                <td>
+                <td data-column="song">
                     Muri Muri?! Ari Ari!! IN jaa Naai?!
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td rowspan="2">
+                <td data-column="artist">
                     Mayumi Gojou
                 </td>
-                <td>
+                <td data-column="song">
                     Wonder☆Winter☆Yatter!!
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td rowspan="2">
+                <td data-column="anime" rowspan="2">
                     Futari wa Precure: Splash☆Star
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Mayumi Gojou
                 </td>
-                <td>
+                <td data-column="song">
                     'Warau ga Kachi!' de GO!
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Mayumi Gojou with Flappy &amp; Choppy's
                 </td>
-                <td>
+                <td data-column="song">
                     Ganbalance de Dance
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Glass no Kamen desu ga to Z
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td rowspan="7">
+                <td data-column="artist">
                     Mayumi Gojou
                 </td>
-                <td>
+                <td data-column="song">
                     Glass Masquerade
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Jewelpet Sunshine
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td rowspan="6">
+                <td data-column="artist">
                     Mayumi Gojou
                 </td>
-                <td>
+                <td data-column="song">
                     GO! GO! Sunshine
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Keroro
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td rowspan="5">
+                <td data-column="artist">
                     Mayumi Gojou
                 </td>
-                <td>
+                <td data-column="song">
                     Keroro☆Popstar
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Seiken no Blacksmith
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td rowspan="4">
+                <td data-column="artist">
                     Mayumi Gojou
                 </td>
-                <td>
+                <td data-column="song">
                     JUSTICE of LIGHT
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Xenosaga The Animation
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td rowspan="3">
+                <td data-column="artist">
                     Mayumi Gojou
                 </td>
-                <td>
+                <td data-column="song">
                     in this serenity
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Yume-iro Pâtissière
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td rowspan="2">
+                <td data-column="artist">
                     Mayumi Gojou
                 </td>
-                <td>
+                <td data-column="song">
                     Yume ni Yell! Pâtissière♪
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Yume-iro Pâtissière SP Professional
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Mayumi Gojou
                 </td>
-                <td>
+                <td data-column="song">
                     Sweet Romance
                 </td>
             </tr>
         </tbody>
     </table>
-    <table id="table2">
+    <table class="alt-row" id="ongoing" style="display:none">
         <thead>
             <tr>
-                <td>
+                <th data-column="anime" scope="col">
                     Ongoing Anime
-                </td>
-                <td>
+                </th>
+                <th data-column="type" scope="col">
                     Type
-                </td>
-                <td>
+                </th>
+                <th data-column="artist" scope="col">
                     Artist
-                </td>
-                <td>
+                </th>
+                <th data-column="song" scope="col">
                     Song
-                </td>
+                </th>
             </tr>
         </thead>
     </table>
-    <table id="table3">
+    <table class="alt-row" id="movie">
         <thead>
             <tr>
-                <td>
+                <th data-column="anime" scope="col">
                     Movies / OVAs
-                </td>
-                <td>
+                </th>
+                <th data-column="type" scope="col">
                     Type
-                </td>
-                <td>
+                </th>
+                <th data-column="artist" scope="col">
                     Artist
-                </td>
-                <td>
+                </th>
+                <th data-column="song" scope="col">
                     Song
-                </td>
+                </th>
             </tr>
         </thead>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Elfina: Yoru e to Urareta Oukoku de... The Animation
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Mayumi Gojou
                 </td>
-                <td>
+                <td data-column="song">
                     From Deep Forest
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Futari wa Precure: Max Heart Movie 1
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Mayumi Gojou feat. Eri Kawai
                 </td>
-                <td>
+                <td data-column="song">
                     Kibou no Namida ~Tears for tomorrow~
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Futari wa Precure: Max Heart Movie 2 - Yukizora no Tomodachi
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td rowspan="2">
+                <td data-column="artist">
                     Mayumi Gojou
                 </td>
-                <td>
+                <td data-column="song">
                     Crystal
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td rowspan="2">
+                <td data-column="anime" rowspan="2">
                     Hugtto! Precure♡Futari wa Precure Movie: All Stars Memories
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Mayumi Gojou
                 </td>
-                <td>
+                <td data-column="song">
                     DANZEN! Futari wa Precure ~Yuiitsu Muni no Hikari-tachi~
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Mayumi Gojou &amp; Kanako Miyamoto
                 </td>
-                <td>
+                <td data-column="song">
                     Rewind Memory
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Mahoutsukai Precure! Movie: Kiseki no Henshin! Cure Mofurun!
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Mayumi Gojou
                 </td>
-                <td>
+                <td data-column="song">
                     Senretsu! Cure Mofurun
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Motto! Ojamajo Doremi: Kaeru Ishi no Himitsu
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     MAHO-dou with Mayumi Gojou
                 </td>
-                <td>
+                <td data-column="song">
                     Kaeru ga Hitotsu Nakya
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Precure All Stars DX the Dance Live♥: Miracle Dance Stage e Youkoso
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Mayu Kudou, Aya Ikeda, Mayumi Gojou, Yuka Uchiyae
                 </td>
-                <td>
+                <td data-column="song">
                     Precure All Stars DX Medley for 3D theatre
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Precure All Stars GoGo Dream Live!
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Mayumi Gojou・Yuka Uchiyae・Mayu Kudou
                 </td>
-                <td>
+                <td data-column="song">
                     DANZEN! Makasete☆Full Throttle GoGo!!
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Precure All Stars Movie DX3: Mirai ni Todoke! Sekai wo Tsunagu☆Niji-iro no Hana
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Mayu Kudou feat. Mayumi Gojou, Yuka Uchiyae
                 </td>
-                <td>
+                <td data-column="song">
                     Kirakira kawaii! Precure Daishuugou♪~Inochi no Hana~
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Precure All Stars Movie DX: Minna Tomodachi☆Kiseki no Zenin Daishuugou!
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Mayumi Gojou with Cure Deluxe
                 </td>
-                <td>
+                <td data-column="song">
                     Kirakira kawaii! Precure Daishuugou♪
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Precure All Stars Movie: Minna de Utau♪ - Kiseki no Mahou
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Mayumi Gojou
                 </td>
-                <td>
+                <td data-column="song">
                     Yatto Aeta ne!
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Precure Dream Stars! Movie
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Rie Kitagawa feat. Mayumi Gojou・Yuka Uchiyae
                 </td>
-                <td>
+                <td data-column="song">
                     Sakura MISSION ~Precure Relation~
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Usagi-chan de Cue!!
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Mayumi Gojou
                 </td>
-                <td>
+                <td data-column="song">
                     Mou Ichido Energy
                 </td>
             </tr>
         </tbody>
     </table>
-    <table class="normal" id="table4">
+    <table class="alt-row ep-col" id="episode">
         <thead>
             <tr>
-                <td>
+                <th data-column="anime" scope="col">
                     Single Episode Songs
-                </td>
-                <td>
+                </th>
+                <th data-column="episode" scope="col">
                     Ep
-                </td>
-                <td>
+                </th>
+                <th data-column="type" scope="col">
                     Type
-                </td>
-                <td>
+                </th>
+                <th data-column="artist" scope="col">
                     Artist
-                </td>
-                <td>
+                </th>
+                <th data-column="song" scope="col">
                     Song
-                </td>
+                </th>
             </tr>
         </thead>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     6HP (Six Hearts Princess) (Pilot)
                 </td>
-                <td>
+                <td data-column="episode">
                     1
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td rowspan="2">
+                <td data-column="artist">
                     Mayumi Gojou
                 </td>
-                <td>
+                <td data-column="song">
                     Six Hearts Princess!~Tokimeki☆Mahou~
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Hugtto! Precure
                 </td>
-                <td>
+                <td data-column="episode">
                     22
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Mayumi Gojou
                 </td>
-                <td>
+                <td data-column="song">
                     DANZEN! Futari wa Precure ~Yuiitsu Muni no Hikari-tachi~
                 </td>
             </tr>
         </tbody>
     </table>
-    <table class="normal" id="table5">
+    <table class="alt-row ep-col" id="insert">
         <thead>
             <tr>
-                <td>
+                <th data-column="anime" scope="col">
                     Insert Songs
-                </td>
-                <td>
+                </th>
+                <th data-column="episode" scope="col">
                     Ep
-                </td>
-                <td>
+                </th>
+                <th data-column="type" scope="col">
                     Type
-                </td>
-                <td>
+                </th>
+                <th data-column="artist" scope="col">
                     Artist
-                </td>
-                <td>
+                </th>
+                <th data-column="song" scope="col">
                     Song
-                </td>
+                </th>
             </tr>
         </thead>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Osomatsu-san 3rd Season
                 </td>
-                <td>
+                <td data-column="episode">
                     3
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Mayumi Gojou
                 </td>
-                <td>
+                <td data-column="song">
                     Magic Tenshi Majiheraichi
                 </td>
             </tr>
@@ -695,6 +688,6 @@ entry-title: >
 </div>
 <noscript>
     <style>
-        #tableContainer { display: block !important; }
+        #tableContainer { display: block; }
     </style>
 </noscript>

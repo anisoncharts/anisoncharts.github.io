@@ -4,7 +4,9 @@
     var dataRequests = {};
     var latestRequest = 0;
     var activeSiteSearch = false;
-    var loadingTimer;
+    var loadingData = false;
+    var filterJobs = 0;
+    var loadingTimer = null;
     var titleMeasure = document.createElement("canvas").getContext("2d");
 
     // Data loading and site-wide search
@@ -32,23 +34,6 @@
         return yearNumber < 50 ? yearNumber + 2000 : yearNumber + 1900;
     }
 
-    function matchesSiteSearch(row, search) {
-        if (!search.query) {
-            return true;
-        }
-        var term = search.query.toLowerCase();
-        return search.columns.some(function (column) {
-            var value = String(row[column] == null ? "" : row[column]).toLowerCase();
-            if (search.exact) {
-                return value === term;
-            }
-            return value.indexOf(term) >= 0 || (column === 4 &&
-                term.split(/\s+/).every(function (word) {
-                    return value.indexOf(word) >= 0;
-                }));
-        });
-    }
-
     function currentSearch() {
         var columns = [];
         if (document.getElementById("searchAnime").checked) columns.push(0);
@@ -56,7 +41,7 @@
         if (document.getElementById("searchArtist").checked) columns.push(4);
         return {
             query: document.getElementById("searchBox").value.trim(),
-            exact: document.getElementById("siteSearchExact").checked,
+            caseSensitive: document.getElementById("siteSearchCaseSensitive").checked,
             columns: columns
         };
     }
@@ -71,7 +56,7 @@
                 if (!Array.isArray(row) || row.length < (isFullData ? 7 : 5)) {
                     throw new Error("Invalid row in " + section);
                 }
-                return matchesSiteSearch(row, search) &&
+                return ChartFilters.matchesSiteSearch(row, search, false) &&
                     (search.query || year !== "All" || season === "Year" ||
                         ChartFilters.getSeasonKey(row) === season.toLowerCase());
             }).map(function (row) {
@@ -95,6 +80,27 @@
         return data;
     }
 
+    function seasonSourceUrl(data, seasonData) {
+        var source = seasonData && data ? data.source : null;
+        if (source != null && typeof source !== "string") {
+            throw new Error("Invalid season source.");
+        }
+        return source && source.trim() ?
+            "https://docs.google.com/spreadsheets/d/" + encodeURIComponent(source.trim()) + "/" : null;
+    }
+
+    function updateSeasonSource(url) {
+        var container = document.getElementById("seasonSource");
+        var link = container.querySelector("a");
+        if (url) {
+            link.href = url;
+            container.hidden = false;
+        } else {
+            link.removeAttribute("href");
+            container.hidden = true;
+        }
+    }
+
     // Loading status
     function showStatus(message) {
         var status = document.getElementById("siteSearchStatus");
@@ -102,58 +108,89 @@
         status.hidden = !message;
     }
 
-    function setLoading(loading) {
-        clearTimeout(loadingTimer);
+    function updateLoading() {
+        var loading = loadingData || filterJobs > 0;
+        var indicator = document.getElementById("siteSearchLoading");
         document.getElementById("tableContainer").setAttribute("aria-busy", String(loading));
-        if (loading) {
+        if (!loading) {
+            clearTimeout(loadingTimer);
+            loadingTimer = null;
+            indicator.hidden = true;
+        } else if (loadingTimer === null && indicator.hidden) {
             loadingTimer = setTimeout(function () {
-                document.getElementById("siteSearchLoading").hidden = false;
+                loadingTimer = null;
+                indicator.hidden = false;
             }, 150);
-        } else {
-            document.getElementById("siteSearchLoading").hidden = true;
         }
     }
+
+    function afterPaint(callback) {
+        requestAnimationFrame(function () {
+            setTimeout(callback, 0);
+        });
+    }
+
+    window.runQuickChartWork = function (callback) {
+        filterJobs += 1;
+        updateLoading();
+        afterPaint(function () {
+            try {
+                callback();
+            } finally {
+                filterJobs -= 1;
+                updateLoading();
+            }
+        });
+    };
 
     // Responsive title and control layout
     function updateTitle(year, season, search) {
         var title = search.query ? "Search" :
             year === "All" ? (season === "Year" ? "All years" : season + " (all years)") :
                 season === "Year" ? String(fullYear(year)) : season + " " + fullYear(year);
-        document.querySelector(".chart-title h1").textContent = title;
+        var titleElement = document.querySelector(".quick-chart-title");
+        var selects = titleElement.querySelectorAll(".quick-data-selects select");
+        var isSearch = !!search.query;
+        if (isSearch && !titleElement.classList.contains("showing-search-results")) {
+            // Preserve the intrinsic grid widths while search changes the text weight.
+            var widths = Array.prototype.map.call(selects, function (select) {
+                return getComputedStyle(select.parentElement).width;
+            });
+            Array.prototype.forEach.call(selects, function (select, index) {
+                select.style.minWidth = widths[index];
+            });
+        }
+        titleElement.querySelector("h1").textContent = title;
+        titleElement.classList.toggle("showing-search-results", isSearch);
+        if (!isSearch) {
+            Array.prototype.forEach.call(selects, function (select) {
+                select.style.removeProperty("min-width");
+            });
+        }
         updateTitleLayout();
     }
 
     function updateTitleLayout() {
         var container = document.getElementById("content");
         var title = container.querySelector(".quick-chart-title");
-        var heading = title.querySelector("h1");
-        var headingStyle = getComputedStyle(heading);
-        titleMeasure.font = headingStyle.font;
-        var headingWidth = titleMeasure.measureText(heading.textContent).width +
-            parseFloat(headingStyle.marginLeft) + parseFloat(headingStyle.marginRight);
-        var toolbarWidth = document.getElementById("chartControls").getBoundingClientRect().width;
         var titleStyle = getComputedStyle(title);
-        var sourceWidth = parseFloat(titleStyle.getPropertyValue("--quick-source-width"));
-        var browseWidth = parseFloat(titleStyle.getPropertyValue("--quick-browse-width"));
-        var browseMinWidth = parseFloat(titleStyle.getPropertyValue("--quick-browse-min-width"));
+        var toolbarWidth = document.getElementById("chartControls").getBoundingClientRect().width;
+        var browseWidth = title.querySelector(".quick-data-panel").getBoundingClientRect().width;
         var gap = parseFloat(getComputedStyle(title.querySelector(".quick-data-grid")).columnGap);
-        var contentBounds = container.getBoundingClientRect();
-        var nav = document.getElementById("myTopnav");
-        var navBounds = nav.querySelector(".topnav-centered").getBoundingClientRect();
-        var seasonsHidden = !!nav.querySelector(".topnav-centered > .nav-hidden");
-        var animeHidden = !!nav.querySelector('.topnav-right a[href$="/anime/"].nav-hidden');
-        var preferredCenter = seasonsHidden || animeHidden ?
-            (contentBounds.left + headingWidth + contentBounds.right - toolbarWidth) / 2 :
-            (navBounds.left + navBounds.right) / 2;
-        var availableWidth = contentBounds.width - headingWidth - toolbarWidth - 8;
-        var inlineWidth = Math.max(browseMinWidth + gap + 48, Math.min(sourceWidth, availableWidth));
-        var leftLimit = contentBounds.left + headingWidth + 4 + inlineWidth / 2;
-        var rightLimit = contentBounds.right - toolbarWidth - 4 - inlineWidth / 2;
-        var inlineCenter = leftLimit <= rightLimit ?
-            Math.max(leftLimit, Math.min(preferredCenter, rightLimit)) : preferredCenter;
-        title.style.setProperty("--quick-source-start", (inlineCenter - inlineWidth / 2 - contentBounds.left) + "px");
-        title.style.setProperty("--quick-inline-source-width", inlineWidth + "px");
-        title.classList.toggle("controls-stacked", seasonsHidden && availableWidth < browseWidth + gap + 48);
+        var searchMaxWidth = parseFloat(getComputedStyle(title.querySelector(".quick-search-panel")).maxWidth);
+        var sourceWidth = Math.ceil(browseWidth + gap + searchMaxWidth);
+        title.style.setProperty("--quick-source-width", sourceWidth + "px");
+        var searchBox = document.getElementById("searchBox");
+        var searchStyle = getComputedStyle(searchBox);
+        titleMeasure.font = getComputedStyle(searchBox, "::placeholder").font;
+        var searchMinWidth = Math.ceil(titleMeasure.measureText("Search").actualBoundingBoxRight +
+            parseFloat(searchStyle.paddingLeft) + parseFloat(searchStyle.paddingRight) +
+            parseFloat(searchStyle.borderLeftWidth) + parseFloat(searchStyle.borderRightWidth));
+        title.style.setProperty("--quick-search-min-width", searchMinWidth + "px");
+        var availableWidth = Math.max(0, title.getBoundingClientRect().width - toolbarWidth -
+            parseFloat(titleStyle.paddingLeft) - parseFloat(titleStyle.paddingRight) -
+            parseFloat(titleStyle.columnGap));
+        title.classList.toggle("controls-stacked", availableWidth < browseWidth + gap + searchMinWidth);
     }
 
     // Chart data updates
@@ -167,8 +204,13 @@
                 season.toLowerCase() + "-" + fullYear(year) + ".json";
         var request = ++latestRequest;
         showStatus("");
-        setLoading(true);
+        loadingData = true;
+        updateLoading();
         loadDataFile(fileName, !isFullData).then(function (data) {
+            return new Promise(function (resolve) {
+                afterPaint(function () { resolve(data); });
+            });
+        }).then(function (data) {
             if (request !== latestRequest) {
                 return;
             }
@@ -176,14 +218,17 @@
             var unavailableColumns = isFullData ? [] :
                 seasonData ? ["season", "year"] : ["year"];
             if (!data) {
-                setChartData(emptyData(), unavailableColumns, seasonData);
+                setChartData(emptyData(), unavailableColumns, seasonData, search);
                 updateTitle(year, season, search);
+                updateSeasonSource(null);
                 showStatus("No data is available for the selected year and season.");
                 return;
             }
             var results = prepareData(data, year, season, isFullData, search);
-            setChartData(results, unavailableColumns, seasonData);
+            var sourceUrl = seasonSourceUrl(data, seasonData);
+            setChartData(results, unavailableColumns, seasonData, search);
             updateTitle(year, season, search);
+            updateSeasonSource(sourceUrl);
             var hasResults = sections.some(function (section) {
                 return results[section].length > 0;
             });
@@ -197,26 +242,24 @@
             showStatus("Could not load data. Previous results, if any, are still shown.");
         }).finally(function () {
             if (request === latestRequest) {
-                setLoading(false);
+                loadingData = false;
+                updateLoading();
+                document.querySelector(".quick-data-controls").style.visibility = "visible";
             }
         });
     }
 
     // Control initialization and events
-    window.addEventListener("load", function () {
+    document.addEventListener("DOMContentLoaded", function () {
+        var storage = typeof(Storage) !== "undefined" ? localStorage : {};
+        var baseWidth = parseFloat(getComputedStyle(document.documentElement)
+            .getPropertyValue("--content-max-width-base"));
+        applyTableWidth(storage.maxTableWidth, baseWidth);
         var resizeObserver = new ResizeObserver(updateTitleLayout);
         resizeObserver.observe(document.getElementById("content"));
         resizeObserver.observe(document.getElementById("chartControls"));
-        resizeObserver.observe(document.querySelector(".topnav-centered"));
-        resizeObserver.observe(document.querySelector(".topnav-container"));
-        new MutationObserver(updateTitleLayout).observe(document.getElementById("myTopnav"), {
-            attributes: true,
-            subtree: true,
-            attributeFilter: ["class"]
-        });
+        resizeObserver.observe(document.querySelector(".quick-data-selects"));
         updateTitleLayout();
-        document.getElementById("siteSearchExact").checked =
-            typeof Storage !== "undefined" && localStorage.getItem("exactMatch") === "true";
         var options = document.getElementById("siteSearchOptions");
         var optionsToggle = document.getElementById("siteSearchOptionsToggle");
         var optionsContainer = optionsToggle.parentElement;
@@ -241,15 +284,17 @@
                 optionsToggle.focus();
             }
         });
-        document.getElementById("searchForm").addEventListener("submit", function (event) {
+        var searchForm = document.getElementById("searchForm");
+        searchForm.addEventListener("submit", function (event) {
             event.preventDefault();
             reloadData(currentSearch());
         });
-        searchInput.addEventListener("input", function () {
+        function resetEmptySearch() {
             if (!searchInput.value && activeSiteSearch) {
                 reloadData(currentSearch());
             }
-        });
+        }
+        searchInput.addEventListener("blur", resetEmptySearch);
         ["year", "season"].forEach(function (id) {
             document.getElementById(id).addEventListener("change", function () {
                 if (id === "year" && this.value === "All") {

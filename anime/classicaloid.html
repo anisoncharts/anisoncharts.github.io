@@ -6,987 +6,902 @@ layout: default
 entry-title: >
   ClassicaLoid
 ---
-<div id="tableContainer" style="display:none">
-    <table id="table1">
+<head>
+    <style>
+        #tableContainer { display: none; }
+    </style>
+</head>
+<div id="tableContainer">
+    <table class="alt-row" id="anime">
         <thead>
             <tr>
-                <td>
+                <th data-column="anime" scope="col">
                     Anime
-                </td>
-                <td>
+                </th>
+                <th data-column="type" scope="col">
                     Type
-                </td>
-                <td>
+                </th>
+                <th data-column="artist" scope="col">
                     Artist
-                </td>
-                <td>
+                </th>
+                <th data-column="song" scope="col">
                     Song
-                </td>
+                </th>
             </tr>
         </thead>
         <tbody>
             <tr>
-                <td rowspan="2">
+                <td data-column="anime" rowspan="2">
                     ClassicaLoid
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Tomoyasu Hotei &amp; Steve Lipson
                 </td>
-                <td>
+                <td data-column="song">
                     ClassicaLoid ~ClassicaLoid no Theme~
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     (Various Artists)
                 </td>
-                <td>
+                <td data-column="song">
                     (Multiple Songs)
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     ClassicaLoid 2nd Season
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Chisato feat. Shou
                 </td>
-                <td>
+                <td data-column="song">
                     GOING SWEET HOME ~Shinsekai kara Dai 2 Gakushou yori~
                 </td>
             </tr>
         </tbody>
     </table>
-    <table id="table2">
+    <table class="alt-row" id="ongoing" style="display:none">
         <thead>
             <tr>
-                <td>
+                <th data-column="anime" scope="col">
                     Ongoing Anime
-                </td>
-                <td>
+                </th>
+                <th data-column="type" scope="col">
                     Type
-                </td>
-                <td>
+                </th>
+                <th data-column="artist" scope="col">
                     Artist
-                </td>
-                <td>
+                </th>
+                <th data-column="song" scope="col">
                     Song
-                </td>
+                </th>
             </tr>
         </thead>
     </table>
-    <table id="table3">
+    <table class="alt-row" id="movie" style="display:none">
         <thead>
             <tr>
-                <td>
+                <th data-column="anime" scope="col">
                     Movies / OVAs
-                </td>
-                <td>
+                </th>
+                <th data-column="type" scope="col">
                     Type
-                </td>
-                <td>
+                </th>
+                <th data-column="artist" scope="col">
                     Artist
-                </td>
-                <td>
+                </th>
+                <th data-column="song" scope="col">
                     Song
-                </td>
+                </th>
             </tr>
         </thead>
     </table>
-    <table class="normal" id="table4">
+    <table class="alt-row ep-col" id="episode">
         <thead>
             <tr>
-                <td>
+                <th data-column="anime" scope="col">
                     Single Episode Songs
-                </td>
-                <td>
+                </th>
+                <th data-column="episode" scope="col">
                     Ep
-                </td>
-                <td>
+                </th>
+                <th data-column="type" scope="col">
                     Type
-                </td>
-                <td>
+                </th>
+                <th data-column="artist" scope="col">
                     Artist
-                </td>
-                <td>
+                </th>
+                <th data-column="song" scope="col">
                     Song
-                </td>
+                </th>
             </tr>
         </thead>
         <tbody>
             <tr>
-                <td rowspan="25">
+                <td data-column="anime" rowspan="25">
                     ClassicaLoid
                 </td>
-                <td>
+                <td data-column="episode">
                     1
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Tomoyasu Hotei feat. Daisuke Hasegawa
                 </td>
-                <td>
+                <td data-column="song">
                     Jounetsu ni Tsuite Katarubeki 2, 3, no Shinjitsu ~Denen yori~
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     2
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     tofubeats feat. Kana Hoshizaki
                 </td>
-                <td>
+                <td data-column="song">
                     Eine Kleine Yoru no Musik
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     3
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Daisuke Asakura feat. Yoko Ishida
                 </td>
-                <td>
+                <td data-column="song">
                     Ai no Ya no Yume
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     4
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Franz Peter Schubert
                 </td>
-                <td>
+                <td data-column="song">
                     Komoriuta
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     5
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Tomoyasu Hotei feat. Masato Takeuchi
                 </td>
-                <td>
+                <td data-column="song">
                     Koutei no Bigaku
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     6
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     CLASKEY:KLASKY
                 </td>
-                <td>
+                <td data-column="song">
                     Yatterannai Kibun
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     7
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     tofubeats feat. Nanase Matsuoka
                 </td>
-                <td>
+                <td data-column="song">
                     Honoo no Requiem
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     8
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Daisuke Asakura feat. Chihiro Yonekura
                 </td>
-                <td>
+                <td data-column="song">
                     Fool Love Rhapsody ~Hungary Kyoushikyoku yori~
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     9
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Tomoyasu Hotei feat. Kenji Urai
                 </td>
-                <td>
+                <td data-column="song">
                     Rokugen no Monster ~Kreutzer yori~
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     10
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     EHAMIC feat. galaco
                 </td>
-                <td>
+                <td data-column="song">
                     Yowa no Tsuki ~Fantaisie-Impromptu yori~
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     11
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Tsunku feat. Meruo Hisaoka, Kaori Horiuchi, Reiko Kubota &amp; The Icchoume Choir
                 </td>
-                <td>
+                <td data-column="song">
                     SHALALA Nayandetemo Kaiketsusen ~Kurumi Wari Ningyou yori~
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     12
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Tsunku feat. Yukoh Kusunoki
                 </td>
-                <td>
+                <td data-column="song">
                     How to Win! ~Toccata to Fugue yori~
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     13
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td rowspan="2">
+                <td data-column="artist" rowspan="2">
                     Franz Peter Schubert
                 </td>
-                <td rowspan="2">
+                <td data-column="song" rowspan="2">
                     Masu
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     13
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
-                </td>
-                <td class="emptytd">
-                </td>
-                <td class="emptytd">
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     14
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Tsunku feat. Miwa Kominato
                 </td>
-                <td>
+                <td data-column="song">
                     Aah, Endless Dream ~Otome no Inori yori~
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     15
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Nobunaga Shimazaki
                 </td>
-                <td>
+                <td data-column="song">
                     Boku wa Sousuke
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     16
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     EHAMIC feat. galaco
                 </td>
-                <td>
+                <td data-column="song">
                     4.A.M. Nocturne
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     17
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     tofubeats feat. Amatsuki
                 </td>
-                <td>
+                <td data-column="song">
                     Mikan Zombie March ~Toruko Koushinkyoku yori~
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     18
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Tsunku feat. Hikaru Oohashi
                 </td>
-                <td>
+                <td data-column="song">
                     Maryoku no Aria
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     19
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Tsunku feat. Arisa Hario
                 </td>
-                <td>
+                <td data-column="song">
                     Hakuchou Rock ~Hakuchou no Mizuumi yori~
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     20
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     tofubeats feat. Akinori Nakagawa
                 </td>
-                <td>
+                <td data-column="song">
                     Shippuu Dotou ~Koukyoukyoku Dai 25-ban yori~
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     21
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Tomoaki Maeno
                 </td>
-                <td>
+                <td data-column="song">
                     Schubert no Maou Michi
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     22
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Tomoyasu Hotei feat. Ayako Tanaka
                 </td>
-                <td>
+                <td data-column="song">
                     Houjou no Yume ~Elise no Tame ni yori~
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     23
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Tsunku feat. Yukoh Kusunoki, Emyli, Alisa K
                 </td>
-                <td>
+                <td data-column="song">
                     Funk Inazuma! ~Mubansou Cello Kumikyoku yori~
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     24
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Tsunku feat. Ayubee, Arisa Hario, Meruo Hisaoka &amp; Tsunku♂ClassicaLoid Mix Choir
                 </td>
-                <td>
+                <td data-column="song">
                     Subete wa Ai kara ~Brandenburg Kyousoukyoku yori~
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td rowspan="17">
+                <td data-column="anime" rowspan="17">
                     ClassicaLoid 2nd Season
                 </td>
-                <td>
+                <td data-column="episode">
                     1
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Chisato feat. Miku
                 </td>
-                <td>
+                <td data-column="song">
                     Shuppatsu Shinkou!! Densetsu e ~Shinsekai kara Dai 4 Gakushou yori~
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     2
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Tomoyasu Hotei feat. Takanori Nishikawa
                 </td>
-                <td>
+                <td data-column="song">
                     Muteki no Sonata ~Koukyoukyoku Dai 7-ban yori~
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     3
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     tofubeats feat. Ruka Endou &amp; Rie Fujishiro
                 </td>
-                <td>
+                <td data-column="song">
                     Love Game Daisakusen ~Figaro no Kekkon yori~
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     4
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     EHAMIC feat. galaco
                 </td>
-                <td>
+                <td data-column="song">
                     Koinu no Carnival ~Koinu no Waltz yori~
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     5
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Tomoaki Maeno
                 </td>
-                <td>
+                <td data-column="song">
                     Life is beautiful ~The Great yori~
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     9
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Tomoyasu Hotei feat. Jasmine Rodgers
                 </td>
-                <td>
+                <td data-column="song">
                     Song for the moon ~Gekkou yori~
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     10
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Daisuke Asakura feat. Hiroyuki Takami
                 </td>
-                <td>
+                <td data-column="song">
                     Ai no Kane ~La Campanella yori~
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     11
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     CLASKEY:KLASKY
                 </td>
-                <td>
+                <td data-column="song">
                     Salty Salty
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     12
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Kouichi Tsutaya feat. Yoshitsugu Matsuoka
                 </td>
-                <td>
+                <td data-column="song">
                     make the revolution ~Walküre no Kikou yori~
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     13
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Tomoyasu Hotei feat. Yuuji Kishi
                 </td>
-                <td>
+                <td data-column="song">
                     Dai Uchuu Ongaku Sanka No.9 ~Koukyoukyoku Dai 9-ban yori~
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     17
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Daisuke Asakura feat. Nami Tamaki
                 </td>
-                <td>
+                <td data-column="song">
                     Mephisto Sheriff ~Mephisto Waltz yori~
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     18
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Kouichi Tsutaya feat. Nobuyuki Takatsuto
                 </td>
-                <td>
+                <td data-column="song">
                     Kakumei Sanka ~Nürnberg no Meistersinger yori~
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     19
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     tofubeats
                 </td>
-                <td>
+                <td data-column="song">
                     HAVE A NICE DAY! ~Ouboe Kyousoukyoku yori~
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     21
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     EHAMIC feat. galaco
                 </td>
-                <td>
+                <td data-column="song">
                     Japanimation Hero Polonaise
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     22
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     CLASKEY:KLASKY
                 </td>
-                <td>
+                <td data-column="song">
                     Ai dake ga Subete ja Nai!
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     23
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Kouichi Tsutaya feat. Naumi
                 </td>
-                <td>
+                <td data-column="song">
                     Yami wo Kirisaku Hikari ~Siegfried no Sousou Koushinkyoku yori~
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     24
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Tomoyasu Hotei feat. Satoshi Hashimoto
                 </td>
-                <td>
+                <td data-column="song">
                     Unmei, Kuzure Ochiru. ~Koukyoukyoku Dai 5-ban yori~
                 </td>
             </tr>
         </tbody>
     </table>
-    <table class="normal" id="table5">
+    <table class="alt-row ep-col" id="insert">
         <thead>
             <tr>
-                <td>
+                <th data-column="anime" scope="col">
                     Insert Songs
-                </td>
-                <td>
+                </th>
+                <th data-column="episode" scope="col">
                     Ep
-                </td>
-                <td>
+                </th>
+                <th data-column="type" scope="col">
                     Type
-                </td>
-                <td>
+                </th>
+                <th data-column="artist" scope="col">
                     Artist
-                </td>
-                <td>
+                </th>
+                <th data-column="song" scope="col">
                     Song
-                </td>
+                </th>
             </tr>
         </thead>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     ClassicaLoid
                 </td>
-                <td>
+                <td data-column="episode">
                     25
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     tofubeats feat. Fuuri Uebana
                 </td>
-                <td>
+                <td data-column="song">
                     Sekai wa MUSIC!!! ~Mateki yori~
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td rowspan="3">
+                <td data-column="anime" rowspan="3">
                     ClassicaLoid 2nd Season
                 </td>
-                <td>
+                <td data-column="episode">
                     9
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     EHAMIC feat. galaco
                 </td>
-                <td>
+                <td data-column="song">
                     Amedare to Ureigoto
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     24
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     tofubeats feat. Akinori Nakagawa
                 </td>
-                <td>
+                <td data-column="song">
                     Hikari no Tabibito ~Koukyoukyoku Dai 40-ban yori~
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     24
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Tsunku feat. Hotzmic, Katzmic, Kitzmic
                 </td>
-                <td>
+                <td data-column="song">
                     But I still love you forever ~Matthew Junankyoku yori~
                 </td>
             </tr>
@@ -1050,6 +965,6 @@ entry-title: >
 </div>
 <noscript>
     <style>
-        #tableContainer { display: block !important; }
+        #tableContainer { display: block; }
     </style>
 </noscript>

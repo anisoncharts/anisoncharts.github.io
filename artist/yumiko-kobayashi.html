@@ -6,513 +6,506 @@ layout: default
 entry-title: >
   Yumiko Kobayashi
 ---
-<div id="tableContainer" style="display:none">
-    <table id="table1">
+<head>
+    <style>
+        #tableContainer { display: none; }
+    </style>
+</head>
+<div id="tableContainer">
+    <table class="alt-row" id="anime">
         <thead>
             <tr>
-                <td>
+                <th data-column="anime" scope="col">
                     Anime
-                </td>
-                <td>
+                </th>
+                <th data-column="type" scope="col">
                     Type
-                </td>
-                <td>
+                </th>
+                <th data-column="artist" scope="col">
                     Artist
-                </td>
-                <td>
+                </th>
+                <th data-column="song" scope="col">
                     Song
-                </td>
+                </th>
             </tr>
         </thead>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Bakegyamon
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Yumiko Kobayashi feat. Hozumi Goda, Mitsuki Saiga, Nanae Katou, Chafurin
                 </td>
-                <td>
+                <td data-column="song">
                     Odoru Bakegyamon ~ Prayya Ondo
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Crayon Shin-chan
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Yumiko Kobayashi, Mari Mashiba, Tamao Hayashi, Teiyuu Ichiryuusai, Chie Sato, Haruhi Nanao
                 </td>
-                <td>
+                <td data-column="song">
                     Pompokochin Taisou
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Doraemon (2005)
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Yumiko Kobayashi to F-shigi na Nakama-tachi
                 </td>
-                <td>
+                <td data-column="song">
                     F-gumi A I U E O
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Gan Gan Ganko-chan
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Yumiko Kobayashi
                 </td>
-                <td>
+                <td data-column="song">
                 </td>
             </tr>
         </tbody>
     </table>
-    <table id="table2">
+    <table class="alt-row" id="ongoing" style="display:none">
         <thead>
             <tr>
-                <td>
+                <th data-column="anime" scope="col">
                     Ongoing Anime
-                </td>
-                <td>
+                </th>
+                <th data-column="type" scope="col">
                     Type
-                </td>
-                <td>
+                </th>
+                <th data-column="artist" scope="col">
                     Artist
-                </td>
-                <td>
+                </th>
+                <th data-column="song" scope="col">
                     Song
-                </td>
+                </th>
             </tr>
         </thead>
     </table>
-    <table id="table3">
+    <table class="alt-row" id="movie">
         <thead>
             <tr>
-                <td>
+                <th data-column="anime" scope="col">
                     Movies / OVAs
-                </td>
-                <td>
+                </th>
+                <th data-column="type" scope="col">
                     Type
-                </td>
-                <td>
+                </th>
+                <th data-column="artist" scope="col">
                     Artist
-                </td>
-                <td>
+                </th>
+                <th data-column="song" scope="col">
                     Song
-                </td>
+                </th>
             </tr>
         </thead>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Crayon Shin-chan Movie 27: Shinkon Ryokou Hurricane - Ushinawareta Hiroshi
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td rowspan="3">
+                <td data-column="artist">
                     Yumiko Kobayashi
                 </td>
-                <td>
+                <td data-column="song">
                     Action Kamen no Uta
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Crayon Shin-chan Movie 28: Gekitotsu! Rakugaki Kingdom to Hobo Yonin no Yuusha
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td rowspan="2">
+                <td data-column="artist">
                     Yumiko Kobayashi
                 </td>
-                <td>
+                <td data-column="song">
                     Tate! Quantum Robo
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Crayon Shin-chan Movie 30: Mononoke Ninja Chinpuuden
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Yumiko Kobayashi
                 </td>
-                <td>
+                <td data-column="song">
                     Action Kamen no Uta
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td rowspan="3">
+                <td data-column="anime" rowspan="3">
                     Crayon Shin-chan Movie 33: Chou Karei! Shakunetsu no Kasukabe Dancers
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Ryutaro Ohno &amp; Kasukabe Bouei-taiYumiko Kobayashi, Mari Mashiba, Tamao Hayashi, Teiyuu Ichiryuusai, Chie Sato
                 </td>
-                <td>
+                <td data-column="song">
                     Burning
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Yumiko Kobayashi
                 </td>
-                <td>
+                <td data-column="song">
                     Ora wa Ninkimono ~Indo Version~
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Asami Seto &amp; Yumiko Kobayashi
                 </td>
-                <td>
+                <td data-column="song">
                     Egao no Katachi feat. Shinnosuke
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td rowspan="2">
+                <td data-column="anime" rowspan="2">
                     Doraemon Movie 31: Shin Nobita to Tetsujin Heidan - Habatake Tenshi-tachi
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Yumiko Kobayashi
                 </td>
-                <td>
+                <td data-column="song">
                     Amu to Emu no Uta
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Yumiko Kobayashi feat. Hibari Jidou Gasshou-dan
                 </td>
-                <td>
+                <td data-column="song">
                     Hane wo Tsuketara
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Kirara
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td rowspan="5">
+                <td data-column="artist">
                     Yumiko Kobayashi
                 </td>
-                <td>
+                <td data-column="song">
                     Walk in the Rain
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td rowspan="2">
+                <td data-column="anime" rowspan="2">
                     Puni Puni☆Poemii
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td rowspan="4">
+                <td data-column="artist" rowspan="2">
                     Yumiko Kobayashi
                 </td>
-                <td>
+                <td data-column="song">
                     Puni Puni Densetsuppoi★
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="song">
                     Yume Warai Uhyohyo
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Puni Puni☆Poemii (EP 2)
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td rowspan="2">
+                <td data-column="artist">
                     Yumiko Kobayashi
                 </td>
-                <td>
+                <td data-column="song">
                     Kyou mo Watanabe Poemi-chan
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Sister Princess: Re Pure (EP 2)
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Yumiko Kobayashi
                 </td>
-                <td>
+                <td data-column="song">
                     A Girl in Love
                 </td>
             </tr>
         </tbody>
     </table>
-    <table class="normal" id="table4">
+    <table class="alt-row ep-col" id="episode">
         <thead>
             <tr>
-                <td>
+                <th data-column="anime" scope="col">
                     Single Episode Songs
-                </td>
-                <td>
+                </th>
+                <th data-column="episode" scope="col">
                     Ep
-                </td>
-                <td>
+                </th>
+                <th data-column="type" scope="col">
                     Type
-                </td>
-                <td>
+                </th>
+                <th data-column="artist" scope="col">
                     Artist
-                </td>
-                <td>
+                </th>
+                <th data-column="song" scope="col">
                     Song
-                </td>
+                </th>
             </tr>
         </thead>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Bikkuriman 2000
                 </td>
-                <td>
+                <td data-column="episode">
                     68
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Kanako Irie, Masato Irie, Rie Iwatsubo, Shouji Izumi, Akiko Kimura, Yumiko Kobayashi, Takayuki Kondou, Miwa Matsumoto, Azusa Nakao, Mika Sakenobe, Masami Suzuki, Kaori Tagami, Miina Tominaga, Tony Hirota, Yuuichi Yasoda,Takashi Hasebe
                 </td>
-                <td>
+                <td data-column="song">
                     Baccarat no March
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td rowspan="2">
+                <td data-column="anime" rowspan="2">
                     Crayon Shin-chan
                 </td>
-                <td>
+                <td data-column="episode">
                     1142
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Yumiko Kobayashi
                 </td>
-                <td>
+                <td data-column="song">
                     Ora wa Ninkimono 2019MIX
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     1235
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Takeshita☆Paradise feat. Yumiko Kobayashi &amp; Toshiyuki Morikawa
                 </td>
-                <td>
+                <td data-column="song">
                     Tou-chan no Ashi tte Nande Kusai no?
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Hoozuki no Reitetsu (Rebroadcast)
                 </td>
-                <td>
+                <td data-column="episode">
                     1
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Yumiko Kobayashi, Hiroki Goto, Takashi Matsuyama
                 </td>
-                <td>
+                <td data-column="song">
                     Oni no Ko Miteita Jigoku Ezu ~Rinne tte Ii na~
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Love Hina Christmas Special: Silent Eve
                 </td>
-                <td>
+                <td data-column="episode">
                     1
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Yui Horie, Masayo Kurata, Yuu Asakawa, Reiko Takagi, Junko Noda, Satsuki Yukino, Yumiko Kobayashi
                 </td>
-                <td>
+                <td data-column="song">
                     Shukufuku
                 </td>
             </tr>
         </tbody>
     </table>
-    <table class="normal" id="table5">
+    <table class="alt-row ep-col" id="insert">
         <thead>
             <tr>
-                <td>
+                <th data-column="anime" scope="col">
                     Insert Songs
-                </td>
-                <td>
+                </th>
+                <th data-column="episode" scope="col">
                     Ep
-                </td>
-                <td>
+                </th>
+                <th data-column="type" scope="col">
                     Type
-                </td>
-                <td>
+                </th>
+                <th data-column="artist" scope="col">
                     Artist
-                </td>
-                <td>
+                </th>
+                <th data-column="song" scope="col">
                     Song
-                </td>
+                </th>
             </tr>
         </thead>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Watashi no Shiawase na Kekkon 2nd Season
                 </td>
-                <td>
+                <td data-column="episode">
                     11
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Yumiko Kobayashi
                 </td>
-                <td>
+                <td data-column="song">
                     Kizuna no Uta
                 </td>
             </tr>
@@ -551,6 +544,6 @@ entry-title: >
 </div>
 <noscript>
     <style>
-        #tableContainer { display: block !important; }
+        #tableContainer { display: block; }
     </style>
 </noscript>

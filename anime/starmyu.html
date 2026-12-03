@@ -6,1127 +6,1028 @@ layout: default
 entry-title: >
   Starmyu
 ---
-<div id="tableContainer" style="display:none">
-    <table id="table1">
+<head>
+    <style>
+        #tableContainer { display: none; }
+    </style>
+</head>
+<div id="tableContainer">
+    <table class="alt-row" id="anime">
         <thead>
             <tr>
-                <td>
+                <th data-column="anime" scope="col">
                     Anime
-                </td>
-                <td>
+                </th>
+                <th data-column="type" scope="col">
                     Type
-                </td>
-                <td>
+                </th>
+                <th data-column="artist" scope="col">
                     Artist
-                </td>
-                <td>
+                </th>
+                <th data-column="song" scope="col">
                     Song
-                </td>
+                </th>
             </tr>
         </thead>
         <tbody>
             <tr>
-                <td rowspan="2">
+                <td data-column="anime" rowspan="2">
                     Starmyu
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Gero
                 </td>
-                <td>
+                <td data-column="song">
                     DREAMER
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     team Ootori
                 </td>
-                <td>
+                <td data-column="song">
                     Seishun COUNTDOWN
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td rowspan="2">
+                <td data-column="anime" rowspan="2">
                     Starmyu 2nd Season
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Fourpe
                 </td>
-                <td>
+                <td data-column="song">
                     SHOW MUST GO ON!!
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     team Ootori
                 </td>
-                <td>
+                <td data-column="song">
                     Gift
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td rowspan="2">
+                <td data-column="anime" rowspan="2">
                     Starmyu 3rd Season
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Kota Shinzato
                 </td>
-                <td>
+                <td data-column="song">
                     DREAM TOGETHER!!!
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     team Ootori
                 </td>
-                <td>
+                <td data-column="song">
                     On Stage
                 </td>
             </tr>
         </tbody>
     </table>
-    <table id="table2">
+    <table class="alt-row" id="ongoing" style="display:none">
         <thead>
             <tr>
-                <td>
+                <th data-column="anime" scope="col">
                     Ongoing Anime
-                </td>
-                <td>
+                </th>
+                <th data-column="type" scope="col">
                     Type
-                </td>
-                <td>
+                </th>
+                <th data-column="artist" scope="col">
                     Artist
-                </td>
-                <td>
+                </th>
+                <th data-column="song" scope="col">
                     Song
-                </td>
+                </th>
             </tr>
         </thead>
     </table>
-    <table id="table3">
+    <table class="alt-row" id="movie">
         <thead>
             <tr>
-                <td>
+                <th data-column="anime" scope="col">
                     Movies / OVAs
-                </td>
-                <td>
+                </th>
+                <th data-column="type" scope="col">
                     Type
-                </td>
-                <td>
+                </th>
+                <th data-column="artist" scope="col">
                     Artist
-                </td>
-                <td>
+                </th>
+                <th data-column="song" scope="col">
                     Song
-                </td>
+                </th>
             </tr>
         </thead>
         <tbody>
             <tr>
-                <td rowspan="5">
-                    Starmyu OVA (EP 1)
+                <td data-column="anime" rowspan="4">
+                    Starmyu in Halloween
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td>
-                    team Ootori
+                <td data-column="artist">
+                    Natsuki Hanae, Arthur Lounsbery, Kensho Ono
                 </td>
-                <td>
-                    Yume Iro ~team Ootori Ver.~
+                <td data-column="song">
+                    Horizon
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
+                    Natsuki Hanae, Yoshimasa Hosoya, Tomoaki Maeno
+                </td>
+                <td data-column="song">
+                    DEAR DREAM!
+                </td>
+            </tr>
+            <tr>
+                <td data-column="type">
+                    <span class="IN">
+                        IN
+                    </span>
+                </td>
+                <td data-column="artist">
+                    Natsuki Hanae, Nobuhiko Okamoto, Nobunaga Shimazaki, Yuuichirou Umehara
+                </td>
+                <td data-column="song">
+                    Pumpkin Mate♪
+                </td>
+            </tr>
+            <tr>
+                <td data-column="type">
+                    <span class="IN">
+                        IN
+                    </span>
+                </td>
+                <td data-column="artist">
+                    Soichiro Hoshi, Ryoutarou Okiayu, Nobunaga Shimazaki, Kengo Takanashi, Shunsuke Takeuchi
+                </td>
+                <td data-column="song">
+                    Wanna be Scream?
+                </td>
+            </tr>
+        </tbody>
+        <tbody>
+            <tr>
+                <td data-column="anime" rowspan="5">
+                    Starmyu OVA (EP 1)
+                </td>
+                <td data-column="type">
+                    <span class="OP">
+                        OP
+                    </span>
+                </td>
+                <td data-column="artist">
+                    team Ootori
+                </td>
+                <td data-column="song">
+                    Yume Iro ~team Ootori Ver.~
+                </td>
+            </tr>
+            <tr>
+                <td data-column="type">
+                    <span class="ED">
+                        ED
+                    </span>
+                </td>
+                <td data-column="artist">
                     team Hiiragi
                 </td>
-                <td>
+                <td data-column="song">
                     C☆ngratulations! ~team Hiiragi Ver.~
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Natsuki Hanae &amp; Nobuhiko Okamoto
                 </td>
-                <td>
+                <td data-column="song">
                     Kimi ga Soko ni Iru kara
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Tomoaki Maeno &amp; KENN
                 </td>
-                <td>
+                <td data-column="song">
                     HEROISM++
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Kaou-kai &amp; Junichi Suwabe
                 </td>
-                <td>
+                <td data-column="song">
                     Finale wa Boku-tachi no Mune ni
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td rowspan="5">
+                <td data-column="anime" rowspan="5">
                     Starmyu OVA (EP 2)
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     team Hiiragi
                 </td>
-                <td>
+                <td data-column="song">
                     Yume Iro ~team Hiiragi Ver.~
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     team Ootori
                 </td>
-                <td>
+                <td data-column="song">
                     C☆ngratulations! ~team Ootori Ver.~
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     team Hiiragi
                 </td>
-                <td>
+                <td data-column="song">
                     Caribbean Groove
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     team Ootori
                 </td>
-                <td>
+                <td data-column="song">
                     ☆☆Eien★STAGE☆☆
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Kaou-kai
                 </td>
-                <td>
+                <td data-column="song">
                     SING A SONG! MUSICAL!
                 </td>
             </tr>
         </tbody>
-        <tbody>
-            <tr>
-                <td rowspan="4">
-                    Starmyu in Halloween
-                </td>
-                <td>
-                    <span class="OP">
-                        OP
-                    </span>
-                </td>
-                <td>
-                    Natsuki Hanae, Arthur Lounsbery, Kensho Ono
-                </td>
-                <td>
-                    Horizon
-                </td>
-            </tr>
-            <tr>
-                <td class="emptytd">
-                </td>
-                <td>
-                    <span class="ED">
-                        ED
-                    </span>
-                </td>
-                <td>
-                    Natsuki Hanae, Yoshimasa Hosoya, Tomoaki Maeno
-                </td>
-                <td>
-                    DEAR DREAM!
-                </td>
-            </tr>
-            <tr>
-                <td class="emptytd">
-                </td>
-                <td>
-                    <span class="IN">
-                        IN
-                    </span>
-                </td>
-                <td>
-                    Natsuki Hanae, Nobuhiko Okamoto, Nobunaga Shimazaki, Yuuichirou Umehara
-                </td>
-                <td>
-                    Pumpkin Mate♪
-                </td>
-            </tr>
-            <tr>
-                <td class="emptytd">
-                </td>
-                <td>
-                    <span class="IN">
-                        IN
-                    </span>
-                </td>
-                <td>
-                    Soichiro Hoshi, Ryoutarou Okiayu, Nobunaga Shimazaki, Kengo Takanashi, Shunsuke Takeuchi
-                </td>
-                <td>
-                    Wanna be Scream?
-                </td>
-            </tr>
-        </tbody>
     </table>
-    <table class="normal" id="table4">
+    <table class="alt-row ep-col" id="episode">
         <thead>
             <tr>
-                <td>
+                <th data-column="anime" scope="col">
                     Single Episode Songs
-                </td>
-                <td>
+                </th>
+                <th data-column="episode" scope="col">
                     Ep
-                </td>
-                <td>
+                </th>
+                <th data-column="type" scope="col">
                     Type
-                </td>
-                <td>
+                </th>
+                <th data-column="artist" scope="col">
                     Artist
-                </td>
-                <td>
+                </th>
+                <th data-column="song" scope="col">
                     Song
-                </td>
+                </th>
             </tr>
         </thead>
         <tbody>
             <tr>
-                <td rowspan="2">
+                <td data-column="anime" rowspan="2">
                     Starmyu
                 </td>
-                <td>
+                <td data-column="episode">
                     5
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td rowspan="2">
+                <td data-column="artist" rowspan="2">
                     team Ootori
                 </td>
-                <td>
+                <td data-column="song">
                     Gojuusou ~Quintet~
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     12
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="song">
                     ☆☆Eien★STAGE☆☆
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Starmyu 3rd Season
                 </td>
-                <td>
+                <td data-column="episode">
                     12
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     team Ninensei
                 </td>
-                <td>
+                <td data-column="song">
                     Warera, Ayanagi Gakuen Kaou-kai ~NEXT STAGE Ver.~
                 </td>
             </tr>
         </tbody>
     </table>
-    <table class="normal" id="table5">
+    <table class="alt-row ep-col" id="insert">
         <thead>
             <tr>
-                <td>
+                <th data-column="anime" scope="col">
                     Insert Songs
-                </td>
-                <td>
+                </th>
+                <th data-column="episode" scope="col">
                     Ep
-                </td>
-                <td>
+                </th>
+                <th data-column="type" scope="col">
                     Type
-                </td>
-                <td>
+                </th>
+                <th data-column="artist" scope="col">
                     Artist
-                </td>
-                <td>
+                </th>
+                <th data-column="song" scope="col">
                     Song
-                </td>
+                </th>
             </tr>
         </thead>
         <tbody>
             <tr>
-                <td rowspan="19">
+                <td data-column="anime" rowspan="19">
                     Starmyu 2nd Season
                 </td>
-                <td>
+                <td data-column="episode">
                     1
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Nobunaga Shimazaki
                 </td>
-                <td>
+                <td data-column="song">
                     MOON Holic
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     1
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Ancient
                 </td>
-                <td>
+                <td data-column="song">
                     Warera, Ayanagi Gakuen Kaou-kai ~Ancient Ver.~
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     2
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     team Hiiragi
                 </td>
-                <td>
+                <td data-column="song">
                     Chameleon Star!
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     2
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Nobunaga Shimazaki &amp; Takehito Koyasu
                 </td>
-                <td>
+                <td data-column="song">
                     Chinmoku no Dialogue
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     3
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Natsuki Hanae
                 </td>
-                <td>
+                <td data-column="song">
                     RISING STAR
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     4
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Natsuki Hanae, Kensho Ono, Yoshimasa Hosoya, Tomoaki Maeno, Yoshitsugu Matsuoka, KENN
                 </td>
-                <td>
+                <td data-column="song">
                     Hanamichi ∞ Go All Out!!
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     5
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Natsuki Hanae, Arthur Lounsbery, Toshiyuki Morikawa
                 </td>
-                <td>
+                <td data-column="song">
                     straightforward
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     5
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Nobunaga Shimazaki, Nobuhiko Okamoto, Arthur Lounsbery, Shunsuke Takeuchi
                 </td>
-                <td>
+                <td data-column="song">
                     Chinmoku no Dialogue
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     6
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Zen Kaou-kai
                 </td>
-                <td>
+                <td data-column="song">
                     WONDERFUL WONDER!
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     7
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Nobunaga Shimazaki &amp; Natsuki Hanae
                 </td>
-                <td>
+                <td data-column="song">
                     Chinmoku no Dialogue
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     7
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Tomoaki Maeno, KENN, Yuuichirou Umehara
                 </td>
-                <td>
+                <td data-column="song">
                     FACE-OFF
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     7
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Natsuki Hanae, Junichi Suwabe, Daisuke Hirakawa
                 </td>
-                <td>
+                <td data-column="song">
                     Shadow &amp; Lights
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     8
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Natsuki Hanae &amp; Nobunaga Shimazaki
                 </td>
-                <td>
+                <td data-column="song">
                     Knock on Dream!
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     9
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Kensho Ono &amp; Yoshitsugu Matsuoka
                 </td>
-                <td>
+                <td data-column="song">
                     Yume Tsubomi
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     10
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Natsuki Hanae, Junichi Suwabe, Daisuke Hirakawa
                 </td>
-                <td>
+                <td data-column="song">
                     Miracle Catcher
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     10
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Natsuki Hanae &amp; Junichi Suwabe
                 </td>
-                <td>
+                <td data-column="song">
                     Shadow &amp; Lights
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     11
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Nobuhiko Okamoto
                 </td>
-                <td>
+                <td data-column="song">
                     Chinmoku no Dialogue
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     11
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     team Ootori
                 </td>
-                <td>
+                <td data-column="song">
                     Growin' Up
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     12
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     team Ootori, team Hiiragi, Kaou-kai, Ancient, Nobunaga Shimazaki, Kengo Takanashi, Yuuichirou Umehara, Shunsuke Takeuchi
                 </td>
-                <td>
+                <td data-column="song">
                     Gift ~Curtain Call~
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td rowspan="17">
+                <td data-column="anime" rowspan="17">
                     Starmyu 3rd Season
                 </td>
-                <td>
+                <td data-column="episode">
                     1
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Natsuki Hanae
                 </td>
-                <td>
+                <td data-column="song">
                     STELLAR TRAIL
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     1
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Kaou-kai
                 </td>
-                <td>
+                <td data-column="song">
                     Warera, Ayanagi Gakuen Kaou-kai ~Next-Generation~
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     2
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Natsuki Hanae, Kensho Ono, Arthur Lounsbery, Yoshimasa Hosoya, Tomoaki Maeno, Nobunaga Shimazaki, Yuuichirou Umehara
                 </td>
-                <td>
+                <td data-column="song">
                     NEW NOW!
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     3
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Ryota Osaka
                 </td>
-                <td>
+                <td data-column="song">
                     SILENT FEVER
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     4
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td rowspan="2">
+                <td data-column="artist" rowspan="2">
                     Daiki Yamashita
                 </td>
-                <td>
+                <td data-column="song">
                     ARCANA BRAVE
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     4
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="song">
                     echo
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     5
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td rowspan="2">
+                <td data-column="artist" rowspan="2">
                     Yuuichirou Umehara &amp; Shunsuke Takeuchi
                 </td>
-                <td>
+                <td data-column="song">
                     REFLECTION
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     5
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="song">
                     FIND OUT
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     6
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     team Ootori &amp; team Hiiragi &amp; team Yuzuriha &amp; team Sazanami
                 </td>
-                <td>
+                <td data-column="song">
                     Magic Time Maker
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     7
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Souma Saitou
                 </td>
-                <td>
+                <td data-column="song">
                     Silent Noise
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     7
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Daisuke Namikawa
                 </td>
-                <td>
+                <td data-column="song">
                     HONESTY
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     8
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Souma Saitou &amp; Katsuyuki Konishi
                 </td>
-                <td>
+                <td data-column="song">
                     two of us
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     9
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     team Hiiragi
                 </td>
-                <td>
+                <td data-column="song">
                     GLORY+HOLLY+STORY
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     10
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     team Ootori
                 </td>
-                <td>
+                <td data-column="song">
                     COME ON LET'S GO!
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     11
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Natsuki Hanae, Nobuhiko Okamoto, Daisuke Namikawa, Souma Saitou
                 </td>
-                <td>
+                <td data-column="song">
                     SUREFIRE ~Hikari e Tsunage~
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     12
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     team Tatsumi
                 </td>
-                <td>
+                <td data-column="song">
                     MASTERPIECE
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     12
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     team Hoshitani
                 </td>
-                <td>
+                <td data-column="song">
                     Koukou-boshi Kageki -On Stage-
                 </td>
             </tr>
@@ -1201,6 +1102,6 @@ entry-title: >
 </div>
 <noscript>
     <style>
-        #tableContainer { display: block !important; }
+        #tableContainer { display: block; }
     </style>
 </noscript>

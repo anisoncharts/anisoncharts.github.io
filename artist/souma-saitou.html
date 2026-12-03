@@ -6,813 +6,790 @@ layout: default
 entry-title: >
   Souma Saitou
 ---
-<div id="tableContainer" style="display:none">
-    <table id="table1">
+<head>
+    <style>
+        #tableContainer { display: none; }
+    </style>
+</head>
+<div id="tableContainer">
+    <table class="alt-row" id="anime">
         <thead>
             <tr>
-                <td>
+                <th data-column="anime" scope="col">
                     Anime
-                </td>
-                <td>
+                </th>
+                <th data-column="type" scope="col">
                     Type
-                </td>
-                <td>
+                </th>
+                <th data-column="artist" scope="col">
                     Artist
-                </td>
-                <td>
+                </th>
+                <th data-column="song" scope="col">
                     Song
-                </td>
+                </th>
             </tr>
         </thead>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Astro Note
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Maaya Uchida &amp; Souma Saitou
                 </td>
-                <td>
+                <td data-column="song">
                     Kokoro no Kagi
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Dame x Prince Anime Caravan
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Souma Saitou &amp; Ryouhei Kimura
                 </td>
-                <td>
+                <td data-column="song">
                     Light&amp;Shade
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Future Card Buddyfight 100
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Souma Saitou
                 </td>
-                <td>
+                <td data-column="song">
                     Buddy Lights
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Gaikotsu Shotenin Honda-san
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     TECHNOBOYS PULCRAFT GREEN-FUND feat. Souma Saitou
                 </td>
-                <td>
+                <td data-column="song">
                     ISBN ~Inner Sound &amp; Book's Narrative~
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Katsugeki/Touken Ranbu
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Souma Saitou
                 </td>
-                <td>
+                <td data-column="song">
                     Hikari Tatsu Ame
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Sasaki to Miyano
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Yuusuke Shirai &amp; Souma Saitou
                 </td>
-                <td>
+                <td data-column="song">
                     Ichigo Sunset
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Touken Ranbu Kai: Kyoden Moyuru Honnouji
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Kousuke Toriumi, Tomoaki Maeno, Yuuki Tai, Daisuke Sakaguchi, Tarusuke Shingaki, Seiichirou Yamashita, Takuya Satou, Ayumu Murase, Atsushi Tamaru, Souma Saitou
                 </td>
-                <td>
+                <td data-column="song">
                     DAYBREAK
                 </td>
             </tr>
         </tbody>
     </table>
-    <table id="table2">
+    <table class="alt-row" id="ongoing" style="display:none">
         <thead>
             <tr>
-                <td>
+                <th data-column="anime" scope="col">
                     Ongoing Anime
-                </td>
-                <td>
+                </th>
+                <th data-column="type" scope="col">
                     Type
-                </td>
-                <td>
+                </th>
+                <th data-column="artist" scope="col">
                     Artist
-                </td>
-                <td>
+                </th>
+                <th data-column="song" scope="col">
                     Song
-                </td>
+                </th>
             </tr>
         </thead>
     </table>
-    <table id="table3">
+    <table class="alt-row" id="movie">
         <thead>
             <tr>
-                <td>
+                <th data-column="anime" scope="col">
                     Movies / OVAs
-                </td>
-                <td>
+                </th>
+                <th data-column="type" scope="col">
                     Type
-                </td>
-                <td>
+                </th>
+                <th data-column="artist" scope="col">
                     Artist
-                </td>
-                <td>
+                </th>
+                <th data-column="song" scope="col">
                     Song
-                </td>
+                </th>
             </tr>
         </thead>
         <tbody>
             <tr>
-                <td rowspan="4">
+                <td data-column="anime" rowspan="4">
                     Dance with Devils: Fortuna
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Souma Saitou, Wataru Hatano, Takashi Kondou, Subaru Kimura, Daisuke Hirakawa, Tatsuhisa Suzuki, Yuto Suzuki, Toshiyuki Toyonaga
                 </td>
-                <td>
+                <td data-column="song">
                     Sweet Grimoire!
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Souma Saitou
                 </td>
-                <td>
+                <td data-column="song">
                     Waga Na wa Rem Arlond
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Souma Saitou &amp; Wataru Hatano
                 </td>
-                <td>
+                <td data-column="song">
                     Can never brake it!
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Himika Akaneya &amp; Souma Saitou &amp; Wataru Hatano
                 </td>
-                <td>
+                <td data-column="song">
                     Dance with Eternity
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     IDOLiSH7 Movie: LIVE 4bit - BEYOND THE PERiOD
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Kensho Ono &amp; Souma Saitou
                 </td>
-                <td>
+                <td data-column="song">
                     Incomplete Ruler
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Kimi dake ni Motetainda.
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Souma Saitou
                 </td>
-                <td>
+                <td data-column="song">
                     Donguri Korokoro
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Touken Ranbu Kai: Douden Chikashi Habera Umonora
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Tarusuke Shingaki, Tomoaki Maeno, Souma Saitou, Takuya Satou, Tooru Sakurai, Makoto Furukawa
                 </td>
-                <td>
+                <td data-column="song">
                     Boukyou
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Touken Ranbu: Hanamaru - Makuai Kaisouroku
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Atsushi Tamaru, Yuto Suzuki, Souma Saitou, Jun Oosuka, Seiichirou Yamashita, Daiki Yamashita, Kazutomi Yamamoto, Ryouta Asari, Yuuta Kasuya, Reona Irie, Yoshitaka Yamaya
                 </td>
-                <td>
+                <td data-column="song">
                     Koi to Jouto no Yaezakura
                 </td>
             </tr>
         </tbody>
     </table>
-    <table class="normal" id="table4">
+    <table class="alt-row ep-col" id="episode">
         <thead>
             <tr>
-                <td>
+                <th data-column="anime" scope="col">
                     Single Episode Songs
-                </td>
-                <td>
+                </th>
+                <th data-column="episode" scope="col">
                     Ep
-                </td>
-                <td>
+                </th>
+                <th data-column="type" scope="col">
                     Type
-                </td>
-                <td>
+                </th>
+                <th data-column="artist" scope="col">
                     Artist
-                </td>
-                <td>
+                </th>
+                <th data-column="song" scope="col">
                     Song
-                </td>
+                </th>
             </tr>
         </thead>
         <tbody>
             <tr>
-                <td rowspan="2">
+                <td data-column="anime" rowspan="2">
                     Captain Tsubasa (2018)
                 </td>
-                <td>
+                <td data-column="episode">
                     20
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Souma Saitou
                 </td>
-                <td rowspan="2">
+                <td data-column="song" rowspan="2">
                     Moete Hero
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     28
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Yuuko Sanpei, Kenichi Suzumura, Takuya Satou, Ayaka Fukuhara, Souma Saitou
-                </td>
-                <td class="emptytd">
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td rowspan="2">
+                <td data-column="anime" rowspan="2">
                     Captain Tsubasa (2018): Chuugakusei-hen
                 </td>
-                <td>
+                <td data-column="episode">
                     4
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Takuya Satou &amp; Souma Saitou
                 </td>
-                <td rowspan="2">
+                <td data-column="song" rowspan="2">
                     Moete Hero (Chuugakusei-hen Arrange)
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     24
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Yuuko Sanpei, Kenichi Suzumura, Takuya Satou, Ayaka Fukuhara, Souma Saitou, Wataru Hatano, Yuuichirou Umehara
-                </td>
-                <td class="emptytd">
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     IDOLiSH7: Third Beat!
                 </td>
-                <td>
+                <td data-column="episode">
                     10
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td rowspan="2">
+                <td data-column="artist">
                     Souma Saitou
                 </td>
-                <td>
+                <td data-column="song">
                     Dis one.
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     King of Prism: Shiny Seven Stars
                 </td>
-                <td>
+                <td data-column="episode">
                     2
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Souma Saitou
                 </td>
-                <td>
+                <td data-column="song">
                     Samui Yoru Dakara...
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td rowspan="2">
+                <td data-column="anime" rowspan="2">
                     Touken Ranbu: Hanamaru
                 </td>
-                <td>
+                <td data-column="episode">
                     5
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Kousuke Toriumi, Kaito Ishikawa, Souma Saitou, Takuya Satou
                 </td>
-                <td>
+                <td data-column="song">
                     Izuru Tsuki, Shouen no Uta
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     7
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Atsushi Tamaru, Yuto Suzuki, Souma Saitou, Jun Oosuka, Seiichirou Yamashita, Daiki Yamashita, Kazutomi Yamamoto, Ryouta Asari, Yuuta Kasuya, Reona Irie, Yoshitaka Yamaya
                 </td>
-                <td>
+                <td data-column="song">
                     Koi to Jouto no Yaezakura
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Tsukipro The Animation 2
                 </td>
-                <td>
+                <td data-column="episode">
                     5
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Yuki Ono, Makoto Furukawa, Yoshitaka Yamaya, Daiki Yamashita, Takuya Eguchi, Souma Saitou
                 </td>
-                <td>
+                <td data-column="song">
                     Nagori Oni
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Uchi Tama?! Uchi no Tama Shirimasen ka?
                 </td>
-                <td>
+                <td data-column="episode">
                     1
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Souma Saitou
                 </td>
-                <td>
+                <td data-column="song">
                     Hidamari wo Sagashite
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td rowspan="4">
+                <td data-column="anime" rowspan="4">
                     Zoku Touken Ranbu: Hanamaru
                 </td>
-                <td>
+                <td data-column="episode">
                     3
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Mitsuhiro Ichiki/Toshiki Masuda feat. Souma Saitou/Kaito Ishikawa/Yuuki Tai/Seiichirou Yamashita/Takuya Satou/Yuuta Kasuya
                 </td>
-                <td>
+                <td data-column="song">
                     Hanamaru Shirushi no Hi no Moto de ver.3
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     5
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Mitsuhiro Ichiki/Toshiki Masuda feat. Seiichirou Yamashita/Tooru Sakurai/Souma Saitou/Ryouta Asari/Yuto Suzuki/Daiki Yamashita
                 </td>
-                <td>
+                <td data-column="song">
                     Hanamaru Shirushi no Hi no Moto de ver.5
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     2
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Souma Saitou, Yuto Suzuki, Atsushi Tamaru
                 </td>
-                <td>
+                <td data-column="song">
                     Ashita Tenki ni Naare
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     7
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Reona Irie, Souma Saitou, Seiichirou Yamashita, Yuuta Kasuya, Yoshitaka Yamaya, Kazutomi Yamamoto, Ryouta Asari, Yuto Suzuki, Daiki Yamashita, Jun Oosuka, Atsushi Tamaru, Taishi Murata, Yuusuke Kobayashi, Kouki Miyata
                 </td>
-                <td>
+                <td data-column="song">
                     Suzunari Doki nite
                 </td>
             </tr>
         </tbody>
     </table>
-    <table class="normal" id="table5">
+    <table class="alt-row ep-col" id="insert">
         <thead>
             <tr>
-                <td>
+                <th data-column="anime" scope="col">
                     Insert Songs
-                </td>
-                <td>
+                </th>
+                <th data-column="episode" scope="col">
                     Ep
-                </td>
-                <td>
+                </th>
+                <th data-column="type" scope="col">
                     Type
-                </td>
-                <td>
+                </th>
+                <th data-column="artist" scope="col">
                     Artist
-                </td>
-                <td>
+                </th>
+                <th data-column="song" scope="col">
                     Song
-                </td>
+                </th>
             </tr>
         </thead>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     IDOLiSH7 Vibrato
                 </td>
-                <td>
+                <td data-column="episode">
                     5
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Souma Saitou
                 </td>
-                <td>
+                <td data-column="song">
                     U COMPLETE ME
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td rowspan="2">
+                <td data-column="anime" rowspan="2">
                     IDOLiSH7: Second Beat!
                 </td>
-                <td>
+                <td data-column="episode">
                     3
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Souma Saitou, Toshiki Masuda, Yuusuke Shirai, Tsubasa Yonaga, KENN, Atsushi Abe, Takuya Eguchi
                 </td>
-                <td>
+                <td data-column="song">
                     Dancing∞BEAT!!
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     15
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Toshiki Masuda, Kensho Ono, Souma Saitou
                 </td>
-                <td>
+                <td data-column="song">
                     Fure Fure! Seishun Senka
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     King of Prism: Shiny Seven Stars
                 </td>
-                <td>
+                <td data-column="episode">
                     2
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td rowspan="2">
+                <td data-column="artist">
                     Souma Saitou
                 </td>
-                <td>
+                <td data-column="song">
                     Hyakka Ryouran
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td rowspan="3">
+                <td data-column="anime" rowspan="3">
                     Starmyu 3rd Season
                 </td>
-                <td>
+                <td data-column="episode">
                     7
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Souma Saitou
                 </td>
-                <td>
+                <td data-column="song">
                     Silent Noise
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     8
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Souma Saitou &amp; Katsuyuki Konishi
                 </td>
-                <td>
+                <td data-column="song">
                     two of us
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     11
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Natsuki Hanae, Nobuhiko Okamoto, Daisuke Namikawa, Souma Saitou
                 </td>
-                <td>
+                <td data-column="song">
                     SUREFIRE ~Hikari e Tsunage~
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     W'z
                 </td>
-                <td>
+                <td data-column="episode">
                     7
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Souma Saitou
                 </td>
-                <td>
+                <td data-column="song">
                     CONNECT &gt;&gt; FUTURE
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     World Is Dancing
                 </td>
-                <td>
+                <td data-column="episode">
                     7
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Yumiri Hanamori &amp; Souma Saitou
                 </td>
-                <td>
+                <td data-column="song">
                     Sotoba Mondou
                 </td>
             </tr>
@@ -866,6 +843,6 @@ entry-title: >
 </div>
 <noscript>
     <style>
-        #tableContainer { display: block !important; }
+        #tableContainer { display: block; }
     </style>
 </noscript>

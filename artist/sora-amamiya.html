@@ -6,822 +6,815 @@ layout: default
 entry-title: >
   Sora Amamiya
 ---
-<div id="tableContainer" style="display:none">
-    <table id="table1">
+<head>
+    <style>
+        #tableContainer { display: none; }
+    </style>
+</head>
+<div id="tableContainer">
+    <table class="alt-row" id="anime">
         <thead>
             <tr>
-                <td>
+                <th data-column="anime" scope="col">
                     Anime
-                </td>
-                <td>
+                </th>
+                <th data-column="type" scope="col">
                     Type
-                </td>
-                <td>
+                </th>
+                <th data-column="artist" scope="col">
                     Artist
-                </td>
-                <td>
+                </th>
+                <th data-column="song" scope="col">
                     Song
-                </td>
+                </th>
             </tr>
         </thead>
         <tbody>
             <tr>
-                <td rowspan="2">
+                <td data-column="anime" rowspan="2">
                     Akame ga Kill!
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td rowspan="2">
+                <td data-column="artist" rowspan="2">
                     Sora Amamiya
                 </td>
-                <td>
+                <td data-column="song">
                     Skyreach
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="song">
                     Tsukiakari
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Isekai Quartet
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Yumi Hara, Sora Amamiya, Rie Takahashi, Aoi Yuuki
                 </td>
-                <td>
+                <td data-column="song">
                     Isekai Girls♡Talk
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Isshuukan Friends.
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Sora Amamiya
                 </td>
-                <td>
+                <td data-column="song">
                     Kanade
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Jingai Kyoushitsu no Ningengirai Kyoushi
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Sora Amamiya, Saori Oonishi, Maria Naganawa, Rui Tanabe
                 </td>
-                <td>
+                <td data-column="song">
                     Ningen Come True!
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Kanojo, Okarishimasu 5th Season
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td rowspan="2">
+                <td data-column="artist">
                     Sora Amamiya
                 </td>
-                <td>
+                <td data-column="song">
                     Non-Scenario Etude
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Kimi to Boku no Saigo no Senjou, Aruiwa Sekai ga Hajimaru Seisen
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Sora Amamiya
                 </td>
-                <td>
+                <td data-column="song">
                     Koori no Torikago
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Kono Subarashii Sekai ni Shukufuku wo!
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td rowspan="3">
+                <td data-column="artist">
                     Sora Amamiya, Rie Takahashi, Ai Kayano
                 </td>
-                <td>
+                <td data-column="song">
                     Chiisana Boukensha
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Kono Subarashii Sekai ni Shukufuku wo! 2
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td rowspan="2">
+                <td data-column="artist">
                     Sora Amamiya, Rie Takahashi, Ai Kayano
                 </td>
-                <td>
+                <td data-column="song">
                     Ouchi ni Kaeritai
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Kono Subarashii Sekai ni Shukufuku wo! 3
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Sora Amamiya, Rie Takahashi, Ai Kayano
                 </td>
-                <td>
+                <td data-column="song">
                     Ano Hi no Mama no Bokura
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td rowspan="2">
+                <td data-column="anime" rowspan="2">
                     Mieruko-chan
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td rowspan="2">
+                <td data-column="artist" rowspan="2">
                     Sora Amamiya
                 </td>
-                <td>
+                <td data-column="song">
                     Mienai kara ne!?
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="song">
                     Mita na? Mita yo ne?? Miteru yo ne???
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Monster Musume no Iru Nichijou
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Sora Amamiya・Ari Ozawa・Natsuki Aikawa・Mayuka Nomura・Haruka Yamazaki・Sakura Nakamura
                 </td>
-                <td>
+                <td data-column="song">
                     Saikousoku Fall in Love
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Nanatsu no Taizai: Funnu no Shinpan
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td rowspan="7">
+                <td data-column="artist">
                     Sora Amamiya
                 </td>
-                <td>
+                <td data-column="song">
                     Eien no Aria
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Nanatsu no Taizai: Imashime no Fukkatsu
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td rowspan="6">
+                <td data-column="artist">
                     Sora Amamiya
                 </td>
-                <td>
+                <td data-column="song">
                     Chikai
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Nanatsu no Taizai: Kamigami no Gekirin
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td rowspan="5">
+                <td data-column="artist">
                     Sora Amamiya
                 </td>
-                <td>
+                <td data-column="song">
                     Regeneration
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Rikei ga Koi ni Ochita no de Shoumei shitemita.
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td rowspan="4">
+                <td data-column="artist">
                     Sora Amamiya
                 </td>
-                <td>
+                <td data-column="song">
                     PARADOX
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Rikei ga Koi ni Ochita no de Shoumei shitemita. Heart
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td rowspan="3">
+                <td data-column="artist">
                     Sora Amamiya
                 </td>
-                <td>
+                <td data-column="song">
                     Love-Evidence
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Seishun Buta Yarou wa Santa Claus no Yume wo Minai
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td rowspan="2">
+                <td data-column="artist">
                     Sora Amamiya
                 </td>
-                <td>
+                <td data-column="song">
                     Suiheisen wa Boku no Furukizu
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Tenkan Shifuku
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Sora Amamiya
                 </td>
-                <td>
+                <td data-column="song">
                     Freesia
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     WWW.Working!!
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Haruka Tomatsu, Yoko Hikasa, Sora Amamiya
                 </td>
-                <td>
+                <td data-column="song">
                     Eyecatch! Too much!
                 </td>
             </tr>
         </tbody>
     </table>
-    <table id="table2">
+    <table class="alt-row" id="ongoing" style="display:none">
         <thead>
             <tr>
-                <td>
+                <th data-column="anime" scope="col">
                     Ongoing Anime
-                </td>
-                <td>
+                </th>
+                <th data-column="type" scope="col">
                     Type
-                </td>
-                <td>
+                </th>
+                <th data-column="artist" scope="col">
                     Artist
-                </td>
-                <td>
+                </th>
+                <th data-column="song" scope="col">
                     Song
-                </td>
+                </th>
             </tr>
         </thead>
     </table>
-    <table id="table3">
+    <table class="alt-row" id="movie">
         <thead>
             <tr>
-                <td>
+                <th data-column="anime" scope="col">
                     Movies / OVAs
-                </td>
-                <td>
+                </th>
+                <th data-column="type" scope="col">
                     Type
-                </td>
-                <td>
+                </th>
+                <th data-column="artist" scope="col">
                     Artist
-                </td>
-                <td>
+                </th>
+                <th data-column="song" scope="col">
                     Song
-                </td>
+                </th>
             </tr>
         </thead>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Aldnoah.Zero: Ame no Danshou - The Penultimate Truth
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Sora Amamiya
                 </td>
-                <td>
+                <td data-column="song">
                     Harmonious
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     High School Fleet OVA (EP 2)
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Sora Amamiya &amp; Shiina Natsukawa
                 </td>
-                <td>
+                <td data-column="song">
                     Watashi-tachi Kinenbi
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td rowspan="2">
+                <td data-column="anime" rowspan="2">
                     Kokoro ga Sakebitagatterunda.
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Sora Amamiya &amp; Haruki Ishiya
                 </td>
-                <td>
+                <td data-column="song">
                     Akogare no Butoukai
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Sora Amamiya feat. Shizuka Ishigami &amp; Rie Takahashi
                 </td>
-                <td>
+                <td data-column="song">
                     Hikari no Nai Heya
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Kono Subarashii Sekai ni Shukufuku wo! Movie: Kurenai Densetsu
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Sora Amamiya, Rie Takahashi, Ai Kayano
                 </td>
-                <td>
+                <td data-column="song">
                     My Home Town
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Seishun Buta Yarou wa Dear Friend no Yume wo Minai
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="TM">
                         TM
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Asami Seto, Manaka Iwami, Sora Amamiya, Aya Yamane, Konomi Kohara, Reina Ueda, Nao Touyama, Atsumi Tanezaki, Maaya Uchida, Yurika Kubo, Inori Minase
                 </td>
-                <td>
+                <td data-column="song">
                     Suiheisen wa Boku no Furukizu finale
                 </td>
             </tr>
         </tbody>
     </table>
-    <table class="normal" id="table4">
+    <table class="alt-row ep-col" id="episode">
         <thead>
             <tr>
-                <td>
+                <th data-column="anime" scope="col">
                     Single Episode Songs
-                </td>
-                <td>
+                </th>
+                <th data-column="episode" scope="col">
                     Ep
-                </td>
-                <td>
+                </th>
+                <th data-column="type" scope="col">
                     Type
-                </td>
-                <td>
+                </th>
+                <th data-column="artist" scope="col">
                     Artist
-                </td>
-                <td>
+                </th>
+                <th data-column="song" scope="col">
                     Song
-                </td>
+                </th>
             </tr>
         </thead>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     #Compass 2.0: Sentou Setsuri Kaiseki System
                 </td>
-                <td>
+                <td data-column="episode">
                     4
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Sora Amamiya &amp; Shizuka Ishigami feat. Tsukino
                 </td>
-                <td>
+                <td data-column="song">
                     Perfect Perfait Parade
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Aldnoah.Zero 2nd Season
                 </td>
-                <td>
+                <td data-column="episode">
                     11
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Sora Amamiya
                 </td>
-                <td>
+                <td data-column="song">
                     Harmonious
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Heroine Tarumono!: Kiraware Heroine to Naisho no Oshigoto
                 </td>
-                <td>
+                <td data-column="episode">
                     10
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Sora Amamiya &amp; Shiina Natsukawa
                 </td>
-                <td>
+                <td data-column="song">
                     Yume Fanfare
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Seishun Buta Yarou wa Santa Claus no Yume wo Minai
                 </td>
-                <td>
+                <td data-column="episode">
                     13
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Sora Amamiya, Aya Yamane, Konomi Kohara, Reina Ueda
                 </td>
-                <td>
+                <td data-column="song">
                     Suiheisen wa Boku no Furukizu
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Spy Kyoushitsu 2nd Season
                 </td>
-                <td>
+                <td data-column="episode">
                     12
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Sora Amamiya
                 </td>
-                <td>
+                <td data-column="song">
                     Hana no Hi
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     WWW.Working!!
                 </td>
-                <td>
+                <td data-column="episode">
                     13
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Yuuichi Nakamura, Kouki Uchiyama, Kensho Ono, Yoko Hikasa, Sora Amamiya, Haruka Tomatsu
                 </td>
-                <td>
+                <td data-column="song">
                     Mujuuryoku Fever (special ver.)
                 </td>
             </tr>
         </tbody>
     </table>
-    <table class="normal" id="table5">
+    <table class="alt-row ep-col" id="insert">
         <thead>
             <tr>
-                <td>
+                <th data-column="anime" scope="col">
                     Insert Songs
-                </td>
-                <td>
+                </th>
+                <th data-column="episode" scope="col">
                     Ep
-                </td>
-                <td>
+                </th>
+                <th data-column="type" scope="col">
                     Type
-                </td>
-                <td>
+                </th>
+                <th data-column="artist" scope="col">
                     Artist
-                </td>
-                <td>
+                </th>
+                <th data-column="song" scope="col">
                     Song
-                </td>
+                </th>
             </tr>
         </thead>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Kanojo, Okarishimasu
                 </td>
-                <td>
+                <td data-column="episode">
                     12
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td rowspan="2">
+                <td data-column="artist">
                     Sora Amamiya
                 </td>
-                <td>
+                <td data-column="song">
                     Kimi wo Tooshite
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td rowspan="2">
+                <td data-column="anime" rowspan="2">
                     Kanojo, Okarishimasu 2nd Season
                 </td>
-                <td>
+                <td data-column="episode">
                     8
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Sora Amamiya
                 </td>
-                <td>
+                <td data-column="song">
                     DATE
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     12
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Aoi Yuuki, Sora Amamiya, Nao Touyama, Rie Takahashi
                 </td>
-                <td>
+                <td data-column="song">
                     Favorite Lover
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Kimi to Boku no Saigo no Senjou, Aruiwa Sekai ga Hajimaru Seisen
                 </td>
-                <td>
+                <td data-column="episode">
                     8
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td rowspan="2">
+                <td data-column="artist">
                     Sora Amamiya
                 </td>
-                <td>
+                <td data-column="song">
                     Soukyou Etranger
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Seishun Buta Yarou wa Santa Claus no Yume wo Minai
                 </td>
-                <td>
+                <td data-column="episode">
                     2
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Sora Amamiya
                 </td>
-                <td>
+                <td data-column="song">
                     Social World
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     The iDOLM@STER Million Live!
                 </td>
-                <td>
+                <td data-column="episode">
                     10
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Asami Imai, Azusa Tadokoro, Sora Amamiya, Momo Asakura
                 </td>
-                <td>
+                <td data-column="song">
                     G Senjou no Aria
                 </td>
             </tr>
@@ -876,6 +869,6 @@ entry-title: >
 </div>
 <noscript>
     <style>
-        #tableContainer { display: block !important; }
+        #tableContainer { display: block; }
     </style>
 </noscript>

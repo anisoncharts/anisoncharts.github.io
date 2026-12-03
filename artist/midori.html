@@ -6,621 +6,612 @@ layout: default
 entry-title: >
   Midori
 ---
-<div id="tableContainer" style="display:none">
-    <table id="table1">
+<head>
+    <style>
+        #tableContainer { display: none; }
+    </style>
+</head>
+<div id="tableContainer">
+    <table class="alt-row" id="anime">
         <thead>
             <tr>
-                <td>
+                <th data-column="anime" scope="col">
                     Anime
-                </td>
-                <td>
+                </th>
+                <th data-column="type" scope="col">
                     Type
-                </td>
-                <td>
+                </th>
+                <th data-column="artist" scope="col">
                     Artist
-                </td>
-                <td>
+                </th>
+                <th data-column="song" scope="col">
                     Song
-                </td>
+                </th>
             </tr>
         </thead>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Bonjour♪Koiaji Pâtisserie
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Ryouhei Kimura &amp; Hikaru Midorikawa
                 </td>
-                <td>
+                <td data-column="song">
                     Dochira ni Suru no?
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     D4 Princess
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Midori Kawana &amp; Mayuko Omimura
                 </td>
-                <td>
+                <td data-column="song">
                     Drill de Runrun Kururunrun
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Diabolik Lovers
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Hikaru Midorikawa &amp; Kousuke Toriumi
                 </td>
-                <td>
+                <td data-column="song">
                     Mr.SADISTIC NIGHT
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Hakushaku to Yousei
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Hikaru Midorikawa
                 </td>
-                <td>
+                <td data-column="song">
                     my fairy
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Magical★Taruruuto-kun
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Midori Akiyama
                 </td>
-                <td>
+                <td data-column="song">
                     Kimi to Sekai Seifuku!?
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Saint Beast: Kouin Jojishi Tenshi Tan
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Hikaru Midorikawa &amp; Kouki Miyata
                 </td>
-                <td>
+                <td data-column="song">
                     Tsubasa Aru Mono
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Starry☆Sky
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Hikaru Midorikawa, Kenichi Suzumura, Jun Fukuyama
                 </td>
-                <td>
+                <td data-column="song">
                     Starry☆Days
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Yawara! A Fashionable Judo Girl
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Midori Karashima
                 </td>
-                <td>
+                <td data-column="song">
                     Egao wo Sagashite
                 </td>
             </tr>
         </tbody>
     </table>
-    <table id="table2">
+    <table class="alt-row" id="ongoing" style="display:none">
         <thead>
             <tr>
-                <td>
+                <th data-column="anime" scope="col">
                     Ongoing Anime
-                </td>
-                <td>
+                </th>
+                <th data-column="type" scope="col">
                     Type
-                </td>
-                <td>
+                </th>
+                <th data-column="artist" scope="col">
                     Artist
-                </td>
-                <td>
+                </th>
+                <th data-column="song" scope="col">
                     Song
-                </td>
+                </th>
             </tr>
         </thead>
     </table>
-    <table id="table3">
+    <table class="alt-row" id="movie">
         <thead>
             <tr>
-                <td>
+                <th data-column="anime" scope="col">
                     Movies / OVAs
-                </td>
-                <td>
+                </th>
+                <th data-column="type" scope="col">
                     Type
-                </td>
-                <td>
+                </th>
+                <th data-column="artist" scope="col">
                     Artist
-                </td>
-                <td>
+                </th>
+                <th data-column="song" scope="col">
                     Song
-                </td>
+                </th>
             </tr>
         </thead>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Chameleon (EP 4)
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td rowspan="2">
+                <td data-column="artist">
                     Midori
                 </td>
-                <td>
+                <td data-column="song">
                     Passing Daze Crying
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Escaflowne
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Midori
                 </td>
-                <td>
+                <td data-column="song">
                     SORA - Sakaba nite
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Field ni Soyogu Kaze
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td rowspan="3">
+                <td data-column="artist">
                     Hikaru Midorikawa
                 </td>
-                <td>
+                <td data-column="song">
                     STANDING ALONE
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Fushigi Yuugi OVA (EP 1)
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td rowspan="2">
+                <td data-column="artist">
                     Hikaru Midorikawa
                 </td>
-                <td>
+                <td data-column="song">
                     Voice
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Kono Danshi, Ningyo Hiroimashita.
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Hikaru Midorikawa
                 </td>
-                <td>
+                <td data-column="song">
                     Umi yori Aoku
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Nenbutsu Monogatari: Shinran-sama - Negai, Soshite Hikari
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Midori Karashima
                 </td>
-                <td>
+                <td data-column="song">
                     Kitto Mata Aeru ne
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
-                    SSSS.Gridman Movie
-                </td>
-                <td>
-                    <span class="IN">
-                        IN
-                    </span>
-                </td>
-                <td>
-                    Hikaru Midorikawa
-                </td>
-                <td>
-                    CODE "GRIDMAN"
-                </td>
-            </tr>
-        </tbody>
-        <tbody>
-            <tr>
-                <td>
+                <td data-column="anime">
                     Saint Beast: Ikusen no Hiru to Yoru-hen (EP 1)
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Hikaru Midorikawa・Kouki Miyata・Hiroyuki Yoshino
                 </td>
-                <td>
+                <td data-column="song">
                     Ikusen no Hiru to Yoru
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Sotsugyou M: Ore-tachi no Carnival
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td rowspan="2">
+                <td data-column="artist">
                     Hikaru Midorikawa, Ryoutarou Okiayu, Nobutoshi Hayashi, Hideo Ishikawa, Daisuke Sakaguchi
                 </td>
-                <td>
+                <td data-column="song">
                     Heart wa Koukiatsu
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td rowspan="2">
+                <td data-column="anime" rowspan="2">
                     Sotsugyou M: Ore-tachi no Carnival (EP 1)
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Hikaru Midorikawa, Ryoutarou Okiayu, Nobutoshi Hayashi, Hideo Ishikawa, Daisuke Sakaguchi
                 </td>
-                <td>
+                <td data-column="song">
                     Tomodachi wo Tsukurou
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Hikaru Midorikawa
                 </td>
-                <td>
+                <td data-column="song">
                     THRILL
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
-                    Uta no☆Prince-sama♪ Maji Love Kingdom Movie
+                <td data-column="anime">
+                    SSSS.Gridman Movie
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
+                    Hikaru Midorikawa
+                </td>
+                <td data-column="song">
+                    CODE "GRIDMAN"
+                </td>
+            </tr>
+        </tbody>
+        <tbody>
+            <tr>
+                <td data-column="anime">
+                    Uta no☆Prince-sama♪ Maji Love Kingdom Movie
+                </td>
+                <td data-column="type">
+                    <span class="IN">
+                        IN
+                    </span>
+                </td>
+                <td data-column="artist">
                     Kishou Taniyama・Tatsuhisa Suzuki・Hikaru Midorikawa
                 </td>
-                <td>
+                <td data-column="song">
                     Egoistic
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td rowspan="3">
+                <td data-column="anime" rowspan="3">
                     VS Knight Lamune &amp; 40 Fresh
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td rowspan="2">
+                <td data-column="artist" rowspan="2">
                     Midori Kawana &amp; Yuriko Kaida
                 </td>
-                <td>
+                <td data-column="song">
                     Miracle Body ni Goyoujin!
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="song">
                     Sendo ga Kimete!
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Midori Kawana
                 </td>
-                <td>
+                <td data-column="song">
                     Hoshi Furu Yoru no Monologue
                 </td>
             </tr>
         </tbody>
     </table>
-    <table class="normal" id="table4">
+    <table class="alt-row ep-col" id="episode">
         <thead>
             <tr>
-                <td>
+                <th data-column="anime" scope="col">
                     Single Episode Songs
-                </td>
-                <td>
+                </th>
+                <th data-column="episode" scope="col">
                     Ep
-                </td>
-                <td>
+                </th>
+                <th data-column="type" scope="col">
                     Type
-                </td>
-                <td>
+                </th>
+                <th data-column="artist" scope="col">
                     Artist
-                </td>
-                <td>
+                </th>
+                <th data-column="song" scope="col">
                     Song
-                </td>
+                </th>
             </tr>
         </thead>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Date A Live
                 </td>
-                <td>
+                <td data-column="episode">
                     1
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Kayoko Tsumita, Risako Murai, Midori Tsukimiya
                 </td>
-                <td>
+                <td data-column="song">
                     Hatsukoi Winding Road
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td rowspan="3">
+                <td data-column="anime" rowspan="3">
                     Ebiten: Kouritsu Ebisugawa Koukou Tenmonbu (TV)
                 </td>
-                <td>
+                <td data-column="episode">
                     6
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Midori Tsukimiya from Hoshi no Shoujo-tai☆
                 </td>
-                <td>
+                <td data-column="song">
                     Mirai-iro no Yakusoku ~MIDORI IRO mix~
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     3
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td rowspan="2">
+                <td data-column="artist" rowspan="2">
                     Midori Tsukimiya &amp; Risako Murai
                 </td>
-                <td>
+                <td data-column="song">
                     Ultra Seven no Uta
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     5
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="song">
                     Ai wo Torimodose!!!
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Zoku Touken Ranbu: Hanamaru
                 </td>
-                <td>
+                <td data-column="episode">
                     9
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Mitsuhiro Ichiki/Toshiki Masuda feat. Yuuichi Iguchi/Ryouta Asari/Tarusuke Shingaki/Natsuki Hanae/Nobuhiko Okamoto/Hikaru Midorikawa
                 </td>
-                <td>
+                <td data-column="song">
                     Hanamaru Shirushi no Hi no Moto de ver.9
                 </td>
             </tr>
         </tbody>
     </table>
-    <table class="normal" id="table5">
+    <table class="alt-row ep-col" id="insert">
         <thead>
             <tr>
-                <td>
+                <th data-column="anime" scope="col">
                     Insert Songs
-                </td>
-                <td>
+                </th>
+                <th data-column="episode" scope="col">
                     Ep
-                </td>
-                <td>
+                </th>
+                <th data-column="type" scope="col">
                     Type
-                </td>
-                <td>
+                </th>
+                <th data-column="artist" scope="col">
                     Artist
-                </td>
-                <td>
+                </th>
+                <th data-column="song" scope="col">
                     Song
-                </td>
+                </th>
             </tr>
         </thead>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Salaryman ga Isekai ni Ittara Shitennou ni Natta Hanashi
                 </td>
-                <td>
+                <td data-column="episode">
                     11
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Midori Kinouchi
                 </td>
-                <td>
+                <td data-column="song">
                     Yokohama Eleven
                 </td>
             </tr>
@@ -665,6 +656,6 @@ entry-title: >
 </div>
 <noscript>
     <style>
-        #tableContainer { display: block !important; }
+        #tableContainer { display: block; }
     </style>
 </noscript>

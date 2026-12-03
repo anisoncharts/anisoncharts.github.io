@@ -1,4 +1,4 @@
-<div class="chart-controls" id="chartControls" style="display:none">
+<div class="chart-controls" id="chartControls" style="{% if page.quickcontrols %}visibility:hidden{% else %}display:none{% endif %}">
     <div class="chart-control-buttons" role="group" aria-label="Table controls">
         <button type="button" class="chart-control-toggle" id="filterToggle" aria-controls="filterPopover" aria-expanded="false" aria-label="Filters">
             <i class="fa fa-filter" aria-hidden="true"></i>
@@ -11,8 +11,8 @@
 <section class="chart-popover" id="filterPopover" aria-label="Filters" hidden>
     <fieldset>
         <legend>Text</legend>
-        <label class="visually-hidden" for="tableSearch">Filter by content on this page</label>
-        <input id="tableSearch" type="search" placeholder="Filter by content on this page" autocomplete="off">
+        <label class="visually-hidden" for="tableSearch">Filter by page content</label>
+        <input id="tableSearch" type="search" placeholder="Filter by page content" autocomplete="off">
     </fieldset>
     <fieldset id="filterExactMatchControl" hidden>
         <legend>Match</legend>
@@ -103,6 +103,11 @@
             <input type="checkbox" id="exactMatch">
             Exact match
         </label>
+    </fieldset>
+
+    <fieldset>
+        <legend>Appearance</legend>
+        <label><input type="checkbox" id="darkMode"> Dark mode</label>
     </fieldset>
 </section>
 </div>

@@ -6,795 +6,776 @@ layout: default
 entry-title: >
   Chisa Yokoyama
 ---
-<div id="tableContainer" style="display:none">
-    <table id="table1">
+<head>
+    <style>
+        #tableContainer { display: none; }
+    </style>
+</head>
+<div id="tableContainer">
+    <table class="alt-row" id="anime">
         <thead>
             <tr>
-                <td>
+                <th data-column="anime" scope="col">
                     Anime
-                </td>
-                <td>
+                </th>
+                <th data-column="type" scope="col">
                     Type
-                </td>
-                <td>
+                </th>
+                <th data-column="artist" scope="col">
                     Artist
-                </td>
-                <td>
+                </th>
+                <th data-column="song" scope="col">
                     Song
-                </td>
+                </th>
             </tr>
         </thead>
         <tbody>
             <tr>
-                <td rowspan="2">
+                <td data-column="anime" rowspan="2">
                     Kishin Douji Zenki
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Chisa Yokoyama
                 </td>
-                <td>
+                <td data-column="song">
                     Sleepless Angels ~Nemurenu Yoru no Tenshi-tachi~
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Chisa Yokoyama &amp; Megumi Ogata
                 </td>
-                <td>
+                <td data-column="song">
                     Kiseki no Chou Kishin
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Mahou Shoujo Pretty Sammy
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Chisa Yokoyama with Etsuko Kozakura
                 </td>
-                <td>
+                <td data-column="song">
                     Yume Mireba Yume mo Yume ja Nai
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Mikan Enikki
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td rowspan="2">
+                <td data-column="artist">
                     Chisa Yokoyama
                 </td>
-                <td>
+                <td data-column="song">
                     Naisho! no Bairin Cat
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td rowspan="2">
+                <td data-column="anime" rowspan="2">
                     NG Knight Ramune &amp; 40
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Chisa Yokoyama
                 </td>
-                <td>
+                <td data-column="song">
                     Otoko to Onna wa Papipupepo
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Naoko Matsui, Sakiko Tamagawa, Chisa Yokoyama
                 </td>
-                <td>
+                <td data-column="song">
                     Shiawase ni Naruden na
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td rowspan="2">
+                <td data-column="anime" rowspan="2">
                     Sakura Taisen
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td rowspan="2">
+                <td data-column="artist" rowspan="2">
                     Chisa Yokoyama &amp; Teikoku Kageki-dan
                 </td>
-                <td>
+                <td data-column="song">
                     Gekitei (Geki! Teikoku Kageki-dan)
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="song">
                     Yumemite Iyou
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Shippuu! Iron Leaguer
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Chisa Yokoyama
                 </td>
-                <td>
+                <td data-column="song">
                     Dreamy Planets
                 </td>
             </tr>
         </tbody>
     </table>
-    <table id="table2">
+    <table class="alt-row" id="ongoing" style="display:none">
         <thead>
             <tr>
-                <td>
+                <th data-column="anime" scope="col">
                     Ongoing Anime
-                </td>
-                <td>
+                </th>
+                <th data-column="type" scope="col">
                     Type
-                </td>
-                <td>
+                </th>
+                <th data-column="artist" scope="col">
                     Artist
-                </td>
-                <td>
+                </th>
+                <th data-column="song" scope="col">
                     Song
-                </td>
+                </th>
             </tr>
         </thead>
     </table>
-    <table id="table3">
+    <table class="alt-row" id="movie">
         <thead>
             <tr>
-                <td>
+                <th data-column="anime" scope="col">
                     Movies / OVAs
-                </td>
-                <td>
+                </th>
+                <th data-column="type" scope="col">
                     Type
-                </td>
-                <td>
+                </th>
+                <th data-column="artist" scope="col">
                     Artist
-                </td>
-                <td>
+                </th>
+                <th data-column="song" scope="col">
                     Song
-                </td>
+                </th>
             </tr>
         </thead>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Doraemon: 2112-nen Doraemon Tanjou
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td rowspan="4">
+                <td data-column="artist">
                     Chisa Yokoyama
                 </td>
-                <td>
+                <td data-column="song">
                     Itoshi no Nyaao
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td rowspan="2">
+                <td data-column="anime" rowspan="2">
                     Ginga Ojou-sama Densetsu Yuna: Kanashimi no Siren
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td rowspan="3">
+                <td data-column="artist" rowspan="2">
                     Chisa Yokoyama
                 </td>
-                <td>
+                <td data-column="song">
                     Funny Funny Little Girl
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="song">
                     Tsukikage ni Oyasumi
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Ginga Ojou-sama Densetsu Yuna: Shinen no Fairy
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Chisa Yokoyama
                 </td>
-                <td>
+                <td data-column="song">
                     LIGHTNING HEART!
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Ginga Ojou-sama Densetsu Yuna: Shinen no Fairy (EP 1)
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Chisa Yokoyama &amp; Yumi Touma
                 </td>
-                <td>
+                <td data-column="song">
                     Simply My Heart
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Ginga Ojou-sama Densetsu Yuna: Shinen no Fairy (EP 3)
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Chisa Yokoyama, Miki Takahashi, Yumi Touma, Satomi Koorogi, Akiko Yajima
                 </td>
-                <td>
+                <td data-column="song">
                     Tsukikage ni Oyasumi (Fairy Version)
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Hoozuki no Reitetsu OVA (EP 3)
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td rowspan="8">
+                <td data-column="artist">
                     Chisa Yokoyama
                 </td>
-                <td>
+                <td data-column="song">
                     Yes! Chinese Angel★
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td rowspan="2">
+                <td data-column="anime" rowspan="2">
                     Jungle Wars
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td rowspan="7">
+                <td data-column="artist" rowspan="2">
                     Chisa Yokoyama
                 </td>
-                <td>
+                <td data-column="song">
                     Jungle de Asobou!
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="song">
                     BOY~Bokura no Yume no Machi e
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Kodomo no Omocha (OVA)
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td rowspan="5">
+                <td data-column="artist">
                     Chisa Yokoyama
                 </td>
-                <td>
+                <td data-column="song">
                     Kodomo no Kimochi
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Kouryuu Densetsu Villgust (EP 1)
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td rowspan="4">
+                <td data-column="artist">
                     Chisa Yokoyama
                 </td>
-                <td>
+                <td data-column="song">
                     Neko no Te mo Karitai?
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Mahou Shoujo Pretty Sammy (OVA)
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td rowspan="3">
+                <td data-column="artist">
                     Chisa Yokoyama
                 </td>
-                <td>
+                <td data-column="song">
                     Chanto Yume wo Mimasho!
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Mahou Shoujo Pretty Sammy (OVA) (EP 1)
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td rowspan="2">
+                <td data-column="artist">
                     Chisa Yokoyama
                 </td>
-                <td>
+                <td data-column="song">
                     Baka
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Mahou Shoujo Pretty Sammy (OVA) (EP 3)
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Chisa Yokoyama
                 </td>
-                <td>
+                <td data-column="song">
                     Mahou no Tobira
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     NG Knight Ramune &amp; 40 DX: Wakuwaku Jikuu - Honoo no Daisousasen
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Chisa Yokoyama・Kazuki Yao・Naoko Matsui・Sakiko Tamagawa・Takeshi Kusao
                 </td>
-                <td>
+                <td data-column="song">
                     Tobidase! Seishun
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     NG Knight Ramune &amp; 40 DX: Wakuwaku Jikuu - Honoo no Daisousasen (EP 3)
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Chisa Yokoyama・Sakiko Tamagawa・Naoko Matsui
                 </td>
-                <td>
+                <td data-column="song">
                     Triple Romance
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td rowspan="2">
+                <td data-column="anime" rowspan="2">
                     NG Knight Ramune &amp; 40 EX: Biku Biku Triangle Ai no Arashi Daisakusen
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Takeshi Kusao feat. Chisa Yokoyama, Sakiko Tamagawa, Naoko Matsui
                 </td>
-                <td>
+                <td data-column="song">
                     Ikuze! Power Trip
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Chisa Yokoyama・Sakiko Tamagawa・Naoko Matsui
                 </td>
-                <td>
+                <td data-column="song">
                     Yonshu no Jingi
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Sakura Taisen: Gouka Kenran (EP 5)
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Chisa Yokoyama
                 </td>
-                <td>
+                <td data-column="song">
                     Sakura Zensen
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Sakura Taisen: Gouka Kenran (EP 6)
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Chisa Yokoyama &amp; Teikoku Kageki-dan
                 </td>
-                <td>
+                <td data-column="song">
                     Geki! Teikoku Kageki-dan (Kai)
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td rowspan="2">
+                <td data-column="anime" rowspan="2">
                     Sakura Taisen: Katsudou Shashin
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Chisa Yokoyama, Michie Tomizawa, Urara Takano, Kumiko Nishihara, Yuriko Fuchizaki, Mayumi Tanaka, Maya Okamoto, Kazue Ikura
                 </td>
-                <td>
+                <td data-column="song">
                     Gekijouban Kiseki no Kane
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Akiko Kuno &amp; Chisa Yokoyama
                 </td>
-                <td>
+                <td data-column="song">
                     Gekijouban Subete wa Umi e
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Sakura Taisen: Ouka Kenran
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Chisa Yokoyama &amp; Teikoku Kageki-dan
                 </td>
-                <td>
+                <td data-column="song">
                     Geki! Teikoku Kageki-dan
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Sakura Taisen: Ouka Kenran (EP 2)
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td rowspan="7">
+                <td data-column="artist">
                     Chisa Yokoyama
                 </td>
-                <td>
+                <td data-column="song">
                     Sakura
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Sakura Taisen: Ouka Kenran (EP 3)
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td rowspan="6">
+                <td data-column="artist">
                     Chisa Yokoyama
                 </td>
-                <td>
+                <td data-column="song">
                     Omatsuri Dance
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Tenchi Muyou! Ryououki
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td rowspan="5">
+                <td data-column="artist">
                     Chisa Yokoyama
                 </td>
-                <td>
+                <td data-column="song">
                     Renai no Sainou
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Tenchi Muyou! Ryououki 2nd Season
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td rowspan="4">
+                <td data-column="artist">
                     Chisa Yokoyama
                 </td>
-                <td>
+                <td data-column="song">
                     Boku wa Motto Pioneer
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Tenchi Muyou!: Galaxy Police Mihoshi Space Adventure
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td rowspan="3">
+                <td data-column="artist">
                     Chisa Yokoyama
                 </td>
-                <td>
+                <td data-column="song">
                     Mahou Shoujo Pretty Sammy
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td rowspan="2">
+                <td data-column="anime" rowspan="2">
                     Unkai no Meikyuu Zeguy
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td rowspan="2">
+                <td data-column="artist" rowspan="2">
                     Chisa Yokoyama
                 </td>
-                <td>
+                <td data-column="song">
                     JUST FRIENDS
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="song">
                     Toki no Labyrinth
                 </td>
             </tr>
         </tbody>
     </table>
-    <table class="normal" id="table4">
+    <table class="alt-row ep-col" id="episode">
         <thead>
             <tr>
-                <td>
+                <th data-column="anime" scope="col">
                     Single Episode Songs
-                </td>
-                <td>
+                </th>
+                <th data-column="episode" scope="col">
                     Ep
-                </td>
-                <td>
+                </th>
+                <th data-column="type" scope="col">
                     Type
-                </td>
-                <td>
+                </th>
+                <th data-column="artist" scope="col">
                     Artist
-                </td>
-                <td>
+                </th>
+                <th data-column="song" scope="col">
                     Song
-                </td>
+                </th>
             </tr>
         </thead>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Soredemo Sekai wa Utsukushii
                 </td>
-                <td>
+                <td data-column="episode">
                     12
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Chisa Yokoyama
                 </td>
-                <td>
+                <td data-column="song">
                     Ame Okuri no Uta
                 </td>
             </tr>
         </tbody>
     </table>
-    <table class="normal" id="table5">
+    <table class="alt-row ep-col" id="insert" style="display:none">
         <thead>
             <tr>
-                <td>
+                <th data-column="anime" scope="col">
                     Insert Songs
-                </td>
-                <td>
+                </th>
+                <th data-column="episode" scope="col">
                     Ep
-                </td>
-                <td>
+                </th>
+                <th data-column="type" scope="col">
                     Type
-                </td>
-                <td>
+                </th>
+                <th data-column="artist" scope="col">
                     Artist
-                </td>
-                <td>
+                </th>
+                <th data-column="song" scope="col">
                     Song
-                </td>
+                </th>
             </tr>
         </thead>
     </table>
@@ -847,6 +828,6 @@ entry-title: >
 </div>
 <noscript>
     <style>
-        #tableContainer { display: block !important; }
+        #tableContainer { display: block; }
     </style>
 </noscript>

@@ -6,1259 +6,1216 @@ layout: default
 entry-title: >
   Aina
 ---
-<div id="tableContainer" style="display:none">
-    <table id="table1">
+<head>
+    <style>
+        #tableContainer { display: none; }
+    </style>
+</head>
+<div id="tableContainer">
+    <table class="alt-row" id="anime">
         <thead>
             <tr>
-                <td>
+                <th data-column="anime" scope="col">
                     Anime
-                </td>
-                <td>
+                </th>
+                <th data-column="type" scope="col">
                     Type
-                </td>
-                <td>
+                </th>
+                <th data-column="artist" scope="col">
                     Artist
-                </td>
-                <td>
+                </th>
+                <th data-column="song" scope="col">
                     Song
-                </td>
+                </th>
             </tr>
         </thead>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Alice Gear Aegis Expansion
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Aina Suzuki
                 </td>
-                <td>
+                <td data-column="song">
                     Dash and Go!
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     BanG Dream! Garupa☆Pico
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Aimi×Ayane Sakura×Ami Maeshima×Aina Aiba×Miku Itou
                 </td>
-                <td>
+                <td data-column="song">
                     Picotto! Papitto!! Garupa☆Pico!!!
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     BanG Dream! Garupa☆Pico: Fever!
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Aimi×Ayane Sakura×Ami Maeshima×Aina Aiba×Miku Itou×Raychell×Amane Shindou
                 </td>
-                <td>
+                <td data-column="song">
                     Pico Tarumono, Fever!
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     BanG Dream! Garupa☆Pico: Ohmori
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Aimi×Ayane Sakura×Ami Maeshima×Aina Aiba×Miku Itou
                 </td>
-                <td>
+                <td data-column="song">
                     Ohmori Icchou! Garupa☆Pico
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Cardfight!! Vanguard: Shinemon-hen
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Aina Aiba
                 </td>
-                <td>
+                <td data-column="song">
                     Lead the way
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Cheating Craft
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Aina Kusuda
                 </td>
-                <td>
+                <td data-column="song">
                     Welcome Future
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td rowspan="2">
-                    FX Senshi Kurumi-chan
-                </td>
-                <td>
-                    <span class="OP">
-                        OP
-                    </span>
-                </td>
-                <td rowspan="2">
-                    Aina Suzuki
-                </td>
-                <td>
-                    FX Senshi Kurumi-chan
-                </td>
-            </tr>
-            <tr>
-                <td class="emptytd">
-                </td>
-                <td>
-                    <span class="ED">
-                        ED
-                    </span>
-                </td>
-                <td class="emptytd">
-                </td>
-                <td>
-                    $・¥・€
-                </td>
-            </tr>
-        </tbody>
-        <tbody>
-            <tr>
-                <td>
+                <td data-column="anime">
                     Future Card Buddyfight DDD
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Aina Aiba
                 </td>
-                <td>
+                <td data-column="song">
                     Yume no Hikari, Kimi no Mirai
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
-                    Ganso! Bandori-chan
+                <td data-column="anime" rowspan="2">
+                    FX Senshi Kurumi-chan
                 </td>
-                <td>
+                <td data-column="type">
+                    <span class="OP">
+                        OP
+                    </span>
+                </td>
+                <td data-column="artist" rowspan="2">
+                    Aina Suzuki
+                </td>
+                <td data-column="song">
+                    FX Senshi Kurumi-chan
+                </td>
+            </tr>
+            <tr>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="song">
+                    $・¥・€
+                </td>
+            </tr>
+        </tbody>
+        <tbody>
+            <tr>
+                <td data-column="anime">
+                    Ganso! Bandori-chan
+                </td>
+                <td data-column="type">
+                    <span class="ED">
+                        ED
+                    </span>
+                </td>
+                <td data-column="artist">
                     Aimi×Ayane Sakura×Ami Maeshima×Aina Aiba×Miku Itou×Raychell×Amane Shindou×Hina Youmiya×Rico Sasaki×Nakamachi Arale
                 </td>
-                <td>
+                <td data-column="song">
                     Ganso! Bandori-chan no Theme
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Glass no Kamen (2005)
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Aina
                 </td>
-                <td>
+                <td data-column="song">
                     Yasashii Sayonara
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Gyakuten Sekai no Denchi Shoujo
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td rowspan="2">
+                <td data-column="artist">
                     Aina Suzuki
                 </td>
-                <td>
+                <td data-column="song">
                     Reverse-Rebirth
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Hatena☆Illusion
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Aina Suzuki
                 </td>
-                <td>
+                <td data-column="song">
                     Hikari-iro no Uta
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Ijiranaide, Nagatoro-san
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td rowspan="2">
+                <td data-column="artist">
                     Sumire Uesaka, Mikako Komatsu, Aina Suzuki, Shiori Izawa
                 </td>
-                <td>
+                <td data-column="song">
                     Colorful Canvas
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Ijiranaide, Nagatoro-san 2nd Attack
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Sumire Uesaka, Mikako Komatsu, Aina Suzuki, Shiori Izawa
                 </td>
-                <td>
+                <td data-column="song">
                     MY SADISTIC ADOLESCENCE♡
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Iwa Kakeru!: Sport Climbing Girls
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Aina Suzuki
                 </td>
-                <td>
+                <td data-column="song">
                     Motto Takaku
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Jashin-chan Dropkick X
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     halca feat. Aina Suzuki
                 </td>
-                <td>
+                <td data-column="song">
                     Arekore Drastic
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Jidou Hanbaiki ni Umarekawatta Ore wa Meikyuu wo Samayou 2nd Season
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Aina Aiba
                 </td>
-                <td>
+                <td data-column="song">
                     Boku dake no Chiheisen
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Ladyspo
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Aina Kusuda
                 </td>
-                <td>
+                <td data-column="song">
                     Happy Thinking!
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Monster Musume no Oisha-san
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td rowspan="2">
+                <td data-column="artist">
                     Aina Suzuki
                 </td>
-                <td>
+                <td data-column="song">
                     Yasashisa no Namae
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Saijaku Tamer wa Gomi Hiroi no Tabi wo Hajimemashita.
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Aina Suzuki
                 </td>
-                <td>
+                <td data-column="song">
                     Hate no Nai Tabi
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td rowspan="2">
+                <td data-column="anime" rowspan="2">
                     Saint Seiya: Saintia Shou
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Aina Suzuki, M・A・O, Inori Minase, Megumi Nakajima
                 </td>
-                <td>
+                <td data-column="song">
                     The Beautiful Brave
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Aina Suzuki &amp; M・A・O
                 </td>
-                <td>
+                <td data-column="song">
                     Hohoemi no Resonance
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Seijo no Maryoku wa Bannou desu Season 2
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Aina Suzuki
                 </td>
-                <td>
+                <td data-column="song">
                     Lilac Melody
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Tasuuketsu
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Aina Aiba
                 </td>
-                <td>
+                <td data-column="song">
                     REASONS
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td rowspan="2">
+                <td data-column="anime" rowspan="2">
                     Z/X: Code Reunion
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Aina Suzuki &amp; Miyu Tomita
                 </td>
-                <td rowspan="2">
+                <td data-column="song" rowspan="2">
                     Girl Meets Girl
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Yui Ogura, Aya Uchida, Inori Minase, Maria Naganawa, Aina Suzuki, Miyu Tomita
-                </td>
-                <td class="emptytd">
                 </td>
             </tr>
         </tbody>
     </table>
-    <table id="table2">
+    <table class="alt-row" id="ongoing" style="display:none">
         <thead>
             <tr>
-                <td>
+                <th data-column="anime" scope="col">
                     Ongoing Anime
-                </td>
-                <td>
+                </th>
+                <th data-column="type" scope="col">
                     Type
-                </td>
-                <td>
+                </th>
+                <th data-column="artist" scope="col">
                     Artist
-                </td>
-                <td>
+                </th>
+                <th data-column="song" scope="col">
                     Song
-                </td>
+                </th>
             </tr>
         </thead>
     </table>
-    <table id="table3">
+    <table class="alt-row" id="movie">
         <thead>
             <tr>
-                <td>
+                <th data-column="anime" scope="col">
                     Movies / OVAs
-                </td>
-                <td>
+                </th>
+                <th data-column="type" scope="col">
                     Type
-                </td>
-                <td>
+                </th>
+                <th data-column="artist" scope="col">
                     Artist
-                </td>
-                <td>
+                </th>
+                <th data-column="song" scope="col">
                     Song
-                </td>
+                </th>
             </tr>
         </thead>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     22/7: 8＋3=?
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Moe Suzuhana &amp; Urara Takatsuji &amp; Aina Takeda
                 </td>
-                <td>
+                <td data-column="song">
                     Kamisama ni Yubi wo Sasareta Boku-tachi
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td rowspan="2">
+                <td data-column="anime" rowspan="2">
                     BanG Dream! Movie: Episode of Roselia - I: Yakusoku
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td rowspan="2">
+                <td data-column="artist" rowspan="2">
                     Aina Aiba
                 </td>
-                <td>
+                <td data-column="song">
                     Ameagari no Yume
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="song">
                     Yakusoku
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Genjitsu no Yohane: Sunshine in the Mirror Movie
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Arisa Komiya, Ai Furihata, Anju Inami, Kanako Takatsuki, Shuka Saitou, Nanaka Suwa, Aika Kobayashi, Rikako Aida, Aina Suzuki, Yoko Hikasa
                 </td>
-                <td>
+                <td data-column="song">
                     BLOOM OF COLORS [YOU &amp; I]
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Love Live! Sunshine!! The School Idol Movie: Over the Rainbow
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Nanaka Suwa, Arisa Komiya, Aina Suzuki
                 </td>
-                <td>
+                <td data-column="song">
                     Tousou Meisou Möbius Loop
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Love Live! The School Idol Movie
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Yoshino Nanjo, Aina Kusuda, Sora Tokui
                 </td>
-                <td>
+                <td data-column="song">
                     ?←HEARTBEAT
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Shoujo☆Kageki Revue Starlight Movie
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td rowspan="2">
+                <td data-column="artist">
                     Maho Tomita &amp; Aina Aiba
                 </td>
-                <td>
+                <td data-column="song">
                     Utsukushiki Hito Arui wa Sore wa
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td rowspan="2">
+                <td data-column="anime" rowspan="2">
                     Shoujo☆Kageki Revue Starlight: Rondo Rondo Rondo
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Maho Tomita &amp; Aina Aiba
                 </td>
-                <td>
+                <td data-column="song">
                     Hoshitsumi no Uta
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Suzuko Mimori, Maho Tomita, Momoyo Koyama, Aina Aiba
                 </td>
-                <td>
+                <td data-column="song">
                     Star Diamond
                 </td>
             </tr>
         </tbody>
     </table>
-    <table class="normal" id="table4">
+    <table class="alt-row ep-col" id="episode">
         <thead>
             <tr>
-                <td>
+                <th data-column="anime" scope="col">
                     Single Episode Songs
-                </td>
-                <td>
+                </th>
+                <th data-column="episode" scope="col">
                     Ep
-                </td>
-                <td>
+                </th>
+                <th data-column="type" scope="col">
                     Type
-                </td>
-                <td>
+                </th>
+                <th data-column="artist" scope="col">
                     Artist
-                </td>
-                <td>
+                </th>
+                <th data-column="song" scope="col">
                     Song
-                </td>
+                </th>
             </tr>
         </thead>
         <tbody>
             <tr>
-                <td rowspan="2">
+                <td data-column="anime" rowspan="2">
                     Etotama: Nyankyaku Banrai
                 </td>
-                <td>
+                <td data-column="episode">
                     1
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Aina Suzuki
                 </td>
-                <td>
+                <td data-column="song">
                     Eto Nyanran
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     1
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Rie Murakawa &amp; Aina Suzuki
                 </td>
-                <td>
+                <td data-column="song">
                     blue moment
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Iwa Kakeru!: Sport Climbing Girls
                 </td>
-                <td>
+                <td data-column="episode">
                     11
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td rowspan="2">
+                <td data-column="artist">
                     Aina Suzuki
                 </td>
-                <td>
+                <td data-column="song">
                     LET'S CLIMB↑
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Jashin-chan Dropkick "Seikimatsu-hen"
                 </td>
-                <td>
+                <td data-column="episode">
                     1
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Aina Suzuki
                 </td>
-                <td>
+                <td data-column="song">
                     Apocalypse Day
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Jashin-chan Dropkick X
                 </td>
-                <td>
+                <td data-column="episode">
                     9
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Aina Suzuki &amp; Hatsune Miku
                 </td>
-                <td>
+                <td data-column="song">
                     Thank You Dropkick!
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Jashin-chan Dropkick': Chitose-hen
                 </td>
-                <td>
+                <td data-column="episode">
                     1
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Aina Suzuki &amp; Miharu Hanai
                 </td>
-                <td>
+                <td data-column="song">
                     CHI☆TO☆SE Ai Uta
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Love Live! School Idol Project
                 </td>
-                <td>
+                <td data-column="episode">
                     7
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Yoshino Nanjo, Aina Kusuda
                 </td>
-                <td>
+                <td data-column="song">
                     Kitto Seishun ga Kikoeru
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td rowspan="2">
+                <td data-column="anime" rowspan="2">
                     Love Live! School Idol Project 2nd Season
                 </td>
-                <td>
+                <td data-column="episode">
                     2
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Yoshino Nanjo, Aina Kusuda, Sora Tokui
                 </td>
-                <td rowspan="2">
+                <td data-column="song" rowspan="2">
                     Donna Toki mo Zutto
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     8
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Yoshino Nanjo, Pile, Aina Kusuda
-                </td>
-                <td class="emptytd">
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Love Live! Sunshine!!
                 </td>
-                <td>
+                <td data-column="episode">
                     6
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td rowspan="2">
+                <td data-column="artist">
                     Nanaka Suwa, Arisa Komiya, Aina Suzuki
                 </td>
-                <td>
+                <td data-column="song">
                     Yume Kataru yori Yume Utaou
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Love Live! Sunshine!! 2nd Season
                 </td>
-                <td>
+                <td data-column="episode">
                     10
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Nanaka Suwa, Arisa Komiya, Aina Suzuki
                 </td>
-                <td>
+                <td data-column="song">
                     Yuuki wa Doko ni? Kimi no Mune ni!
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Million Doll
                 </td>
-                <td>
+                <td data-column="episode">
                     11
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Aina Kusuda
                 </td>
-                <td>
+                <td data-column="song">
                     Hikaru Umi no Mannaka de
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td rowspan="2">
+                <td data-column="anime" rowspan="2">
                     Shoujo☆Kageki Revue Starlight
                 </td>
-                <td>
+                <td data-column="episode">
                     10
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Maho Tomita &amp; Aina Aiba
                 </td>
-                <td rowspan="2">
+                <td data-column="song" rowspan="2">
                     Fly Me to the Star
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     11
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Maho Tomita, Hinata Satou, Haruki Iwata, Moeka Koizumi, Aina Aiba, Teru Ikuta, Ayasa Ito
-                </td>
-                <td class="emptytd">
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Susume! Gachimuchi 3 Kyoudai
                 </td>
-                <td>
+                <td data-column="episode">
                     1
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Yumachi &amp; Aina
                 </td>
-                <td>
+                <td data-column="song">
                     Shibuya nation -Gachimuchi MIX-
                 </td>
             </tr>
         </tbody>
     </table>
-    <table class="normal" id="table5">
+    <table class="alt-row ep-col" id="insert">
         <thead>
             <tr>
-                <td>
+                <th data-column="anime" scope="col">
                     Insert Songs
-                </td>
-                <td>
+                </th>
+                <th data-column="episode" scope="col">
                     Ep
-                </td>
-                <td>
+                </th>
+                <th data-column="type" scope="col">
                     Type
-                </td>
-                <td>
+                </th>
+                <th data-column="artist" scope="col">
                     Artist
-                </td>
-                <td>
+                </th>
+                <th data-column="song" scope="col">
                     Song
-                </td>
+                </th>
             </tr>
         </thead>
         <tbody>
             <tr>
-                <td rowspan="3">
+                <td data-column="anime" rowspan="3">
                     Genjitsu no Yohane: Sunshine in the Mirror
                 </td>
-                <td>
+                <td data-column="episode">
                     6
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Aika Kobayashi, Rikako Aida, Aina Suzuki
                 </td>
-                <td>
+                <td data-column="song">
                     Hey, dear my friends
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     8
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td rowspan="2">
+                <td data-column="artist" rowspan="2">
                     Aika Kobayashi, Kanako Takatsuki, Arisa Komiya, Ai Furihata, Anju Inami, Shuka Saitou, Nanaka Suwa, Rikako Aida, Aina Suzuki
                 </td>
-                <td>
+                <td data-column="song">
                     Wonder sea breeze
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     13
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="song">
                     La La Yuuki no Uta
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td rowspan="3">
+                <td data-column="anime" rowspan="3">
                     Gyakuten Sekai no Denchi Shoujo
                 </td>
-                <td>
+                <td data-column="episode">
                     4
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td rowspan="6">
+                <td data-column="artist" rowspan="3">
                     Aina Suzuki
                 </td>
-                <td>
+                <td data-column="song">
                     Pyon Pyon♡Love It
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     5
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="song">
                     Akogare no Crescendo
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     12
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="song">
                     The Burn Rumble -Burst refrain!- Yuki Aoba ver.
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td rowspan="2">
+                <td data-column="anime" rowspan="2">
                     Jashin-chan Dropkick
                 </td>
-                <td>
+                <td data-column="episode">
                     11
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td rowspan="3">
+                <td data-column="artist" rowspan="2">
                     Aina Suzuki
                 </td>
-                <td>
+                <td data-column="song">
                     Sakura Sakura
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     11
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="song">
                     Jinbouchou Aika
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Jashin-chan Dropkick'
                 </td>
-                <td>
+                <td data-column="episode">
                     5
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Aina Suzuki
                 </td>
-                <td>
+                <td data-column="song">
                     Ave Maria
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td rowspan="3">
+                <td data-column="anime" rowspan="3">
                     Shoujo☆Kageki Revue Starlight
                 </td>
-                <td>
+                <td data-column="episode">
                     9
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Maho Tomita &amp; Aina Aiba
                 </td>
-                <td>
+                <td data-column="song">
                     Hoshitsumi no Uta
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     10
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Suzuko Mimori, Maho Tomita, Momoyo Koyama, Aina Aiba
                 </td>
-                <td>
+                <td data-column="song">
                     -Star Divine- Finale
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     11
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Momoyo Koyama, Maho Tomita, Hinata Satou, Haruki Iwata, Moeka Koizumi, Aina Aiba, Teru Ikuta, Ayasa Ito
                 </td>
-                <td>
+                <td data-column="song">
                     Butai Shoujo Kokoroe Makuai
                 </td>
             </tr>
@@ -1337,6 +1294,6 @@ entry-title: >
 </div>
 <noscript>
     <style>
-        #tableContainer { display: block !important; }
+        #tableContainer { display: block; }
     </style>
 </noscript>

@@ -6,403 +6,402 @@ layout: default
 entry-title: >
   Nobuhiko Okamoto
 ---
-<div id="tableContainer" style="display:none">
-    <table id="table1">
+<head>
+    <style>
+        #tableContainer { display: none; }
+    </style>
+</head>
+<div id="tableContainer">
+    <table class="alt-row" id="anime">
         <thead>
             <tr>
-                <td>
+                <th data-column="anime" scope="col">
                     Anime
-                </td>
-                <td>
+                </th>
+                <th data-column="type" scope="col">
                     Type
-                </td>
-                <td>
+                </th>
+                <th data-column="artist" scope="col">
                     Artist
-                </td>
-                <td>
+                </th>
+                <th data-column="song" scope="col">
                     Song
-                </td>
+                </th>
             </tr>
         </thead>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Ao no Exorcist (Rebroadcast)
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Nobuhiko Okamoto
                 </td>
-                <td>
+                <td data-column="song">
                     Trailblazer
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Aoi Sekai no Chuushin de
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Hiro Shimono &amp; Nobuhiko Okamoto
                 </td>
-                <td>
+                <td data-column="song">
                     retrospective world
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Meiji Tokyo Renka
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Shinnosuke Tachibana &amp; Nobuhiko Okamoto
                 </td>
-                <td>
+                <td data-column="song">
                     Mellow na Yoru ni Odorimashou
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Momokuri (TV)
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Ai Kakuma &amp; Nobuhiko Okamoto
                 </td>
-                <td>
+                <td data-column="song">
                     Daisuki da yo Daisuki da yo Umaretekite Arigatou
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Uchi no Ko no Tame naraba, Ore wa Moshikashitara Maou mo Taoseru kamo Shirenai.
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td rowspan="2">
+                <td data-column="artist">
                     Nobuhiko Okamoto
                 </td>
-                <td>
+                <td data-column="song">
                     This is Yuusha, but Zannen!?
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Vatican Kiseki Chousakan
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Nobuhiko Okamoto
                 </td>
-                <td>
+                <td data-column="song">
                     Sacrament
                 </td>
             </tr>
         </tbody>
     </table>
-    <table id="table2">
+    <table class="alt-row" id="ongoing" style="display:none">
         <thead>
             <tr>
-                <td>
+                <th data-column="anime" scope="col">
                     Ongoing Anime
-                </td>
-                <td>
+                </th>
+                <th data-column="type" scope="col">
                     Type
-                </td>
-                <td>
+                </th>
+                <th data-column="artist" scope="col">
                     Artist
-                </td>
-                <td>
+                </th>
+                <th data-column="song" scope="col">
                     Song
-                </td>
+                </th>
             </tr>
         </thead>
     </table>
-    <table id="table3">
+    <table class="alt-row" id="movie">
         <thead>
             <tr>
-                <td>
+                <th data-column="anime" scope="col">
                     Movies / OVAs
-                </td>
-                <td>
+                </th>
+                <th data-column="type" scope="col">
                     Type
-                </td>
-                <td>
+                </th>
+                <th data-column="artist" scope="col">
                     Artist
-                </td>
-                <td>
+                </th>
+                <th data-column="song" scope="col">
                     Song
-                </td>
+                </th>
             </tr>
         </thead>
         <tbody>
             <tr>
-                <td>
-                    Starmyu OVA (EP 1)
-                </td>
-                <td>
-                    <span class="IN">
-                        IN
-                    </span>
-                </td>
-                <td>
-                    Natsuki Hanae &amp; Nobuhiko Okamoto
-                </td>
-                <td>
-                    Kimi ga Soko ni Iru kara
-                </td>
-            </tr>
-        </tbody>
-        <tbody>
-            <tr>
-                <td>
+                <td data-column="anime">
                     Starmyu in Halloween
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Natsuki Hanae, Nobuhiko Okamoto, Nobunaga Shimazaki, Yuuichirou Umehara
                 </td>
-                <td>
+                <td data-column="song">
                     Pumpkin Mate♪
                 </td>
             </tr>
         </tbody>
+        <tbody>
+            <tr>
+                <td data-column="anime">
+                    Starmyu OVA (EP 1)
+                </td>
+                <td data-column="type">
+                    <span class="IN">
+                        IN
+                    </span>
+                </td>
+                <td data-column="artist">
+                    Natsuki Hanae &amp; Nobuhiko Okamoto
+                </td>
+                <td data-column="song">
+                    Kimi ga Soko ni Iru kara
+                </td>
+            </tr>
+        </tbody>
     </table>
-    <table class="normal" id="table4">
+    <table class="alt-row ep-col" id="episode">
         <thead>
             <tr>
-                <td>
+                <th data-column="anime" scope="col">
                     Single Episode Songs
-                </td>
-                <td>
+                </th>
+                <th data-column="episode" scope="col">
                     Ep
-                </td>
-                <td>
+                </th>
+                <th data-column="type" scope="col">
                     Type
-                </td>
-                <td>
+                </th>
+                <th data-column="artist" scope="col">
                     Artist
-                </td>
-                <td>
+                </th>
+                <th data-column="song" scope="col">
                     Song
-                </td>
+                </th>
             </tr>
         </thead>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Everyday Host
                 </td>
-                <td>
+                <td data-column="episode">
                     8
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Nobuhiko Okamoto
                 </td>
-                <td>
+                <td data-column="song">
                     Bou &amp; Chikara
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td rowspan="2">
+                <td data-column="anime" rowspan="2">
                     Zoku Touken Ranbu: Hanamaru
                 </td>
-                <td>
+                <td data-column="episode">
                     9
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Mitsuhiro Ichiki/Toshiki Masuda feat. Yuuichi Iguchi/Ryouta Asari/Tarusuke Shingaki/Natsuki Hanae/Nobuhiko Okamoto/Hikaru Midorikawa
                 </td>
-                <td>
+                <td data-column="song">
                     Hanamaru Shirushi no Hi no Moto de ver.9
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     1
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Natsuki Hanae &amp; Nobuhiko Okamoto
                 </td>
-                <td>
+                <td data-column="song">
                     Ten to Koyomi
                 </td>
             </tr>
         </tbody>
     </table>
-    <table class="normal" id="table5">
+    <table class="alt-row ep-col" id="insert">
         <thead>
             <tr>
-                <td>
+                <th data-column="anime" scope="col">
                     Insert Songs
-                </td>
-                <td>
+                </th>
+                <th data-column="episode" scope="col">
                     Ep
-                </td>
-                <td>
+                </th>
+                <th data-column="type" scope="col">
                     Type
-                </td>
-                <td>
+                </th>
+                <th data-column="artist" scope="col">
                     Artist
-                </td>
-                <td>
+                </th>
+                <th data-column="song" scope="col">
                     Song
-                </td>
+                </th>
             </tr>
         </thead>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Opus.COLORs
                 </td>
-                <td>
+                <td data-column="episode">
                     1
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Nobuhiko Okamoto, Katsuyuki Konishi, Daisuke Ono
                 </td>
-                <td>
+                <td data-column="song">
                     Close-Up
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td rowspan="2">
+                <td data-column="anime" rowspan="2">
                     Starmyu 2nd Season
                 </td>
-                <td>
+                <td data-column="episode">
                     5
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Nobunaga Shimazaki, Nobuhiko Okamoto, Arthur Lounsbery, Shunsuke Takeuchi
                 </td>
-                <td rowspan="2">
+                <td data-column="song" rowspan="2">
                     Chinmoku no Dialogue
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     11
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Nobuhiko Okamoto
-                </td>
-                <td class="emptytd">
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Starmyu 3rd Season
                 </td>
-                <td>
+                <td data-column="episode">
                     11
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Natsuki Hanae, Nobuhiko Okamoto, Daisuke Namikawa, Souma Saitou
                 </td>
-                <td>
+                <td data-column="song">
                     SUREFIRE ~Hikari e Tsunage~
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Toaru Majutsu no Index III
                 </td>
-                <td>
+                <td data-column="episode">
                     25
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Nobuhiko Okamoto
                 </td>
-                <td>
+                <td data-column="song">
                 </td>
             </tr>
         </tbody>
@@ -433,6 +432,6 @@ entry-title: >
 </div>
 <noscript>
     <style>
-        #tableContainer { display: block !important; }
+        #tableContainer { display: block; }
     </style>
 </noscript>

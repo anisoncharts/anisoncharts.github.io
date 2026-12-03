@@ -2,13 +2,13 @@
 <html lang="en-US">
 <head>
 <meta charset="UTF-8" />
+<script src="{{ site.baseurl }}/js/navbar.js"></script>
 {% if page.testpage %}<meta name="robots" content="noindex">{% else %}<meta name="description" content="Browse comprehensive lists of all anime opening and ending songs for {{ page.entry-title | strip | escape }} on Anison Charts. Find everything you need to know about {% if page.season %}upcoming {% endif %}anime songs from your favorite series and artists.">{% endif %}
 <title>Anison Charts</title>
 <link rel="icon" type="image/gif" href="{{ site.baseurl }}/images/favicon.gif" />
 <link rel="stylesheet" type="text/css" media="all" href="{{ site.baseurl }}/css/style.css" />
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script defer src="{{ site.baseurl }}/js/navbar.js"></script>
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
 {% if page.directory %}
 <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.13.11/css/jquery.dataTables.css">
@@ -20,11 +20,10 @@
 {% if page.quickcontrols %}
 <script defer src="{{ site.baseurl }}/js/load.js"></script>
 {% endif %}
-{% include analytics.html %}
 </head>
 
 <body>
-<div class="topnav" id="myTopnav">
+<div class="topnav" id="topnav">
     <div class="topnav-container">
         <div class="topnav-heading">
             <a class="topnav-title" href="{{ site.baseurl }}/" style="font-size: 26px" title="Anison Charts" rel="home">Anison Charts</a>
@@ -50,8 +49,10 @@
     </div>
 </div>
 
+<script>if (typeof initializeTopNav === "function") initializeTopNav();</script>
 <main>
 <div id="content" role="main">
+<p id="themeStatus" role="status" hidden></p>
 {% if page.quickcontrols %}
 {% assign start_year = "now" | date: "%Y" | plus: 1 %}
 {% assign current_month = "now" | date: "%-m" | plus: 0 %}
@@ -71,12 +72,15 @@
 {% endif %}
 {% endif %}
 <div class="title{% unless page.directory %} chart-title{% endunless %}{% if page.quickcontrols %} quick-chart-title{% endif %}"{% if page.season %} data-season-chart="true"{% endif %}>
-    <h1>{% if page.quickcontrols %}{{ current_season }} {{ season_year | plus: 2000 }}{% else %}{{ page.entry-title }}{% endif %}</h1>
+    <h1{% if page.quickcontrols %} class="visually-hidden"{% endif %}>{% if page.quickcontrols %}{{ current_season }} {{ season_year | plus: 2000 }}{% else %}{{ page.entry-title }}{% endif %}</h1>
 {% if page.quickcontrols %}{% include quickcontrols.html %}{% endif %}
 {% unless page.directory %}
 {% include filters.html %}
 {% endunless %}
 </div>
+{% unless page.directory %}
+<p id="chartFilterStatus" role="status" hidden>No songs found using the current filters.</p>
+{% endunless %}
 {{ content }}
 <br>
 </main>

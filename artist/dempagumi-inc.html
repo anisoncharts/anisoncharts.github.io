@@ -6,322 +6,315 @@ layout: default
 entry-title: >
   Dempagumi.inc
 ---
-<div id="tableContainer" style="display:none">
-    <table id="table1">
+<head>
+    <style>
+        #tableContainer { display: none; }
+    </style>
+</head>
+<div id="tableContainer">
+    <table class="alt-row" id="anime">
         <thead>
             <tr>
-                <td>
+                <th data-column="anime" scope="col">
                     Anime
-                </td>
-                <td>
+                </th>
+                <th data-column="type" scope="col">
                     Type
-                </td>
-                <td>
+                </th>
+                <th data-column="artist" scope="col">
                     Artist
-                </td>
-                <td>
+                </th>
+                <th data-column="song" scope="col">
                     Song
-                </td>
+                </th>
             </tr>
         </thead>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Aware! Meisaku-kun
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td rowspan="5">
+                <td data-column="artist">
                     Dempagumi.inc
                 </td>
-                <td>
+                <td data-column="song">
                     Aware! Warera ga Sekai no Chuushin
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Nyuru Nyuru!! Kakusen-kun
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td rowspan="4">
+                <td data-column="artist">
                     Dempagumi.inc
                 </td>
-                <td>
+                <td data-column="song">
                     Nyuru Nyuru Miracle
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td rowspan="2">
+                <td data-column="anime" rowspan="2">
                     Saiki Kusuo no Ψ-nan
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td rowspan="3">
+                <td data-column="artist" rowspan="2">
                     Dempagumi.inc
                 </td>
-                <td>
+                <td data-column="song">
                     Sai Ψ Sai Kouchou!
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="song">
                     Ψ desu I LIKE YOU
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Saiki Kusuo no Ψ-nan 2
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Dempagumi.inc
                 </td>
-                <td>
+                <td data-column="song">
                     Ψ Hakkenden!
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Shiroi Suna no Aquatope
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Risa Aizawa (Dempagumi.inc)
                 </td>
-                <td>
+                <td data-column="song">
                     Shingetsu no Da Capo
                 </td>
             </tr>
         </tbody>
     </table>
-    <table id="table2">
+    <table class="alt-row" id="ongoing" style="display:none">
         <thead>
             <tr>
-                <td>
+                <th data-column="anime" scope="col">
                     Ongoing Anime
-                </td>
-                <td>
+                </th>
+                <th data-column="type" scope="col">
                     Type
-                </td>
-                <td>
+                </th>
+                <th data-column="artist" scope="col">
                     Artist
-                </td>
-                <td>
+                </th>
+                <th data-column="song" scope="col">
                     Song
-                </td>
+                </th>
             </tr>
         </thead>
     </table>
-    <table id="table3">
+    <table class="alt-row" id="movie">
         <thead>
             <tr>
-                <td>
+                <th data-column="anime" scope="col">
                     Movies / OVAs
-                </td>
-                <td>
+                </th>
+                <th data-column="type" scope="col">
                     Type
-                </td>
-                <td>
+                </th>
+                <th data-column="artist" scope="col">
                     Artist
-                </td>
-                <td>
+                </th>
+                <th data-column="song" scope="col">
                     Song
-                </td>
+                </th>
             </tr>
         </thead>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Baby Princess 3D Paradise 0 [Love]
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td rowspan="7">
+                <td data-column="artist">
                     Dempagumi.inc
                 </td>
-                <td>
+                <td data-column="song">
                     Piko Piku Pikatte Koishite yo
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Dead Dead Demons Dededede Destruction Part 2
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td rowspan="6">
+                <td data-column="artist">
                     Dempagumi.inc
                 </td>
-                <td>
+                <td data-column="song">
                     Ashita Chikyuu ga Konagona ni Natte mo
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
-                    Phantom of the Kill: Zero kara no Hangyaku
+                <td data-column="anime" rowspan="3">
+                    gdgd Fairies Movie: tte Iu Eiga wa Dou kana...?
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td rowspan="5">
+                <td data-column="artist" rowspan="3">
                     Dempagumi.inc
                 </td>
-                <td>
+                <td data-column="song">
+                    Ai ga Arukara!!
+                </td>
+            </tr>
+            <tr>
+                <td data-column="type">
+                    <span class="IN">
+                        IN
+                    </span>
+                </td>
+                <td data-column="song">
+                    DenDen Passion
+                </td>
+            </tr>
+            <tr>
+                <td data-column="type">
+                    <span class="IN">
+                        IN
+                    </span>
+                </td>
+                <td data-column="song">
+                    W.W.D
+                </td>
+            </tr>
+        </tbody>
+        <tbody>
+            <tr>
+                <td data-column="anime">
+                    Phantom of the Kill: Zero kara no Hangyaku
+                </td>
+                <td data-column="type">
+                    <span class="ED">
+                        ED
+                    </span>
+                </td>
+                <td data-column="artist">
+                    Dempagumi.inc
+                </td>
+                <td data-column="song">
                     Truth of the ZERO
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Tropical Kiss
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td rowspan="4">
+                <td data-column="artist">
                     Dempagumi.inc
                 </td>
-                <td>
+                <td data-column="song">
                     Kiss+Kiss de Owaranai
                 </td>
             </tr>
         </tbody>
-        <tbody>
-            <tr>
-                <td rowspan="3">
-                    gdgd Fairies Movie: tte Iu Eiga wa Dou kana...?
-                </td>
-                <td>
-                    <span class="ED">
-                        ED
-                    </span>
-                </td>
-                <td rowspan="3">
-                    Dempagumi.inc
-                </td>
-                <td>
-                    Ai ga Arukara!!
-                </td>
-            </tr>
-            <tr>
-                <td class="emptytd">
-                </td>
-                <td>
-                    <span class="IN">
-                        IN
-                    </span>
-                </td>
-                <td class="emptytd">
-                </td>
-                <td>
-                    DenDen Passion
-                </td>
-            </tr>
-            <tr>
-                <td class="emptytd">
-                </td>
-                <td>
-                    <span class="IN">
-                        IN
-                    </span>
-                </td>
-                <td class="emptytd">
-                </td>
-                <td>
-                    W.W.D
-                </td>
-            </tr>
-        </tbody>
     </table>
-    <table class="normal" id="table4">
+    <table class="alt-row ep-col" id="episode" style="display:none">
         <thead>
             <tr>
-                <td>
+                <th data-column="anime" scope="col">
                     Single Episode Songs
-                </td>
-                <td>
+                </th>
+                <th data-column="episode" scope="col">
                     Ep
-                </td>
-                <td>
+                </th>
+                <th data-column="type" scope="col">
                     Type
-                </td>
-                <td>
+                </th>
+                <th data-column="artist" scope="col">
                     Artist
-                </td>
-                <td>
+                </th>
+                <th data-column="song" scope="col">
                     Song
-                </td>
+                </th>
             </tr>
         </thead>
     </table>
-    <table class="normal" id="table5">
+    <table class="alt-row ep-col" id="insert" style="display:none">
         <thead>
             <tr>
-                <td>
+                <th data-column="anime" scope="col">
                     Insert Songs
-                </td>
-                <td>
+                </th>
+                <th data-column="episode" scope="col">
                     Ep
-                </td>
-                <td>
+                </th>
+                <th data-column="type" scope="col">
                     Type
-                </td>
-                <td>
+                </th>
+                <th data-column="artist" scope="col">
                     Artist
-                </td>
-                <td>
+                </th>
+                <th data-column="song" scope="col">
                     Song
-                </td>
+                </th>
             </tr>
         </thead>
     </table>
@@ -346,6 +339,6 @@ entry-title: >
 </div>
 <noscript>
     <style>
-        #tableContainer { display: block !important; }
+        #tableContainer { display: block; }
     </style>
 </noscript>

@@ -6,473 +6,470 @@ layout: default
 entry-title: >
   Taku Yashiro
 ---
-<div id="tableContainer" style="display:none">
-    <table id="table1">
+<head>
+    <style>
+        #tableContainer { display: none; }
+    </style>
+</head>
+<div id="tableContainer">
+    <table class="alt-row" id="anime">
         <thead>
             <tr>
-                <td>
+                <th data-column="anime" scope="col">
                     Anime
-                </td>
-                <td>
+                </th>
+                <th data-column="type" scope="col">
                     Type
-                </td>
-                <td>
+                </th>
+                <th data-column="artist" scope="col">
                     Artist
-                </td>
-                <td>
+                </th>
+                <th data-column="song" scope="col">
                     Song
-                </td>
+                </th>
             </tr>
         </thead>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Isekai Meikyuu de Harem wo
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Taku Yashiro &amp; Kenta Miyake
                 </td>
-                <td>
+                <td data-column="song">
                     Shinshi no Torihiki 60-man Nar
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Pokemon: Liko to Roy no Tabidachi
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td rowspan="2">
+                <td data-column="artist">
                     Minori Suzuki &amp; Yuka Terasaki &amp; Taku Yashiro
                 </td>
-                <td>
+                <td data-column="song">
                     RVR~Rising Volt Tacklers Rap~[Friede Ver.]
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Pokemon: Terapagos no Kagayaki
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Minori Suzuki &amp; Yuka Terasaki &amp; Taku Yashiro
                 </td>
-                <td>
+                <td data-column="song">
                     RVR~Rising Volt Tacklers Rap~[Friede Ver.PART2]
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Project Scard: Praeter no Kizu
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Arthur Lounsbery, Atsushi Kousaka, Shoya Chiba, Junya Enoki, Takeaki Masuyama, Shou Nogami, Taku Yashiro, Tasuku Hatanaka
                 </td>
-                <td>
+                <td data-column="song">
                     Praeter no Kizu
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Senjuushi
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Taku Yashiro, Shinnosuke Tachibana, Shouta Aoi, Yuki Kaji
                 </td>
-                <td>
+                <td data-column="song">
                     antique memory
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td rowspan="3">
+                <td data-column="anime" rowspan="3">
                     Yu-Gi-Oh! Sevens
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Hiiro Ishibashi, Taku Yashiro, Natsuki Hanae
                 </td>
-                <td>
+                <td data-column="song">
                     Gouha Dai-7 Shougakkou Kouka
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Taku Yashiro
                 </td>
-                <td>
+                <td data-column="song">
                     Gouha Dai-7 Shougakkou Kouka (Luke ver.)
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Hiiro Ishibashi, Taku Yashiro, Natsuki Hanae, Tomori Kusunoki
                 </td>
-                <td>
+                <td data-column="song">
                     Gouha Dai-7 Shougakkou Kouka (4-nin Gasshou ver.)
                 </td>
             </tr>
         </tbody>
     </table>
-    <table id="table2">
+    <table class="alt-row" id="ongoing" style="display:none">
         <thead>
             <tr>
-                <td>
+                <th data-column="anime" scope="col">
                     Ongoing Anime
-                </td>
-                <td>
+                </th>
+                <th data-column="type" scope="col">
                     Type
-                </td>
-                <td>
+                </th>
+                <th data-column="artist" scope="col">
                     Artist
-                </td>
-                <td>
+                </th>
+                <th data-column="song" scope="col">
                     Song
-                </td>
+                </th>
             </tr>
         </thead>
     </table>
-    <table id="table3">
+    <table class="alt-row" id="movie">
         <thead>
             <tr>
-                <td>
+                <th data-column="anime" scope="col">
                     Movies / OVAs
-                </td>
-                <td>
+                </th>
+                <th data-column="type" scope="col">
                     Type
-                </td>
-                <td>
+                </th>
+                <th data-column="artist" scope="col">
                     Artist
-                </td>
-                <td>
+                </th>
+                <th data-column="song" scope="col">
                     Song
-                </td>
+                </th>
             </tr>
         </thead>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     King of Prism: Your Endless Call - Miinna Kirameki! Prism☆Tours
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Tasuku Hatanaka &amp; Taku Yashiro VS Kentarou Kawai &amp; Tatsumaru Tachibana
                 </td>
-                <td>
+                <td data-column="song">
                     EZ DO DANCE -Hell's Gods’ Star ver.-
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td rowspan="2">
+                <td data-column="anime" rowspan="2">
                     Toku: Touken Ranbu - Hanamaru - Setsugetsuka: Tsuki no Maki
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Mitsuhiro Ichiki/Toshiki Masuda feat. Yuki Kaji, Yoshihisa Kawahara, Tsubasa Yonaga, Yuya Hirose, Taku Yashiro, Tarusuke Shingaki, Shugo Nakamura, Kenichirou Matsuda, Kent Itou, Shunichi Toki, Atsushi Abe, Kenji Akabane, Toshiyuki Morikawa, Kazuhiko Inoue
                 </td>
-                <td>
+                <td data-column="song">
                     Hana no Utage
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Yuya Hirose, Taku Yashiro, Kent Itou, Shunichi Toki
                 </td>
-                <td>
+                <td data-column="song">
                     Kibou no Akari
                 </td>
             </tr>
         </tbody>
     </table>
-    <table class="normal" id="table4">
+    <table class="alt-row ep-col" id="episode">
         <thead>
             <tr>
-                <td>
+                <th data-column="anime" scope="col">
                     Single Episode Songs
-                </td>
-                <td>
+                </th>
+                <th data-column="episode" scope="col">
                     Ep
-                </td>
-                <td>
+                </th>
+                <th data-column="type" scope="col">
                     Type
-                </td>
-                <td>
+                </th>
+                <th data-column="artist" scope="col">
                     Artist
-                </td>
-                <td>
+                </th>
+                <th data-column="song" scope="col">
                     Song
-                </td>
+                </th>
             </tr>
         </thead>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     King of Prism: Shiny Seven Stars
                 </td>
-                <td>
+                <td data-column="episode">
                     4
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Taku Yashiro
                 </td>
-                <td>
+                <td data-column="song">
                     Unite! The Night!
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Otonari no Tenshi-sama ni Itsunomanika Dame Ningen ni Sareteita Ken 2
                 </td>
-                <td>
+                <td data-column="episode">
                     9
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Manaka Iwami &amp; Haruka Shiraishi feat. Taito Ban, Taku Yashiro, Kensho Ono
                 </td>
-                <td>
+                <td data-column="song">
                     Heavy Rotation
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Project Scard: Praeter no Kizu
                 </td>
-                <td>
+                <td data-column="episode">
                     13
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Arthur Lounsbery, Atsushi Kousaka, Shoya Chiba, Junya Enoki, Takeaki Masuyama, Shou Nogami, Taku Yashiro, Tasuku Hatanaka
                 </td>
-                <td>
+                <td data-column="song">
                     BUSTLING SHOW
                 </td>
             </tr>
         </tbody>
     </table>
-    <table class="normal" id="table5">
+    <table class="alt-row ep-col" id="insert">
         <thead>
             <tr>
-                <td>
+                <th data-column="anime" scope="col">
                     Insert Songs
-                </td>
-                <td>
+                </th>
+                <th data-column="episode" scope="col">
                     Ep
-                </td>
-                <td>
+                </th>
+                <th data-column="type" scope="col">
                     Type
-                </td>
-                <td>
+                </th>
+                <th data-column="artist" scope="col">
                     Artist
-                </td>
-                <td>
+                </th>
+                <th data-column="song" scope="col">
                     Song
-                </td>
+                </th>
             </tr>
         </thead>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Everyday Host
                 </td>
-                <td>
+                <td data-column="episode">
                     21
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td rowspan="3">
+                <td data-column="artist">
                     Taku Yashiro
                 </td>
-                <td>
+                <td data-column="song">
                     Mou Genkai Nada
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Ishura 2nd Season
                 </td>
-                <td>
+                <td data-column="episode">
                     10
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td rowspan="2">
+                <td data-column="artist">
                     Taku Yashiro
                 </td>
-                <td>
+                <td data-column="song">
                     Olukt no Uta
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     King of Prism: Shiny Seven Stars
                 </td>
-                <td>
+                <td data-column="episode">
                     4
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Taku Yashiro
                 </td>
-                <td>
+                <td data-column="song">
                     Orange Flamingo
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Opus.COLORs
                 </td>
-                <td>
+                <td data-column="episode">
                     5
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Makoto Furukawa &amp; Taku Yashiro
                 </td>
-                <td>
+                <td data-column="song">
                     ++ Grid ++ -sense-
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td rowspan="2">
+                <td data-column="anime" rowspan="2">
                     Senjuushi
                 </td>
-                <td>
+                <td data-column="episode">
                     1
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Taku Yashiro
                 </td>
-                <td>
+                <td data-column="song">
                     Knightliness
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     11
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Shinnosuke Tachibana &amp; Taku Yashiro
                 </td>
-                <td>
+                <td data-column="song">
                     Signal (Special Version)
                 </td>
             </tr>
@@ -508,6 +505,6 @@ entry-title: >
 </div>
 <noscript>
     <style>
-        #tableContainer { display: block !important; }
+        #tableContainer { display: block; }
     </style>
 </noscript>

@@ -1,28 +1,32 @@
-<div class="quick-data-controls" data-directory="{{ site.baseurl }}/data/">
+<div class="quick-data-controls" data-directory="{{ site.baseurl }}/data/" style="visibility:hidden">
   <div class="quick-data-grid">
     <section class="quick-data-panel" aria-label="Browse by year and season">
       <div class="quick-data-selects">
         <label class="visually-hidden" for="season">Season</label>
-        <select id="season">
-          <option value="Year">Year</option>
-          {% for season in seasons %}
-            <option value="{{ season }}"
-              {% if season == current_season %}selected="selected"{% endif %}>
-              {{ season }}
-            </option>
-          {% endfor %}
-        </select>
+        <span class="quick-select">
+          <select id="season">
+            <option value="Year">Year</option>
+            {% for season in seasons %}
+              <option value="{{ season }}"
+                {% if season == current_season %}selected="selected"{% endif %}>
+                {{ season }}
+              </option>
+            {% endfor %}
+          </select>
+        </span>
         <label class="visually-hidden" for="year">Year</label>
-        <select id="year">
-          {% for year in (1990..start_year) reversed %}
-            {% assign value = year | modulo: 100 %}
-            <option value="{{ value | prepend: '00' | slice: -2, 2 }}"
-              {% if value == season_year %}selected="selected"{% endif %}>
-              {{ year }}
-            </option>
-          {% endfor %}
-          <option value="All">All</option>
-        </select>
+        <span class="quick-select">
+          <select id="year">
+            {% for year in (1990..start_year) reversed %}
+              {% assign value = year | modulo: 100 %}
+              <option value="{{ value | prepend: '00' | slice: -2, 2 }}"
+                {% if value == season_year %}selected="selected"{% endif %}>
+                {{ year }}
+              </option>
+            {% endfor %}
+            <option value="All">All</option>
+          </select>
+        </span>
       </div>
     </section>
 
@@ -31,7 +35,7 @@
         <label class="visually-hidden" for="searchBox">Search all songs</label>
         <div class="quick-search-row">
           <div class="quick-search-input">
-            <input type="search" placeholder="Search all songs" id="searchBox"
+            <input type="text" role="searchbox" placeholder="Search all songs" id="searchBox"
               enterkeyhint="search" aria-describedby="siteSearchHint">
             <span id="siteSearchHint" class="visually-hidden">Press Enter to search.</span>
           </div>
@@ -46,7 +50,7 @@
                 <label><input type="checkbox" id="searchAnime" checked> Anime name</label>
                 <label><input type="checkbox" id="searchTitle" checked> Song name</label>
                 <label><input type="checkbox" id="searchArtist" checked> Artist name</label>
-                <label><input type="checkbox" id="siteSearchExact"> Exact match</label>
+                <label><input type="checkbox" id="siteSearchCaseSensitive"> Case sensitive</label>
               </fieldset>
             </div>
           </div>

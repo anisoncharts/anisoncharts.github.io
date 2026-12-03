@@ -6,1195 +6,1122 @@ layout: default
 entry-title: >
   Memories
 ---
-<div id="tableContainer" style="display:none">
-    <table id="table1">
+<head>
+    <style>
+        #tableContainer { display: none; }
+    </style>
+</head>
+<div id="tableContainer">
+    <table class="alt-row" id="anime">
         <thead>
             <tr>
-                <td>
+                <th data-column="anime" scope="col">
                     Anime
-                </td>
-                <td>
+                </th>
+                <th data-column="type" scope="col">
                     Type
-                </td>
-                <td>
+                </th>
+                <th data-column="artist" scope="col">
                     Artist
-                </td>
-                <td>
+                </th>
+                <th data-column="song" scope="col">
                     Song
-                </td>
+                </th>
             </tr>
         </thead>
         <tbody>
             <tr>
-                <td rowspan="2">
-                    Idol Memories
+                <td data-column="anime" rowspan="4">
+                    ef: A Tale of Memories.
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td rowspan="2">
-                    Project Frontier
+                <td data-column="artist">
+                    TENMON feat. ELISA
                 </td>
-                <td>
-                    Mainichi ga Good Day!
+                <td data-column="song">
+                    euphoric field
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td class="emptytd">
+                <td data-column="artist">
+                    Hiroko Taguchi
                 </td>
-                <td>
+                <td data-column="song">
+                    I'm here
+                </td>
+            </tr>
+            <tr>
+                <td data-column="type">
+                    <span class="ED">
+                        ED
+                    </span>
+                </td>
+                <td data-column="artist">
+                    Junko Okada
+                </td>
+                <td data-column="song">
+                    Kizamu Kisetsu
+                </td>
+            </tr>
+            <tr>
+                <td data-column="type">
+                    <span class="ED">
+                        ED
+                    </span>
+                </td>
+                <td data-column="artist">
+                    Natsumi Yanase
+                </td>
+                <td data-column="song">
+                    Sora no Yume
+                </td>
+            </tr>
+        </tbody>
+        <tbody>
+            <tr>
+                <td data-column="anime" rowspan="2">
+                    Idol Memories
+                </td>
+                <td data-column="type">
+                    <span class="OP">
+                        OP
+                    </span>
+                </td>
+                <td data-column="artist" rowspan="2">
+                    Project Frontier
+                </td>
+                <td data-column="song">
+                    Mainichi ga Good Day!
+                </td>
+            </tr>
+            <tr>
+                <td data-column="type">
+                    <span class="ED">
+                        ED
+                    </span>
+                </td>
+                <td data-column="song">
                     Sora Kanata
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td rowspan="2">
+                <td data-column="anime" rowspan="2">
                     Pastel Memories
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Asami Imai
                 </td>
-                <td>
+                <td data-column="song">
                     Believe in Sky
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Iketeru Hearts
                 </td>
-                <td>
+                <td data-column="song">
                     Sparkle☆Power
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td rowspan="2">
+                <td data-column="anime" rowspan="2">
                     Plastic Memories
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Eri Sasaki
                 </td>
-                <td>
+                <td data-column="song">
                     Ring of Fortune
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Asami Imai
                 </td>
-                <td>
+                <td data-column="song">
                     Asayake no Starmine
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td rowspan="10">
+                <td data-column="anime" rowspan="10">
                     Shuffle! Memories
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Yuuko Gotou
                 </td>
-                <td>
+                <td data-column="song">
                     memories
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Miki Itou
                 </td>
-                <td>
+                <td data-column="song">
                     High Tension Dreamer
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Haruka Nagami
                 </td>
-                <td>
+                <td data-column="song">
                     pray
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Sayaka Aoki
                 </td>
-                <td>
+                <td data-column="song">
                     Girigiri Heart Connection
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Hitomi
                 </td>
-                <td>
+                <td data-column="song">
                     pureness
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Yuuko Gotou
                 </td>
-                <td>
+                <td data-column="song">
                     only one, only love
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Miki Itou
                 </td>
-                <td>
+                <td data-column="song">
                     wish
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Haruka Nagami
                 </td>
-                <td>
+                <td data-column="song">
                     Himitsu no Mori
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Sayaka Aoki
                 </td>
-                <td>
+                <td data-column="song">
                     freedom
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Hitomi
                 </td>
-                <td>
+                <td data-column="song">
                     Magical☆Power Station
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td rowspan="2">
+                <td data-column="anime" rowspan="2">
                     To Heart: Remember My Memories
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Naomi Tanisaki
                 </td>
-                <td>
+                <td data-column="song">
                     Daisuki da yo (Into Your Heart)
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Haruna Ikeda
                 </td>
-                <td>
+                <td data-column="song">
                     Sorezore no Ashita e
                 </td>
             </tr>
         </tbody>
-        <tbody>
-            <tr>
-                <td rowspan="4">
-                    ef: A Tale of Memories.
-                </td>
-                <td>
-                    <span class="OP">
-                        OP
-                    </span>
-                </td>
-                <td>
-                    TENMON feat. ELISA
-                </td>
-                <td>
-                    euphoric field
-                </td>
-            </tr>
-            <tr>
-                <td class="emptytd">
-                </td>
-                <td>
-                    <span class="ED">
-                        ED
-                    </span>
-                </td>
-                <td>
-                    Hiroko Taguchi
-                </td>
-                <td>
-                    I'm here
-                </td>
-            </tr>
-            <tr>
-                <td class="emptytd">
-                </td>
-                <td>
-                    <span class="ED">
-                        ED
-                    </span>
-                </td>
-                <td>
-                    Junko Okada
-                </td>
-                <td>
-                    Kizamu Kisetsu
-                </td>
-            </tr>
-            <tr>
-                <td class="emptytd">
-                </td>
-                <td>
-                    <span class="ED">
-                        ED
-                    </span>
-                </td>
-                <td>
-                    Natsumi Yanase
-                </td>
-                <td>
-                    Sora no Yume
-                </td>
-            </tr>
-        </tbody>
     </table>
-    <table id="table2">
+    <table class="alt-row" id="ongoing" style="display:none">
         <thead>
             <tr>
-                <td>
+                <th data-column="anime" scope="col">
                     Ongoing Anime
-                </td>
-                <td>
+                </th>
+                <th data-column="type" scope="col">
                     Type
-                </td>
-                <td>
+                </th>
+                <th data-column="artist" scope="col">
                     Artist
-                </td>
-                <td>
+                </th>
+                <th data-column="song" scope="col">
                     Song
-                </td>
+                </th>
             </tr>
         </thead>
     </table>
-    <table id="table3">
+    <table class="alt-row" id="movie">
         <thead>
             <tr>
-                <td>
+                <th data-column="anime" scope="col">
                     Movies / OVAs
-                </td>
-                <td>
+                </th>
+                <th data-column="type" scope="col">
                     Type
-                </td>
-                <td>
+                </th>
+                <th data-column="artist" scope="col">
                     Artist
-                </td>
-                <td>
+                </th>
+                <th data-column="song" scope="col">
                     Song
-                </td>
+                </th>
             </tr>
         </thead>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Bleach Movie 1: Memories of Nobody
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Aqua Timez
                 </td>
-                <td>
+                <td data-column="song">
                     Sen no Yoru wo Koete
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td rowspan="2">
+                <td data-column="anime" rowspan="2">
                     Hugtto! Precure♡Futari wa Precure Movie: All Stars Memories
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Mayumi Gojou
                 </td>
-                <td>
+                <td data-column="song">
                     DANZEN! Futari wa Precure ~Yuiitsu Muni no Hikari-tachi~
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Mayumi Gojou &amp; Kanako Miyamoto
                 </td>
-                <td>
+                <td data-column="song">
                     Rewind Memory
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Junkers Come Here: Memories of You
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     KENJIRO
                 </td>
-                <td>
+                <td data-column="song">
                     Happy Birthday
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td rowspan="3">
+                <td data-column="anime" rowspan="3">
                     Memories
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td rowspan="2">
+                <td data-column="artist" rowspan="2">
                     Takkyu Ishino
                 </td>
-                <td>
+                <td data-column="song">
                     PROLOGUE
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="song">
                     IN YER MEMORY
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Yutaka Fukuoka
                 </td>
-                <td>
+                <td data-column="song">
                     Nobuo's Groove II
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td rowspan="2">
+                <td data-column="anime" rowspan="2">
                     Memories Off
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Maria Yamamoto
                 </td>
-                <td>
+                <td data-column="song">
                     Yuuki no Tsubasa
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     KAORI
                 </td>
-                <td>
+                <td data-column="song">
                     Yasashii Seiza
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td rowspan="2">
+                <td data-column="anime" rowspan="2">
                     Memories Off #5 Togireta Film The Animation
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td rowspan="2">
+                <td data-column="artist" rowspan="2">
                     Ayane
                 </td>
-                <td>
+                <td data-column="song">
                     Film Makers
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="song">
                     Romancing Story
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Memories Off (EP 2)
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Remi
                 </td>
-                <td>
+                <td data-column="song">
                     Ashita Tenki ni...
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Memories Off (EP 3)
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td rowspan="2">
+                <td data-column="artist">
                     Nana Mizuki
                 </td>
-                <td>
+                <td data-column="song">
                     Orgel to Piano to
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td rowspan="2">
+                <td data-column="anime" rowspan="2">
                     Memories Off 2nd
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Nana Mizuki
                 </td>
-                <td>
+                <td data-column="song">
                     Nocturne
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Yuuka Nanri &amp; Saeko Chiba
                 </td>
-                <td>
+                <td data-column="song">
                     Usual place
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td rowspan="2">
+                <td data-column="anime" rowspan="2">
                     Memories Off 2nd (EP 1)
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Ai Shimizu
                 </td>
-                <td>
+                <td data-column="song">
                     Kono Hoshi ni Umarete
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Nana Mizuki
                 </td>
-                <td>
+                <td data-column="song">
                     Replay Machine
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Memories Off 2nd (EP 3)
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Yuuka Nanri
                 </td>
-                <td>
+                <td data-column="song">
                     Futatsu no Kokoro wa
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td rowspan="2">
+                <td data-column="anime" rowspan="2">
                     Memories Off 3.5
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Masumi Asano
                 </td>
-                <td>
+                <td data-column="song">
                     Dry words Dry maker
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Ayumi Murata
                 </td>
-                <td>
+                <td data-column="song">
                     Shining star
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Naka no Hito Genome [Jikkyouchuu]: Knots of Memories
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Takuma Terashima
                 </td>
-                <td>
+                <td data-column="song">
                     Shunmin ~Bokura no Sakura~
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Stand My Heroes: Warmth of Memories
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     fox capture plan feat. Issui Miyamoto
                 </td>
-                <td>
+                <td data-column="song">
                     never ending warmth
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td rowspan="2">
+                <td data-column="anime" rowspan="2">
                     Zegapain: Memories in the Shell
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     ROCKY CHACK
                 </td>
-                <td>
+                <td data-column="song">
                     Last Blue
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Akino Arai
                 </td>
-                <td>
+                <td data-column="song">
                     Kimi e Mukau Hikari
                 </td>
             </tr>
         </tbody>
     </table>
-    <table class="normal" id="table4">
+    <table class="alt-row ep-col" id="episode">
         <thead>
             <tr>
-                <td>
+                <th data-column="anime" scope="col">
                     Single Episode Songs
-                </td>
-                <td>
+                </th>
+                <th data-column="episode" scope="col">
                     Ep
-                </td>
-                <td>
+                </th>
+                <th data-column="type" scope="col">
                     Type
-                </td>
-                <td>
+                </th>
+                <th data-column="artist" scope="col">
                     Artist
-                </td>
-                <td>
+                </th>
+                <th data-column="song" scope="col">
                     Song
-                </td>
+                </th>
             </tr>
         </thead>
         <tbody>
             <tr>
-                <td>
-                    Eternity Memories
+                <td data-column="anime" rowspan="2">
+                    ef: A Tale of Memories.
                 </td>
-                <td>
-                    1
+                <td data-column="episode">
+                    12
                 </td>
-                <td>
+                <td data-column="type">
+                    <span class="OP">
+                        OP
+                    </span>
+                </td>
+                <td data-column="artist">
+                    TENMON feat. ELISA
+                </td>
+                <td data-column="song">
+                    euphoric field (Japanese)
+                </td>
+            </tr>
+            <tr>
+                <td data-column="episode">
+                    12
+                </td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
+                    Yumiko Nakajima
+                </td>
+                <td data-column="song">
+                    Yuukyuu no Tsubasa 07mix
+                </td>
+            </tr>
+        </tbody>
+        <tbody>
+            <tr>
+                <td data-column="anime">
+                    Eternity Memories
+                </td>
+                <td data-column="episode">
+                    1
+                </td>
+                <td data-column="type">
+                    <span class="ED">
+                        ED
+                    </span>
+                </td>
+                <td data-column="artist">
                     Ayaka Ohashi, Yuki Nakashima, Eriko Matsui, Larissa Tago Takeda, Saya Aizawa, Megu Umezawa, Aya Suzaki, Shiki Aoki, Miharu Hanai, Rei Matsuzaki
                 </td>
-                <td>
+                <td data-column="song">
                     EVERLASTING
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Monster Strike: Rain of Memories
                 </td>
-                <td>
+                <td data-column="episode">
                     1
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     WHITE ASH
                 </td>
-                <td>
+                <td data-column="song">
                     Aurora
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Pastel Memories
                 </td>
-                <td>
+                <td data-column="episode">
                     7
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Iketeru Hearts
                 </td>
-                <td>
+                <td data-column="song">
                     Sparkle☆Power (8-bit Remix)
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Plastic Memories
                 </td>
-                <td>
+                <td data-column="episode">
                     1
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Melody Chubak
                 </td>
-                <td>
+                <td data-column="song">
                     again &amp; again
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td rowspan="3">
+                <td data-column="anime" rowspan="3">
                     Shuffle! Memories
                 </td>
-                <td>
+                <td data-column="episode">
                     1
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     YURIA
                 </td>
-                <td>
+                <td data-column="song">
                     Fateful Encounters
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     1
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td rowspan="2">
+                <td data-column="artist" rowspan="2">
                     Miyuki Hashimoto
                 </td>
-                <td>
+                <td data-column="song">
                     innocence
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     12
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="song">
                     natural tone
                 </td>
             </tr>
         </tbody>
-        <tbody>
-            <tr>
-                <td rowspan="2">
-                    ef: A Tale of Memories.
-                </td>
-                <td>
-                    12
-                </td>
-                <td>
-                    <span class="OP">
-                        OP
-                    </span>
-                </td>
-                <td>
-                    TENMON feat. ELISA
-                </td>
-                <td>
-                    euphoric field (Japanese)
-                </td>
-            </tr>
-            <tr>
-                <td class="emptytd">
-                </td>
-                <td>
-                    12
-                </td>
-                <td>
-                    <span class="ED">
-                        ED
-                    </span>
-                </td>
-                <td>
-                    Yumiko Nakajima
-                </td>
-                <td>
-                    Yuukyuu no Tsubasa 07mix
-                </td>
-            </tr>
-        </tbody>
     </table>
-    <table class="normal" id="table5">
+    <table class="alt-row ep-col" id="insert">
         <thead>
             <tr>
-                <td>
+                <th data-column="anime" scope="col">
                     Insert Songs
-                </td>
-                <td>
+                </th>
+                <th data-column="episode" scope="col">
                     Ep
-                </td>
-                <td>
+                </th>
+                <th data-column="type" scope="col">
                     Type
-                </td>
-                <td>
+                </th>
+                <th data-column="artist" scope="col">
                     Artist
-                </td>
-                <td>
+                </th>
+                <th data-column="song" scope="col">
                     Song
-                </td>
+                </th>
             </tr>
         </thead>
         <tbody>
             <tr>
-                <td rowspan="8">
+                <td data-column="anime" rowspan="8">
                     Eternity Memories
                 </td>
-                <td>
+                <td data-column="episode">
                     1
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Aya Suzaki, M・A・O, Amina Satou, Yuuki Kaneko, Juri Kimura
                 </td>
-                <td>
+                <td data-column="song">
                     Seizon Honnou Valkyria
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     1
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     THE IDOLM@STER CINDERELLA GIRLS
                 </td>
-                <td>
+                <td data-column="song">
                     Onegai! Cinderella
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     1
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Yui Makino, Rika Tachibana, Akane Fujita, Yuka Ootsubo, Yuuko Iida
                 </td>
-                <td>
+                <td data-column="song">
                     Aikurushii
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     1
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Nao Touyama, Chinatsu Akasaki, Eri Suzuki, Nanami Haruno, Arisa Date
                 </td>
-                <td>
+                <td data-column="song">
                     Sama Cani!!
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     1
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Sumire Uesaka, Eriko Matsui, Shino Shimoji, Natsumi Takamori, Satsumi Matsuda
                 </td>
-                <td>
+                <td data-column="song">
                     Nothing but You
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     1
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Chiyo Ousaki, Hina Tachibana, Saya Aizawa, Karin Takahashi, Chiyo Tomaru
                 </td>
-                <td>
+                <td data-column="song">
                     Kabocha-hime
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     1
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Ayaka Fukuhara, Ayaka Asai, Kiyono Yasuno, Minami Tsuda, Thing Ru
                 </td>
-                <td>
+                <td data-column="song">
                     Girls in the Frontier
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     1
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Miharu Hanai, Hana Tamegai, Yuki Nagano, Mayumi Kaneko, Yuko Hara
                 </td>
-                <td>
+                <td data-column="song">
                     EVIL LIVE
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Pastel Memories
                 </td>
-                <td>
+                <td data-column="episode">
                     12
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Hiyori Nitta &amp; Mariko Toribe
                 </td>
-                <td>
+                <td data-column="song">
                     Changing!
                 </td>
             </tr>
@@ -1274,6 +1201,6 @@ entry-title: >
 </div>
 <noscript>
     <style>
-        #tableContainer { display: block !important; }
+        #tableContainer { display: block; }
     </style>
 </noscript>

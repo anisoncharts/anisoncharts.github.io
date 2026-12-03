@@ -91,6 +91,9 @@ var ChartFilters = (function () {
         var tableWidthMin = tableWidthBase * 0.5;
         var tableWidthMax = tableWidthBase * 2;
         var tableWidthStep = tableWidthBase * 0.05;
+        if (value == null || String(value).trim() === "") {
+            return tableWidthBase;
+        }
         var width = Number(value);
         if (!isFinite(width)) {
             return tableWidthBase;
@@ -349,7 +352,7 @@ var ChartFilters = (function () {
     }
 
     function supportsEpisodeColumn(tableName) {
-        return tableName === "table4" || tableName === "table5";
+        return tableName === "episode" || tableName === "insert";
     }
 
     function getVisibleColumns(tableName, savedColumns, availableColumns) {
@@ -481,27 +484,20 @@ var ChartFilters = (function () {
             query: filters.query,
             exactMatch: filters.exactMatch,
             exactTitle: filters.exactTitle,
+            exactSearch: filters.exactSearch,
             seasons: filters.seasons
         }));
     }
 
-    function matchesSearch(row, query) {
-        if (!query) {
-            return true;
-        }
-        var term = String(query).trim().toLowerCase();
+    function matchesSearch(row, term) {
         if (!term) {
             return true;
         }
-        return [
-            row[0],
-            row[3],
-            row[4],
-            getSeasonValue(row),
-            getYearValue(row)
-        ].some(function (value) {
+        function includes(value) {
             return value != null && String(value).toLowerCase().indexOf(term) >= 0;
-        });
+        }
+        return includes(row[0]) || includes(row[3]) || includes(row[4]) ||
+            includes(getSeasonValue(row)) || includes(getYearValue(row));
     }
 
     function matchesSeason(row, selectedSeasons) {
@@ -515,6 +511,26 @@ var ChartFilters = (function () {
         return selectedSeasons.indexOf(season) >= 0;
     }
 
+    function matchesSiteSearch(row, search, exact) {
+        if (!search || !search.query) {
+            return true;
+        }
+        var term = search.caseSensitive ? search.query : search.query.toLowerCase();
+        return search.columns.some(function (column) {
+            var value = String(row[column] == null ? "" : row[column]);
+            if (!search.caseSensitive) {
+                value = value.toLowerCase();
+            }
+            if (exact) {
+                return value === term;
+            }
+            return value.indexOf(term) >= 0 || (column === 4 &&
+                term.split(/\s+/).every(function (word) {
+                    return value.indexOf(word) >= 0;
+                }));
+        });
+    }
+
     function filterRows(rows, filters) {
         filters = filters || {};
         var selectedTypes = filters.types || typeOptions;
@@ -522,22 +538,24 @@ var ChartFilters = (function () {
             return selectedTypes.indexOf(type) >= 0;
         });
         var range = filters.yearRange;
+        var term = filters.query ? String(filters.query).trim().toLowerCase() : "";
 
         return (rows || []).filter(function (row) {
             if (!allStandardTypes && selectedTypes.indexOf(row[2]) < 0) {
                 return false;
             }
 
-            if (
-                filters.exactMatch &&
-                filters.exactTitle &&
-                row[0] !== filters.exactTitle &&
-                row[4] !== filters.exactTitle
-            ) {
-                return false;
+            if (filters.exactMatch) {
+                if (filters.exactSearch && !matchesSiteSearch(row, filters.exactSearch, true)) {
+                    return false;
+                }
+                if (!filters.exactSearch && filters.exactTitle &&
+                    row[0] !== filters.exactTitle && row[4] !== filters.exactTitle) {
+                    return false;
+                }
             }
 
-            if (!matchesSearch(row, filters.query)) {
+            if (!matchesSearch(row, term)) {
                 return false;
             }
 
@@ -590,6 +608,7 @@ var ChartFilters = (function () {
         normalizeYear: normalizeYear,
         collectRows: collectRows,
         filterRows: filterRows,
+        matchesSiteSearch: matchesSiteSearch,
         saveSetting: saveSetting,
         shouldShowColumnSettings: shouldShowColumnSettings,
         supportsExactMatch: supportsExactMatch,
@@ -604,8 +623,8 @@ if (typeof module !== "undefined" && module.exports) {
 }
 
 // Chart page state
-var dict = {'newAnime': 'table1', 'ongoingAnime': 'table2', 'movieSongs': 'table3', 'specialSongs': 'table4', 'insertSongs': 'table5'}
-var revDict = {'table1': 'newAnime', 'table2': 'ongoingAnime', 'table3': 'movieSongs', 'table4': 'specialSongs', 'table5': 'insertSongs'}
+var dict = {'newAnime': 'anime', 'ongoingAnime': 'ongoing', 'movieSongs': 'movie', 'specialSongs': 'episode', 'insertSongs': 'insert'}
+var revDict = {'anime': 'newAnime', 'ongoing': 'ongoingAnime', 'movie': 'movieSongs', 'episode': 'specialSongs', 'insert': 'insertSongs'}
 var tableSortStates;
 var filterSettings;
 var pageFilterData = {};
@@ -620,10 +639,18 @@ var selectedColumns = null;
 var selectedSeasons = null;
 var currentYearRange = null;
 var searchQuery = '';
+var pageSiteSearch = null;
 var tableWidthBase;
+var chartRenderScheduled = false;
+var chartRenderVersion = 0;
+var pendingChartControls = new Set();
+var completedChartControls = new Map();
 
 // Chart initialization and data updates
 window.onload=function() {
+    if (document.querySelector(".quick-data-controls")) {
+        return;
+    }
     if ($(".data").length === 0) {
         $(".chart-controls").hide();
         return;
@@ -640,7 +667,8 @@ function initializeChart(data) {
     var allRows = ChartFilters.collectRows(pageFilterData);
     pageHasSeasonMetadata = ChartFilters.hasSeasonMetadata(allRows);
     pageHasYearMetadata = ChartFilters.hasYearMetadata(allRows);
-    exactMatchAvailable = ChartFilters.supportsExactMatch(window.location.pathname);
+    exactMatchAvailable = !!document.querySelector(".quick-data-controls") ||
+        ChartFilters.supportsExactMatch(window.location.pathname);
     var storage = typeof(Storage) !== "undefined" ? localStorage : {};
     tableWidthBase = parseFloat(
         getComputedStyle(document.documentElement).getPropertyValue("--content-max-width-base")
@@ -657,6 +685,7 @@ function initializeChart(data) {
     searchQuery = '';
 
     $("#displayType").val(filterSettings.style);
+    $("#darkMode").prop("checked", isDarkMode());
     $("#alternateRows").prop("checked", filterSettings.alternateRows);
     $("#combineAnimeEpisodeType").prop("checked", filterSettings.combineAnimeEpisodeType);
     $("#combineSongArtist").prop("checked", filterSettings.combineSongArtist);
@@ -676,14 +705,15 @@ function initializeChart(data) {
     initializeYearFilters(allRows);
     initializeSeasonFilters(allRows);
 
-    $(".chart-controls").show();
+    $(".chart-controls").show().css("visibility", "visible");
     $("#tableContainer").show();
     renderTables();
 }
 
-function setChartData(data, unavailableColumns, seasonData) {
+function setChartData(data, unavailableColumns, seasonData, siteSearch) {
     pageUnavailableColumns = unavailableColumns || [];
     pageSeasonData = !!seasonData;
+    pageSiteSearch = siteSearch && siteSearch.query ? siteSearch : null;
     if (!filterSettings) {
         initializeChart(data);
         return;
@@ -728,12 +758,15 @@ function setChartData(data, unavailableColumns, seasonData) {
 // Table sorting controls
 $(document).on(
     "click",
-    "#table1 .table-sort, #table2 .table-sort, #table3 .table-sort, #table4 .table-sort, #table5 .table-sort",
-    function () {
+    "#anime .table-sort, #ongoing .table-sort, #movie .table-sort, #episode .table-sort, #insert .table-sort",
+    function (event) {
+        if (isChartControlPending(this, event)) {
+            return;
+        }
         var tableName = $(this).closest("table").attr("id");
         var column = $(this).attr("data-sort-column");
         TableSort.updateState(tableSortStates, tableName, column);
-        renderTables();
+        scheduleFilterRender(this);
     }
 );
 
@@ -763,23 +796,29 @@ $(document).on("click focusin", function (event) {
 });
 
 // Page filter controls
+$(document).on("click", '#filterPopover input[type="checkbox"], #settingsPopover input[type="checkbox"]', function (event) {
+    if (isChartControlPending(this, event)) {
+        event.preventDefault();
+    }
+});
+
 $(document).on("change", ".type-filter, .section-filter", function () {
     if (this.checked) {
         delete this.dataset.explicitlyUnchecked;
     } else {
         this.dataset.explicitlyUnchecked = "true";
     }
-    renderTables();
+    scheduleFilterRender(this);
 });
 
 $(document).on("input", "#tableSearch", function () {
     searchQuery = String($(this).val() || "");
-    renderTables();
+    scheduleFilterRender();
 });
 
 $(document).on("change", "#filterExactMatch", function () {
     pageExactMatch = $(this).is(":checked");
-    renderTables();
+    scheduleFilterRender(this);
 });
 
 $(document).on("input change", "#yearMin, #yearMax", function () {
@@ -799,7 +838,7 @@ $(document).on("input change", "#yearMin, #yearMax", function () {
             null : { min: min, max: max };
     $("#yearRangeValue").text(min + " - " + max);
     updateYearRangeTrack();
-    renderTables();
+    scheduleFilterRender();
 });
 
 $(document).on("change", ".season-filter", function () {
@@ -824,21 +863,31 @@ $(document).on("change", ".season-filter", function () {
         this.dataset.explicitlyUnchecked = "true";
     }
     filterSettings.seasons = selectedSeasons;
-    renderTables();
+    scheduleFilterRender(this);
 });
 
 // Settings controls
+$(document).on("change", "#darkMode", function () {
+    setDarkMode(this.checked);
+    try {
+        localStorage.setItem("darkMode", String(this.checked));
+        document.getElementById("themeStatus").hidden = true;
+    } catch (error) {
+        showThemeError("Could not save your dark mode setting. It may not persist.");
+    }
+});
+
 $(document).on("change", "#displayType", function () {
     filterSettings.style = $(this).val();
     saveSetting("displayType", filterSettings.style);
     updateColumnSettings();
-    renderTables();
+    scheduleFilterRender();
 });
 
 $(document).on("change", "#alternateRows", function () {
     filterSettings.alternateRows = $(this).is(":checked");
     saveSetting("alternateRows", String(filterSettings.alternateRows));
-    renderTables();
+    scheduleFilterRender(this);
 });
 
 $(document).on("change", "#combineAnimeEpisodeType, #combineSongArtist", function () {
@@ -848,7 +897,7 @@ $(document).on("change", "#combineAnimeEpisodeType, #combineSongArtist", functio
     }
     saveSetting(this.id, String(filterSettings[this.id]));
     updateColumnSettings();
-    renderTables();
+    scheduleFilterRender(this);
 });
 
 $(document).on("change", "#exactMatch", function () {
@@ -856,7 +905,7 @@ $(document).on("change", "#exactMatch", function () {
     pageExactMatch = filterSettings.exactMatch;
     $("#filterExactMatch").prop("checked", pageExactMatch);
     saveSetting("exactMatch", String(filterSettings.exactMatch));
-    renderTables();
+    scheduleFilterRender(this);
 });
 
 $(document).on("change", ".column-filter:not(:disabled)", function () {
@@ -905,7 +954,7 @@ $(document).on("change", ".column-filter:not(:disabled)", function () {
     };
     filterSettings.columns = selectedColumns;
     saveSetting("visibleColumns", JSON.stringify(selectedColumns));
-    renderTables();
+    scheduleFilterRender(this);
 });
 
 $(document).on("change", "#defaultSortColumn, #defaultSortDirection", function () {
@@ -920,7 +969,7 @@ $(document).on("change", "#defaultSortColumn, #defaultSortDirection", function (
         isColumnAvailable("year"),
         isColumnAvailable("season")
     ));
-    renderTables();
+    scheduleFilterRender();
 });
 
 $(document).on("input", "#maxTableWidth", function () {
@@ -983,7 +1032,7 @@ function updateColumnSettings() {
         }
     });
     if (pageUnavailableColumns.length && selectedColumns &&
-        !ChartFilters.getVisibleColumns("table1", selectedColumns,
+        !ChartFilters.getVisibleColumns("anime", selectedColumns,
             ChartFilters.columnOrder.filter(isColumnAvailable)).length) {
         $('.column-filter[value="anime"]').prop("checked", true);
     }
@@ -1131,7 +1180,20 @@ function updateFilterAvailability() {
 
 // Table width and settings popover position
 function updateTableWidth() {
-    var width = ChartFilters.normalizeTableWidth(filterSettings.maxTableWidth, tableWidthBase) + "px";
+    applyTableWidth(filterSettings.maxTableWidth, tableWidthBase);
+}
+
+function applyTableWidth(value, baseWidth) {
+    var width = ChartFilters.normalizeTableWidth(value, baseWidth);
+    if (width === baseWidth) {
+        document.documentElement.style.removeProperty("--content-max-width");
+        document.documentElement.style.removeProperty("--table-max-width");
+        if (document.documentElement.style.length === 0) {
+            document.documentElement.removeAttribute("style");
+        }
+        return;
+    }
+    width += "px";
     document.documentElement.style.setProperty(
         "--content-max-width",
         width
@@ -1145,7 +1207,6 @@ function updateTableWidth() {
 function updateTableColumnWidths(tableName, columns) {
     var table = document.getElementById(tableName);
     var rootStyle = getComputedStyle(document.documentElement);
-    var tableWidth = table.getBoundingClientRect().width;
     var baseWidths = ChartFilters.getColumnBaseWidths(tableName, columns, {
         anime: parseFloat(rootStyle.getPropertyValue("--chart-anime-column-width")),
         animeWithEpisode: parseFloat(
@@ -1156,8 +1217,6 @@ function updateTableColumnWidths(tableName, columns) {
     });
     var episodeWidth = columns.indexOf("episode") >= 0 ?
         parseFloat(rootStyle.getPropertyValue("--chart-episode-column-width")) : 0;
-    var baseWideWidth = tableWidth *
-        (baseWidths.anime + episodeWidth + baseWidths.artist + baseWidths.song) / 100;
     var extraWidth = 0;
     if (columns.indexOf("season") >= 0) {
         extraWidth += parseFloat(rootStyle.getPropertyValue("--chart-season-column-width"));
@@ -1165,14 +1224,35 @@ function updateTableColumnWidths(tableName, columns) {
     if (columns.indexOf("year") >= 0) {
         extraWidth += parseFloat(rootStyle.getPropertyValue("--chart-year-column-width"));
     }
-    var scale = ChartFilters.getColumnWidthScale(baseWideWidth, extraWidth);
+    if (extraWidth === 0) {
+        table.style.removeProperty("--anime-column-width");
+        table.style.removeProperty("--artist-column-width");
+        table.style.removeProperty("--song-column-width");
+        if ((tableName === "episode" || tableName === "insert") &&
+            columns.indexOf("episode") < 0) {
+            table.style.setProperty("--anime-column-width", baseWidths.anime + "%");
+        }
+        if (table.style.length === 0) {
+            table.removeAttribute("style");
+        }
+        return;
+    }
+
+    var scale = ChartFilters.getColumnWidthScale(
+        table.getBoundingClientRect().width *
+            (baseWidths.anime + episodeWidth + baseWidths.artist + baseWidths.song) / 100,
+        extraWidth
+    );
+    function percent(value) {
+        return Math.round(value * 1000000) / 1000000 + "%";
+    }
 
     table.style.setProperty(
         "--anime-column-width",
-        Math.max(0, (baseWidths.anime + episodeWidth) * scale - episodeWidth) + "%"
+        percent(Math.max(0, (baseWidths.anime + episodeWidth) * scale - episodeWidth))
     );
-    table.style.setProperty("--artist-column-width", baseWidths.artist * scale + "%");
-    table.style.setProperty("--song-column-width", baseWidths.song * scale + "%");
+    table.style.setProperty("--artist-column-width", percent(baseWidths.artist * scale));
+    table.style.setProperty("--song-column-width", percent(baseWidths.song * scale));
 }
 
 function pinSettingsPopover() {
@@ -1382,7 +1462,8 @@ function getFilterOptions() {
         types: typeSelection,
         query: searchQuery,
         exactMatch: exactMatchAvailable && pageExactMatch,
-        exactTitle: $("h1").text().trim(),
+        exactTitle: document.querySelector(".quick-data-controls") ? "" : $("h1").text().trim(),
+        exactSearch: pageSiteSearch,
         yearRange: pageYearFilterAvailable ? filterSettings.yearRange : null,
         seasons: pageHasSeasonMetadata ? selectedSeasons : null
     };
@@ -1401,20 +1482,80 @@ function getSelectedSections() {
 }
 
 // Table rendering
-function renderTables() {
-    if (!pageFilterData || Object.keys(pageFilterData).length === 0) {
+function chartControlKey(control) {
+    if (control.classList.contains("table-sort")) {
+        return control.closest("table").id + ":" + control.dataset.sortColumn;
+    }
+    return control;
+}
+
+function isChartControlPending(control, event) {
+    var key = chartControlKey(control);
+    var completedAt = completedChartControls.get(key);
+    // Clicks queued during synchronous rendering may be delivered after it finishes.
+    return pendingChartControls.has(key) ||
+        (completedAt !== undefined && event.originalEvent &&
+            event.originalEvent.timeStamp < completedAt);
+}
+
+function scheduleFilterRender(control) {
+    if (control) {
+        pendingChartControls.add(chartControlKey(control));
+    }
+    if (chartRenderScheduled) {
         return;
     }
-    updateDefaultYearRange();
-    updateFilterAvailability();
-    var filters = getFilterOptions();
-    var sections = ChartFilters.getEnabledSections(pageFilterData, getSelectedSections());
-    Object.keys(dict).forEach(function (section) {
-        var tableName = dict[section];
-        var rows = sections.indexOf(section) >= 0 ? pageFilterData[section] || [] : [];
-        rows = ChartFilters.filterRows(rows, filters);
-        formatTable(rows, tableName);
-    });
+    chartRenderScheduled = true;
+    var version = ++chartRenderVersion;
+    function renderScheduled() {
+        if (version !== chartRenderVersion) {
+            return;
+        }
+        chartRenderScheduled = false;
+        renderTables();
+    }
+    if (typeof window.runQuickChartWork === "function") {
+        window.runQuickChartWork(renderScheduled);
+    } else {
+        requestAnimationFrame(function () {
+            setTimeout(renderScheduled, 0);
+        });
+    }
+}
+
+function renderTables() {
+    if (chartRenderScheduled) {
+        chartRenderScheduled = false;
+        chartRenderVersion += 1;
+    }
+    try {
+        if (!pageFilterData || Object.keys(pageFilterData).length === 0) {
+            return;
+        }
+        updateDefaultYearRange();
+        updateFilterAvailability();
+        var filters = getFilterOptions();
+        var sections = ChartFilters.getEnabledSections(pageFilterData, getSelectedSections());
+        var hasResults = false;
+        Object.keys(dict).forEach(function (section) {
+            var tableName = dict[section];
+            var rows = sections.indexOf(section) >= 0 ? pageFilterData[section] || [] : [];
+            rows = ChartFilters.filterRows(rows, filters);
+            hasResults = hasResults || rows.length > 0;
+            formatTable(rows, tableName);
+        });
+        $("#chartFilterStatus").prop("hidden",
+            hasResults || ChartFilters.collectRows(pageFilterData).length === 0);
+    } finally {
+        if (pendingChartControls.size) {
+            var completedAt = performance.now();
+            completedChartControls.clear();
+            pendingChartControls.forEach(function (key) {
+                completedChartControls.set(key, completedAt);
+            });
+            pendingChartControls.clear();
+        }
+    }
 }
 
 function formatTable(tableData, tableName) {
@@ -1426,7 +1567,7 @@ function formatTable(tableData, tableName) {
     ) {
         $("#" + tableName).show();
     }
-    $("#" + tableName).toggleClass("alternate-rows", filterSettings.alternateRows);
+    $("#" + tableName).toggleClass("alt-row", filterSettings.alternateRows);
     var content = "";
     var availableColumns = ChartFilters.columnOrder.filter(isColumnAvailable);
     var columns = ChartFilters.getVisibleColumns(
@@ -1448,10 +1589,10 @@ function formatTable(tableData, tableName) {
         ) : columns;
 
     if (displayType === "normal") {
-        $("#" + tableName).toggleClass("normal", tableName === "table4" || tableName === "table5");
+        $("#" + tableName).toggleClass("ep-col", tableName === "episode" || tableName === "insert");
         content = styleNormalTable(tableData, tableName, displayColumns);
     } else {
-        $("#" + tableName).removeClass("normal");
+        $("#" + tableName).removeClass("ep-col");
         content = styleSimpleTable(tableData, tableName);
     }
 
@@ -1484,13 +1625,13 @@ function escapeHtml(string) {
 function getSimpleAnimeCellHtml(data, tableName) {
     var cols = Math.min(data.length, 5);
     var type = data[cols - 3];
-    if (tableName === "table1" || tableName === "table2") {
+    if (tableName === "anime" || tableName === "ongoing") {
         return escapeHtml(data[0]) + " " + type + data[1];
     }
-    if (tableName === "table4") {
+    if (tableName === "episode") {
         return escapeHtml(data[0]) + " EP " + data[1] + " " + type;
     }
-    if (tableName === "table5") {
+    if (tableName === "insert") {
         if (data[1].includes(",") || data[1].includes("-")) {
             return escapeHtml(data[0]) + " (EPs " + data[1] + ")";
         }
@@ -1549,7 +1690,6 @@ function styleNormalTable(tableData, tableName, columns) {
             if (Object.prototype.hasOwnProperty.call(fieldPositions, column)) {
                 if (remainingSpans[column] > 0) {
                     remainingSpans[column] -= 1;
-                    content += '<td class="emptytd" data-column="' + column + '"></td>';
                     return;
                 }
                 var span = Math.min(
@@ -1637,10 +1777,10 @@ function getOccurrencess(i, data, pos) {
 function createTableHead(tableName, displayType, allowSorting, columns) {
     var content = "<thead><tr>";
     var state = tableSortStates[tableName];
-    var animeLabel = tableName === "table2" ? "Ongoing Anime" :
-        tableName === "table3" ? "Movies / OVAs" :
-        tableName === "table4" ? "Single Episode Songs" :
-        tableName === "table5" ? "Insert Songs" : "Anime";
+    var animeLabel = tableName === "ongoing" ? "Ongoing Anime" :
+        tableName === "movie" ? "Movies / OVAs" :
+        tableName === "episode" ? "Single Episode Songs" :
+        tableName === "insert" ? "Insert Songs" : "Anime";
     if (displayType === "normal") {
         var labels = {
             anime: animeLabel,
@@ -1734,8 +1874,11 @@ var TableSort = (function () {
     function headerCell(label, state, allowSort, sortColumn) {
         var column = sortColumn || getSortColumn(label);
         var escapedLabel = escapeHtml(label);
-        if (!column || allowSort === false) {
+        if (!column) {
             return '<th scope="col">' + escapedLabel + "</th>";
+        }
+        if (allowSort === false) {
+            return '<th scope="col" data-column="' + column + '">' + escapedLabel + "</th>";
         }
 
         var direction = state && state.column === column ? state.direction : null;
@@ -1778,7 +1921,7 @@ var TableSort = (function () {
             direction: "asc"
         };
         var states = {};
-        ["table1", "table2", "table3", "table4", "table5"].forEach(function (tableName) {
+        ["anime", "ongoing", "movie", "episode", "insert"].forEach(function (tableName) {
             states[tableName] = {
                 column: defaultSort.column,
                 direction: defaultSort.direction

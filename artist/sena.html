@@ -6,579 +6,546 @@ layout: default
 entry-title: >
   Sena
 ---
-<div id="tableContainer" style="display:none">
-    <table id="table1">
+<head>
+    <style>
+        #tableContainer { display: none; }
+    </style>
+</head>
+<div id="tableContainer">
+    <table class="alt-row" id="anime">
         <thead>
             <tr>
-                <td>
+                <th data-column="anime" scope="col">
                     Anime
-                </td>
-                <td>
+                </th>
+                <th data-column="type" scope="col">
                     Type
-                </td>
-                <td>
+                </th>
+                <th data-column="artist" scope="col">
                     Artist
-                </td>
-                <td>
+                </th>
+                <th data-column="song" scope="col">
                     Song
-                </td>
+                </th>
             </tr>
         </thead>
         <tbody>
             <tr>
-                <td rowspan="4">
-                    Aikatsu Stars!
-                </td>
-                <td>
-                    <span class="OP">
-                        OP
-                    </span>
-                </td>
-                <td>
-                    Sena・Rie from AIKATSU☆STARS!
-                </td>
-                <td>
-                    Start Line!
-                </td>
-            </tr>
-            <tr>
-                <td class="emptytd">
-                </td>
-                <td>
-                    <span class="OP">
-                        OP
-                    </span>
-                </td>
-                <td rowspan="2">
-                    Sena・Rie・Miki・Kana from AIKATSU☆STARS!
-                </td>
-                <td>
-                    1,2,Sing for You!
-                </td>
-            </tr>
-            <tr>
-                <td class="emptytd">
-                </td>
-                <td>
-                    <span class="OP">
-                        OP
-                    </span>
-                </td>
-                <td class="emptytd">
-                </td>
-                <td>
-                    Star Jet!
-                </td>
-            </tr>
-            <tr>
-                <td class="emptytd">
-                </td>
-                <td>
-                    <span class="ED">
-                        ED
-                    </span>
-                </td>
-                <td>
-                    Ruka・Sena from AIKATSU☆STARS!
-                </td>
-                <td>
-                    So Beautiful Story
-                </td>
-            </tr>
-        </tbody>
-        <tbody>
-            <tr>
-                <td rowspan="3">
-                    Aikatsu Stars!: Hoshi no Tsubasa
-                </td>
-                <td>
-                    <span class="OP">
-                        OP
-                    </span>
-                </td>
-                <td rowspan="2">
-                    Sena・Rie・Miki・Kana from AIKATSU☆STARS!
-                </td>
-                <td>
-                    STARDOM!
-                </td>
-            </tr>
-            <tr>
-                <td class="emptytd">
-                </td>
-                <td>
-                    <span class="OP">
-                        OP
-                    </span>
-                </td>
-                <td class="emptytd">
-                </td>
-                <td>
-                    MUSIC of DREAM!!!
-                </td>
-            </tr>
-            <tr>
-                <td class="emptytd">
-                </td>
-                <td>
-                    <span class="ED">
-                        ED
-                    </span>
-                </td>
-                <td>
-                    Sena・Ruka from AIKATSU☆STARS!
-                </td>
-                <td>
-                    Mori no Hikari no Pirouette
-                </td>
-            </tr>
-        </tbody>
-        <tbody>
-            <tr>
-                <td>
+                <td data-column="anime">
                     Aikatsu on Parade!
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Raki・Aine・Mio from BEST FRIENDS!/Waka・Ruka・Sena
                 </td>
-                <td>
+                <td data-column="song">
                     Idol Katsudou! on Parade! ver
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
-                    Kishin Taisen Gigantic Formula
+                <td data-column="anime" rowspan="4">
+                    Aikatsu Stars!
                 </td>
-                <td>
+                <td data-column="type">
+                    <span class="OP">
+                        OP
+                    </span>
+                </td>
+                <td data-column="artist">
+                    Sena・Rie from AIKATSU☆STARS!
+                </td>
+                <td data-column="song">
+                    Start Line!
+                </td>
+            </tr>
+            <tr>
+                <td data-column="type">
+                    <span class="OP">
+                        OP
+                    </span>
+                </td>
+                <td data-column="artist" rowspan="2">
+                    Sena・Rie・Miki・Kana from AIKATSU☆STARS!
+                </td>
+                <td data-column="song">
+                    1,2,Sing for You!
+                </td>
+            </tr>
+            <tr>
+                <td data-column="type">
+                    <span class="OP">
+                        OP
+                    </span>
+                </td>
+                <td data-column="song">
+                    Star Jet!
+                </td>
+            </tr>
+            <tr>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
+                    Ruka・Sena from AIKATSU☆STARS!
+                </td>
+                <td data-column="song">
+                    So Beautiful Story
+                </td>
+            </tr>
+        </tbody>
+        <tbody>
+            <tr>
+                <td data-column="anime" rowspan="3">
+                    Aikatsu Stars!: Hoshi no Tsubasa
+                </td>
+                <td data-column="type">
+                    <span class="OP">
+                        OP
+                    </span>
+                </td>
+                <td data-column="artist" rowspan="2">
+                    Sena・Rie・Miki・Kana from AIKATSU☆STARS!
+                </td>
+                <td data-column="song">
+                    STARDOM!
+                </td>
+            </tr>
+            <tr>
+                <td data-column="type">
+                    <span class="OP">
+                        OP
+                    </span>
+                </td>
+                <td data-column="song">
+                    MUSIC of DREAM!!!
+                </td>
+            </tr>
+            <tr>
+                <td data-column="type">
+                    <span class="ED">
+                        ED
+                    </span>
+                </td>
+                <td data-column="artist">
+                    Sena・Ruka from AIKATSU☆STARS!
+                </td>
+                <td data-column="song">
+                    Mori no Hikari no Pirouette
+                </td>
+            </tr>
+        </tbody>
+        <tbody>
+            <tr>
+                <td data-column="anime">
+                    Kishin Taisen Gigantic Formula
+                </td>
+                <td data-column="type">
+                    <span class="ED">
+                        ED
+                    </span>
+                </td>
+                <td data-column="artist">
                     Sena
                 </td>
-                <td>
+                <td data-column="song">
                     TSUBASA
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td rowspan="2">
+                <td data-column="anime" rowspan="2">
                     Saikyou Kamizmode!
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td rowspan="2">
+                <td data-column="artist" rowspan="2">
                     Hideaki Kabumoto・Sena Horigoshi with DJ KAMMY to Beat-tai
                 </td>
-                <td>
+                <td data-column="song">
                     Ka! Ka! Ka! Kamizmode!
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="song">
                     Egao de BYE! ~Kamizmo Ondo~
                 </td>
             </tr>
         </tbody>
     </table>
-    <table id="table2">
+    <table class="alt-row" id="ongoing" style="display:none">
         <thead>
             <tr>
-                <td>
+                <th data-column="anime" scope="col">
                     Ongoing Anime
-                </td>
-                <td>
+                </th>
+                <th data-column="type" scope="col">
                     Type
-                </td>
-                <td>
+                </th>
+                <th data-column="artist" scope="col">
                     Artist
-                </td>
-                <td>
+                </th>
+                <th data-column="song" scope="col">
                     Song
-                </td>
+                </th>
             </tr>
         </thead>
     </table>
-    <table id="table3">
+    <table class="alt-row" id="movie">
         <thead>
             <tr>
-                <td>
+                <th data-column="anime" scope="col">
                     Movies / OVAs
-                </td>
-                <td>
+                </th>
+                <th data-column="type" scope="col">
                     Type
-                </td>
-                <td>
+                </th>
+                <th data-column="artist" scope="col">
                     Artist
-                </td>
-                <td>
+                </th>
+                <th data-column="song" scope="col">
                     Song
-                </td>
+                </th>
             </tr>
         </thead>
         <tbody>
             <tr>
-                <td rowspan="2">
+                <td data-column="anime" rowspan="2">
                     Aikatsu Stars!: Hoshiboshi no Progress
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="TM">
                         TM
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Sena・Rie・Miki・Nanase・Kana
                 </td>
-                <td>
+                <td data-column="song">
                     Five Stars
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Sena・Rie・Miki・Miho・Nanase・Kana・Ruka・Risa
                 </td>
-                <td>
+                <td data-column="song">
                     Anata e
                 </td>
             </tr>
         </tbody>
     </table>
-    <table class="normal" id="table4">
+    <table class="alt-row ep-col" id="episode">
         <thead>
             <tr>
-                <td>
+                <th data-column="anime" scope="col">
                     Single Episode Songs
-                </td>
-                <td>
+                </th>
+                <th data-column="episode" scope="col">
                     Ep
-                </td>
-                <td>
+                </th>
+                <th data-column="type" scope="col">
                     Type
-                </td>
-                <td>
+                </th>
+                <th data-column="artist" scope="col">
                     Artist
-                </td>
-                <td>
+                </th>
+                <th data-column="song" scope="col">
                     Song
-                </td>
+                </th>
             </tr>
         </thead>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Aikatsu Stars!: Hoshi no Tsubasa
                 </td>
-                <td>
+                <td data-column="episode">
                     50
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Ruka・Sena from AIKATSU☆STARS!
                 </td>
-                <td>
+                <td data-column="song">
                     Start Line!
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Install Pilot
                 </td>
-                <td>
+                <td data-column="episode">
                     1
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Yoshinobu Sena
                 </td>
-                <td>
+                <td data-column="song">
                     Kaihouku
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td rowspan="2">
+                <td data-column="anime" rowspan="2">
                     Saikyou Kamizmode!
                 </td>
-                <td>
+                <td data-column="episode">
                     13
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td rowspan="2">
+                <td data-column="artist" rowspan="2">
                     Sena Horigoshi
                 </td>
-                <td>
+                <td data-column="song">
                     I'm With You
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     21
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="song">
                     Nani mo Ka mo
                 </td>
             </tr>
         </tbody>
     </table>
-    <table class="normal" id="table5">
+    <table class="alt-row ep-col" id="insert">
         <thead>
             <tr>
-                <td>
+                <th data-column="anime" scope="col">
                     Insert Songs
-                </td>
-                <td>
+                </th>
+                <th data-column="episode" scope="col">
                     Ep
-                </td>
-                <td>
+                </th>
+                <th data-column="type" scope="col">
                     Type
-                </td>
-                <td>
+                </th>
+                <th data-column="artist" scope="col">
                     Artist
-                </td>
-                <td>
+                </th>
+                <th data-column="song" scope="col">
                     Song
-                </td>
+                </th>
             </tr>
         </thead>
         <tbody>
             <tr>
-                <td>
-                    Aikatsu Stars!
-                </td>
-                <td>
-                    43
-                </td>
-                <td>
-                    <span class="IN">
-                        IN
-                    </span>
-                </td>
-                <td>
-                    Sena from AIKATSU☆STARS!
-                </td>
-                <td>
-                    Star Jet!
-                </td>
-            </tr>
-        </tbody>
-        <tbody>
-            <tr>
-                <td rowspan="3">
-                    Aikatsu Stars!: Hoshi no Tsubasa
-                </td>
-                <td>
-                    10
-                </td>
-                <td>
-                    <span class="IN">
-                        IN
-                    </span>
-                </td>
-                <td>
-                    Sena・Miki from AIKATSU☆STARS!
-                </td>
-                <td>
-                    Happy☆Punch
-                </td>
-            </tr>
-            <tr>
-                <td class="emptytd">
-                </td>
-                <td>
-                    23
-                </td>
-                <td>
-                    <span class="IN">
-                        IN
-                    </span>
-                </td>
-                <td>
-                    Sena from AIKATSU☆STARS!
-                </td>
-                <td rowspan="2">
-                    Message of a Rainbow
-                </td>
-            </tr>
-            <tr>
-                <td class="emptytd">
-                </td>
-                <td>
-                    29
-                </td>
-                <td>
-                    <span class="IN">
-                        IN
-                    </span>
-                </td>
-                <td>
-                    Sena・Nanase from AIKATSU☆STARS!
-                </td>
-                <td class="emptytd">
-                </td>
-            </tr>
-        </tbody>
-        <tbody>
-            <tr>
-                <td rowspan="5">
+                <td data-column="anime" rowspan="5">
                     Aikatsu on Parade!
                 </td>
-                <td>
+                <td data-column="episode">
                     2
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Mio from BEST FRIENDS!/Sena
                 </td>
-                <td>
+                <td data-column="song">
                     STARDOM!
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     11
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Ruka・Sena
                 </td>
-                <td>
+                <td data-column="song">
                     Future jewel
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     12
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Sunao/Sena・Rie・Miki・Kana・Nanase/Aine・Mio・Maika・Ema from BEST FRIENDS!
                 </td>
-                <td>
+                <td data-column="song">
                     We wish you a merry Christmas
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     15
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Aine・Mio from BEST FRIENDS!/Sena
                 </td>
-                <td>
+                <td data-column="song">
                     Seigi no Kimochi
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     25
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Raki・Aine・Mio from BEST FRIENDS!/Waka・Ruka・Sena
                 </td>
-                <td>
+                <td data-column="song">
                     SHINING LINE*
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
-                    Saikyou Kamizmode!
+                <td data-column="anime">
+                    Aikatsu Stars!
                 </td>
-                <td>
-                    17, 20
+                <td data-column="episode">
+                    43
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
+                    Sena from AIKATSU☆STARS!
+                </td>
+                <td data-column="song">
+                    Star Jet!
+                </td>
+            </tr>
+        </tbody>
+        <tbody>
+            <tr>
+                <td data-column="anime" rowspan="3">
+                    Aikatsu Stars!: Hoshi no Tsubasa
+                </td>
+                <td data-column="episode">
+                    10
+                </td>
+                <td data-column="type">
+                    <span class="IN">
+                        IN
+                    </span>
+                </td>
+                <td data-column="artist">
+                    Sena・Miki from AIKATSU☆STARS!
+                </td>
+                <td data-column="song">
+                    Happy☆Punch
+                </td>
+            </tr>
+            <tr>
+                <td data-column="episode">
+                    23
+                </td>
+                <td data-column="type">
+                    <span class="IN">
+                        IN
+                    </span>
+                </td>
+                <td data-column="artist">
+                    Sena from AIKATSU☆STARS!
+                </td>
+                <td data-column="song" rowspan="2">
+                    Message of a Rainbow
+                </td>
+            </tr>
+            <tr>
+                <td data-column="episode">
+                    29
+                </td>
+                <td data-column="type">
+                    <span class="IN">
+                        IN
+                    </span>
+                </td>
+                <td data-column="artist">
+                    Sena・Nanase from AIKATSU☆STARS!
+                </td>
+            </tr>
+        </tbody>
+        <tbody>
+            <tr>
+                <td data-column="anime">
+                    Saikyou Kamizmode!
+                </td>
+                <td data-column="episode">
+                    17, 20
+                </td>
+                <td data-column="type">
+                    <span class="IN">
+                        IN
+                    </span>
+                </td>
+                <td data-column="artist">
                     Sena Horigoshi
                 </td>
-                <td>
+                <td data-column="song">
                     Yami wo Kowashite
                 </td>
             </tr>
@@ -621,6 +588,6 @@ entry-title: >
 </div>
 <noscript>
     <style>
-        #tableContainer { display: block !important; }
+        #tableContainer { display: block; }
     </style>
 </noscript>

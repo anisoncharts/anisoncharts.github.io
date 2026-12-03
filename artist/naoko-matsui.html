@@ -6,364 +6,363 @@ layout: default
 entry-title: >
   Naoko Matsui
 ---
-<div id="tableContainer" style="display:none">
-    <table id="table1">
+<head>
+    <style>
+        #tableContainer { display: none; }
+    </style>
+</head>
+<div id="tableContainer">
+    <table class="alt-row" id="anime">
         <thead>
             <tr>
-                <td>
+                <th data-column="anime" scope="col">
                     Anime
-                </td>
-                <td>
+                </th>
+                <th data-column="type" scope="col">
                     Type
-                </td>
-                <td>
+                </th>
+                <th data-column="artist" scope="col">
                     Artist
-                </td>
-                <td>
+                </th>
+                <th data-column="song" scope="col">
                     Song
-                </td>
+                </th>
             </tr>
         </thead>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Kyouryuu Shoujo Gauko
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Naoko Matsui
                 </td>
-                <td>
+                <td data-column="song">
                     Watashi wa Gauko
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     NG Knight Ramune &amp; 40
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Naoko Matsui, Sakiko Tamagawa, Chisa Yokoyama
                 </td>
-                <td>
+                <td data-column="song">
                     Shiawase ni Naruden na
                 </td>
             </tr>
         </tbody>
     </table>
-    <table id="table2">
+    <table class="alt-row" id="ongoing" style="display:none">
         <thead>
             <tr>
-                <td>
+                <th data-column="anime" scope="col">
                     Ongoing Anime
-                </td>
-                <td>
+                </th>
+                <th data-column="type" scope="col">
                     Type
-                </td>
-                <td>
+                </th>
+                <th data-column="artist" scope="col">
                     Artist
-                </td>
-                <td>
+                </th>
+                <th data-column="song" scope="col">
                     Song
-                </td>
+                </th>
             </tr>
         </thead>
     </table>
-    <table id="table3">
+    <table class="alt-row" id="movie">
         <thead>
             <tr>
-                <td>
+                <th data-column="anime" scope="col">
                     Movies / OVAs
-                </td>
-                <td>
+                </th>
+                <th data-column="type" scope="col">
                     Type
-                </td>
-                <td>
+                </th>
+                <th data-column="artist" scope="col">
                     Artist
-                </td>
-                <td>
+                </th>
+                <th data-column="song" scope="col">
                     Song
-                </td>
+                </th>
             </tr>
         </thead>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Kidou Senshi SD Gundam Mk-V (EP 1)
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Naoko Matsui
                 </td>
-                <td>
+                <td data-column="song">
                     LOVE TACT
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td rowspan="2">
+                <td data-column="anime" rowspan="2">
                     Kidou Shinsengumi Moeyo Ken
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td rowspan="2">
+                <td data-column="artist" rowspan="2">
                     Haruna Ikezawa, Ai Orikasa, Naoko Matsui
                 </td>
-                <td>
+                <td data-column="song">
                     Moeyo Ken
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="song">
                     Seishun no Matsuri
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Mainichi ga Nichiyoubi (EP 5)
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td rowspan="2">
+                <td data-column="artist">
                     Naoko Matsui
                 </td>
-                <td>
+                <td data-column="song">
                     Mada Ienai Kotoba
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Mamono Hunter Youko (EP 4)
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Naoko Matsui
                 </td>
-                <td>
+                <td data-column="song">
                     Kirisame ni Dakarete
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
-                    NG Knight Ramune &amp; 40 DX: Wakuwaku Jikuu - Honoo no Daisousasen
-                </td>
-                <td>
-                    <span class="OP">
-                        OP
-                    </span>
-                </td>
-                <td>
-                    Chisa Yokoyama・Kazuki Yao・Naoko Matsui・Sakiko Tamagawa・Takeshi Kusao
-                </td>
-                <td>
-                    Tobidase! Seishun
-                </td>
-            </tr>
-        </tbody>
-        <tbody>
-            <tr>
-                <td>
-                    NG Knight Ramune &amp; 40 DX: Wakuwaku Jikuu - Honoo no Daisousasen (EP 3)
-                </td>
-                <td>
-                    <span class="ED">
-                        ED
-                    </span>
-                </td>
-                <td>
-                    Chisa Yokoyama・Sakiko Tamagawa・Naoko Matsui
-                </td>
-                <td>
-                    Triple Romance
-                </td>
-            </tr>
-        </tbody>
-        <tbody>
-            <tr>
-                <td rowspan="2">
-                    NG Knight Ramune &amp; 40 EX: Biku Biku Triangle Ai no Arashi Daisakusen
-                </td>
-                <td>
-                    <span class="OP">
-                        OP
-                    </span>
-                </td>
-                <td>
-                    Takeshi Kusao feat. Chisa Yokoyama, Sakiko Tamagawa, Naoko Matsui
-                </td>
-                <td>
-                    Ikuze! Power Trip
-                </td>
-            </tr>
-            <tr>
-                <td class="emptytd">
-                </td>
-                <td>
-                    <span class="ED">
-                        ED
-                    </span>
-                </td>
-                <td>
-                    Chisa Yokoyama・Sakiko Tamagawa・Naoko Matsui
-                </td>
-                <td>
-                    Yonshu no Jingi
-                </td>
-            </tr>
-        </tbody>
-        <tbody>
-            <tr>
-                <td>
+                <td data-column="anime">
                     New Dream Hunter Rem: Setsuriku no Mudenmekyu
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td rowspan="2">
+                <td data-column="artist">
                     Naoko Matsui
                 </td>
-                <td>
+                <td data-column="song">
                     Yasashiki Montmartre
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     New Dream Hunter Rem: Yume no Kishi-tachi
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Naoko Matsui
                 </td>
-                <td>
+                <td data-column="song">
                     Yume no Ikidomari
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
-                    Onna Senshi Efe &amp; Jira: Gude no Monshou
+                <td data-column="anime">
+                    NG Knight Ramune &amp; 40 DX: Wakuwaku Jikuu - Honoo no Daisousasen
                 </td>
-                <td>
+                <td data-column="type">
+                    <span class="OP">
+                        OP
+                    </span>
+                </td>
+                <td data-column="artist">
+                    Chisa Yokoyama・Kazuki Yao・Naoko Matsui・Sakiko Tamagawa・Takeshi Kusao
+                </td>
+                <td data-column="song">
+                    Tobidase! Seishun
+                </td>
+            </tr>
+        </tbody>
+        <tbody>
+            <tr>
+                <td data-column="anime">
+                    NG Knight Ramune &amp; 40 DX: Wakuwaku Jikuu - Honoo no Daisousasen (EP 3)
+                </td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
+                    Chisa Yokoyama・Sakiko Tamagawa・Naoko Matsui
+                </td>
+                <td data-column="song">
+                    Triple Romance
+                </td>
+            </tr>
+        </tbody>
+        <tbody>
+            <tr>
+                <td data-column="anime" rowspan="2">
+                    NG Knight Ramune &amp; 40 EX: Biku Biku Triangle Ai no Arashi Daisakusen
+                </td>
+                <td data-column="type">
+                    <span class="OP">
+                        OP
+                    </span>
+                </td>
+                <td data-column="artist">
+                    Takeshi Kusao feat. Chisa Yokoyama, Sakiko Tamagawa, Naoko Matsui
+                </td>
+                <td data-column="song">
+                    Ikuze! Power Trip
+                </td>
+            </tr>
+            <tr>
+                <td data-column="type">
+                    <span class="ED">
+                        ED
+                    </span>
+                </td>
+                <td data-column="artist">
+                    Chisa Yokoyama・Sakiko Tamagawa・Naoko Matsui
+                </td>
+                <td data-column="song">
+                    Yonshu no Jingi
+                </td>
+            </tr>
+        </tbody>
+        <tbody>
+            <tr>
+                <td data-column="anime">
+                    Onna Senshi Efe &amp; Jira: Gude no Monshou
+                </td>
+                <td data-column="type">
+                    <span class="ED">
+                        ED
+                    </span>
+                </td>
+                <td data-column="artist">
                     Naoko Matsui &amp; Kazue Ikura
                 </td>
-                <td>
+                <td data-column="song">
                     Start Up (Tobitatsu Hi)
                 </td>
             </tr>
         </tbody>
     </table>
-    <table class="normal" id="table4">
+    <table class="alt-row ep-col" id="episode" style="display:none">
         <thead>
             <tr>
-                <td>
+                <th data-column="anime" scope="col">
                     Single Episode Songs
-                </td>
-                <td>
+                </th>
+                <th data-column="episode" scope="col">
                     Ep
-                </td>
-                <td>
+                </th>
+                <th data-column="type" scope="col">
                     Type
-                </td>
-                <td>
+                </th>
+                <th data-column="artist" scope="col">
                     Artist
-                </td>
-                <td>
+                </th>
+                <th data-column="song" scope="col">
                     Song
-                </td>
+                </th>
             </tr>
         </thead>
     </table>
-    <table class="normal" id="table5">
+    <table class="alt-row ep-col" id="insert">
         <thead>
             <tr>
-                <td>
+                <th data-column="anime" scope="col">
                     Insert Songs
-                </td>
-                <td>
+                </th>
+                <th data-column="episode" scope="col">
                     Ep
-                </td>
-                <td>
+                </th>
+                <th data-column="type" scope="col">
                     Type
-                </td>
-                <td>
+                </th>
+                <th data-column="artist" scope="col">
                     Artist
-                </td>
-                <td>
+                </th>
+                <th data-column="song" scope="col">
                     Song
-                </td>
+                </th>
             </tr>
         </thead>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Kyouryuu Shoujo Gauko 2nd Season
                 </td>
-                <td>
+                <td data-column="episode">
                     10
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Naoko Matsui &amp; Kazue Ikura
                 </td>
-                <td>
+                <td data-column="song">
                     Ato 5-fun dake Nemurasete
                 </td>
             </tr>
@@ -393,6 +392,6 @@ entry-title: >
 </div>
 <noscript>
     <style>
-        #tableContainer { display: block !important; }
+        #tableContainer { display: block; }
     </style>
 </noscript>

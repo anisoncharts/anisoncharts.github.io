@@ -54,6 +54,11 @@ table#dataTable tbody tr > * {
     box-shadow: none;
 }
 
+table#dataTable tbody td {
+    font-weight: bold;
+    padding: 3px 5px !important;
+}
+
 table#dataTable tbody tr.odd { 
     background-color: #f1f1f1; 
 }
@@ -69,4 +74,40 @@ table#dataTable tbody tr:hover {
 /* Pagination */
 div.dataTables_wrapper div.dataTables_paginate .paginate_button {
     padding: 0.4em 0.8em;
+}
+
+div.dataTables_filter input:focus-visible {
+    outline: 1px solid #00468a;
+    outline-offset: 0;
+}
+
+/* Dark Reader default colors */
+.dark-mode div.dataTables_filter input {
+    border-color: #42484b;
+}
+
+.dark-mode div.dataTables_filter input:focus-visible {
+    outline-color: #006cd6;
+}
+
+.dark-mode table#dataTable thead tr th {
+    color: #e8e6e3;
+    background-color: #002d58;
+}
+
+.dark-mode table#dataTable tbody tr.odd {
+    background-color: #202324;
+}
+
+.dark-mode table#dataTable tbody tr.even {
+    background-color: #1b1d1e;
+}
+
+.dark-mode table#dataTable tbody tr:hover {
+    background-color: #242728;
+}
+
+.dark-mode div.alphabet span.active,
+.dark-mode div.alphabet span.active:hover {
+    border-color: rgba(140, 130, 115, 0.3);
 }

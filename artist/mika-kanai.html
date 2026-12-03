@@ -6,705 +6,696 @@ layout: default
 entry-title: >
   Mika Kanai
 ---
-<div id="tableContainer" style="display:none">
-    <table id="table1">
+<head>
+    <style>
+        #tableContainer { display: none; }
+    </style>
+</head>
+<div id="tableContainer">
+    <table class="alt-row" id="anime">
         <thead>
             <tr>
-                <td>
+                <th data-column="anime" scope="col">
                     Anime
-                </td>
-                <td>
+                </th>
+                <th data-column="type" scope="col">
                     Type
-                </td>
-                <td>
+                </th>
+                <th data-column="artist" scope="col">
                     Artist
-                </td>
-                <td>
+                </th>
+                <th data-column="song" scope="col">
                     Song
-                </td>
+                </th>
             </tr>
         </thead>
         <tbody>
             <tr>
-                <td rowspan="2">
+                <td data-column="anime" rowspan="2">
                     Idol Tenshi Youkoso Youko
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td rowspan="2">
+                <td data-column="artist" rowspan="2">
                     Mika Kanai
                 </td>
-                <td>
+                <td data-column="song">
                     Haru no Passage
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="song">
                     Hitori ni Sasenai
                 </td>
             </tr>
         </tbody>
     </table>
-    <table id="table2">
+    <table class="alt-row" id="ongoing" style="display:none">
         <thead>
             <tr>
-                <td>
+                <th data-column="anime" scope="col">
                     Ongoing Anime
-                </td>
-                <td>
+                </th>
+                <th data-column="type" scope="col">
                     Type
-                </td>
-                <td>
+                </th>
+                <th data-column="artist" scope="col">
                     Artist
-                </td>
-                <td>
+                </th>
+                <th data-column="song" scope="col">
                     Song
-                </td>
+                </th>
             </tr>
         </thead>
     </table>
-    <table id="table3">
+    <table class="alt-row" id="movie">
         <thead>
             <tr>
-                <td>
+                <th data-column="anime" scope="col">
                     Movies / OVAs
-                </td>
-                <td>
+                </th>
+                <th data-column="type" scope="col">
                     Type
-                </td>
-                <td>
+                </th>
+                <th data-column="artist" scope="col">
                     Artist
-                </td>
-                <td>
+                </th>
+                <th data-column="song" scope="col">
                     Song
-                </td>
+                </th>
             </tr>
         </thead>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Detatoko Princess
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Yuko Miyamura・Mika Kanai
                 </td>
-                <td>
+                <td data-column="song">
                     Tenshi no Oheso
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
-                    GUNbare! Game Tengoku: The Game Paradise 2
-                </td>
-                <td>
-                    <span class="OP">
-                        OP
-                    </span>
-                </td>
-                <td>
-                    Kumiko Nishihara, Mika Kanai, Miki Takahashi, Satomi Koorogi
-                </td>
-                <td>
-                    to Your Dream
-                </td>
-            </tr>
-        </tbody>
-        <tbody>
-            <tr>
-                <td>
+                <td data-column="anime">
                     Game Tengoku: The Game Paradise!
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Mika Kanai
                 </td>
-                <td>
+                <td data-column="song">
                     Tenshi no Hane de
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
+                    GUNbare! Game Tengoku: The Game Paradise 2
+                </td>
+                <td data-column="type">
+                    <span class="OP">
+                        OP
+                    </span>
+                </td>
+                <td data-column="artist">
+                    Kumiko Nishihara, Mika Kanai, Miki Takahashi, Satomi Koorogi
+                </td>
+                <td data-column="song">
+                    to Your Dream
+                </td>
+            </tr>
+        </tbody>
+        <tbody>
+            <tr>
+                <td data-column="anime">
                     Higurashi no Naku Koro ni Kai: Fan Disc File 3
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Soichiro Hoshi, Mai Nakahara, Satsuki Yukino, Mika Kanai, Yukari Tamura, Yui Horie, Yuu Kobayashi
                 </td>
-                <td>
+                <td data-column="song">
                     With "You" -Kizuna-
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Higurashi no Naku Koro ni Kira
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Yukari Tamura・Mika Kanai・Yui Horie
                 </td>
-                <td>
+                <td data-column="song">
                     Happy! Lucky! Dochy!
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td rowspan="2">
+                <td data-column="anime" rowspan="2">
                     Higurashi no Naku Koro ni Kira (EP 2)
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Yukari Tamura・Mika Kanai
                 </td>
-                <td>
+                <td data-column="song">
                     Tenshin Ranman☆Miracle Change
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Yukari Tamura・Mika Kanai・Yui Horie
                 </td>
-                <td>
+                <td data-column="song">
                     100% Magical Star☆
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Houma Hunter Lime
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td rowspan="3">
+                <td data-column="artist">
                     Mika Kanai
                 </td>
-                <td>
+                <td data-column="song">
                     Heart no Proportion
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Idol Fight Suchie-Pai 2
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td rowspan="2">
+                <td data-column="artist">
                     Mika Kanai
                 </td>
-                <td>
+                <td data-column="song">
                     It's a World Birthday!
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Idol Project (EP 2)
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Mika Kanai
                 </td>
-                <td>
+                <td data-column="song">
                     Venus Tanjou!
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Licca-chan to Yamaneko Hoshi no Tabi
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Mika Kanai, Yuuko Mizutani, Nobuo Tobita, Hiro Yuuki
                 </td>
-                <td>
+                <td data-column="song">
                     Hoshi no Sekai
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Makeruna! Makendou
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td rowspan="2">
+                <td data-column="artist">
                     Mika Kanai
                 </td>
-                <td>
+                <td data-column="song">
                     Kokoro ni Anata ga Iru kara
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Ninpou Midare Karakuri
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Mika Kanai
                 </td>
-                <td>
+                <td data-column="song">
                     Midare Karakuri
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Private Eye Dol
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Mariko Onodera &amp; Mika Kanai
                 </td>
-                <td>
+                <td data-column="song">
                     Koi wo Shiyou yo
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Sakura Taisen: Le Nouveau Paris (EP 2)
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Noriko Hidaka, Sachiko Kojima, Mika Kanai
                 </td>
-                <td>
+                <td data-column="song">
                     Yoru no Kisetsu
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Sore Ike! Anpanman: Anpanman to Happy Otanjoubi
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Mika Kanai
                 </td>
-                <td>
+                <td data-column="song">
                     Panna no Punch
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Sore Ike! Anpanman: Gomira no Hoshi
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Noriko Sakai, Mika Kanai, Miki Nagasawa, Sumi Shimamoto, Michiyo Yanagisawa, Rei Sakuma, Kouichi Yamadera, Hiroshi Masuoka, Keiko Toda
                 </td>
-                <td>
+                <td data-column="song">
                     Tamashii no Uta
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td rowspan="2">
+                <td data-column="anime" rowspan="2">
                     Sore Ike! Anpanman: Rhythm de Teasobi - Anpanman to Fushigi na Parasol
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Keiko Toda, Sumi Shimamoto, Michiyo Yanagisawa, Mika Kanai, Miki Nagasawa, Dreaming
                 </td>
-                <td>
+                <td data-column="song">
                     Musunde Hiraite
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Keiko Toda, Sumi Shimamoto, Michiyo Yanagisawa, Miho Miyagawa, Tsunehisa Fujii, Mika Kanai, Miki Nagasawa, Kouichi Yamadera, Dreaming
                 </td>
-                <td>
+                <td data-column="song">
                     Do Re Mi Fa Anpanman
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Sore Ike! Anpanman: Roll to Laura - Ukigumojou no Himitsu
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Hitomi Kuroki, Mika Kanai, Hiroshi Masuoka, Keiko Toda, Kouichi Yamadera, Rei Sakuma
                 </td>
-                <td>
+                <td data-column="song">
                     Maware Haguruma ~Roll to Laura~
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Sore Ike! Anpanman: Tanoshiku Teasobi - Mama ni Natta Kokin-chan!?
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Mika Kanai, Miki Nagasawa, Kouichi Yamadera, Chika Sakamoto, Eriko Hara, Hiromi Nakamura, Roko Takizawa
                 </td>
-                <td>
+                <td data-column="song">
                     Itomaki no Uta
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Sore Ike! Anpanman: Yumeneko no Kuni no Nyanii
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Mika Kanai
                 </td>
-                <td>
+                <td data-column="song">
                     Yumeneko no Komoriuta
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td rowspan="2">
+                <td data-column="anime" rowspan="2">
                     Tanjou: Debut
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td rowspan="2">
+                <td data-column="artist" rowspan="2">
                     Miina Tominaga, Hiroko Kasahara, Mika Kanai
                 </td>
-                <td>
+                <td data-column="song">
                     Watashi wo Jiman ni Omotte
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="song">
                     Sayonara ni Furenai
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Tanjou: Debut (EP 1)
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Mika Kanai
                 </td>
-                <td>
+                <td data-column="song">
                     Koi no Chikara
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Uchi no 3 Shimai Movie
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="OP">
                         OP
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Ikue Ootani, Taeko Kawata, Mika Kanai
                 </td>
-                <td>
+                <td data-column="song">
                     Tattoun♪Time
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Yunyun☆Paradise
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td rowspan="2">
+                <td data-column="artist">
                     Mika Kanai
                 </td>
-                <td>
+                <td data-column="song">
                     Yunyun☆Paradise
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Yuuwaku Count Down (EP 2)
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Mika Kanai
                 </td>
-                <td>
+                <td data-column="song">
                     Kaze ni Matte...
                 </td>
             </tr>
         </tbody>
     </table>
-    <table class="normal" id="table4">
+    <table class="alt-row ep-col" id="episode">
         <thead>
             <tr>
-                <td>
+                <th data-column="anime" scope="col">
                     Single Episode Songs
-                </td>
-                <td>
+                </th>
+                <th data-column="episode" scope="col">
                     Ep
-                </td>
-                <td>
+                </th>
+                <th data-column="type" scope="col">
                     Type
-                </td>
-                <td>
+                </th>
+                <th data-column="artist" scope="col">
                     Artist
-                </td>
-                <td>
+                </th>
+                <th data-column="song" scope="col">
                     Song
-                </td>
+                </th>
             </tr>
         </thead>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Idol Tenshi Youkoso Youko
                 </td>
-                <td>
+                <td data-column="episode">
                     43
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="ED">
                         ED
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Mika Kanai
                 </td>
-                <td>
+                <td data-column="song">
                     Hi no Ataru Station
                 </td>
             </tr>
         </tbody>
     </table>
-    <table class="normal" id="table5">
+    <table class="alt-row ep-col" id="insert">
         <thead>
             <tr>
-                <td>
+                <th data-column="anime" scope="col">
                     Insert Songs
-                </td>
-                <td>
+                </th>
+                <th data-column="episode" scope="col">
                     Ep
-                </td>
-                <td>
+                </th>
+                <th data-column="type" scope="col">
                     Type
-                </td>
-                <td>
+                </th>
+                <th data-column="artist" scope="col">
                     Artist
-                </td>
-                <td>
+                </th>
+                <th data-column="song" scope="col">
                     Song
-                </td>
+                </th>
             </tr>
         </thead>
         <tbody>
             <tr>
-                <td>
+                <td data-column="anime">
                     Higurashi no Naku Koro ni Gou
                 </td>
-                <td>
+                <td data-column="episode">
                     19
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Yukari Tamura・Mika Kanai
                 </td>
-                <td>
+                <td data-column="song">
                     Orange-iro no Kaze
                 </td>
             </tr>
         </tbody>
         <tbody>
             <tr>
-                <td rowspan="2">
+                <td data-column="anime" rowspan="2">
                     Kirakira☆Precure A La Mode
                 </td>
-                <td>
+                <td data-column="episode">
                     38
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Mika Kanai
                 </td>
-                <td>
+                <td data-column="song">
                     Susume! Sweets Way
                 </td>
             </tr>
             <tr>
-                <td class="emptytd">
-                </td>
-                <td>
+                <td data-column="episode">
                     38
                 </td>
-                <td>
+                <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td>
+                <td data-column="artist">
                     Karen Miyama &amp; Mika Kanai
                 </td>
-                <td>
+                <td data-column="song">
                     Hara Peko☆Heppy Deco♡Donuts
                 </td>
             </tr>
@@ -754,6 +745,6 @@ entry-title: >
 </div>
 <noscript>
     <style>
-        #tableContainer { display: block !important; }
+        #tableContainer { display: block; }
     </style>
 </noscript>
