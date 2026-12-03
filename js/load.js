@@ -271,6 +271,14 @@
         optionsToggle.addEventListener("click", function () {
             setOptionsOpen(options.hidden);
         });
+        options.addEventListener("change", function (event) {
+            if (event.target.matches('input[type="checkbox"]')) {
+                var search = currentSearch();
+                if (search.query) {
+                    reloadData(search);
+                }
+            }
+        });
         function closeOptionsOutside(event) {
             if (!optionsContainer.contains(event.target)) {
                 setOptionsOpen(false);

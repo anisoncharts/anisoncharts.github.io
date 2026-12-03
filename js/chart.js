@@ -626,6 +626,7 @@ if (typeof module !== "undefined" && module.exports) {
 var dict = {'newAnime': 'anime', 'ongoingAnime': 'ongoing', 'movieSongs': 'movie', 'specialSongs': 'episode', 'insertSongs': 'insert'}
 var revDict = {'anime': 'newAnime', 'ongoing': 'ongoingAnime', 'movie': 'movieSongs', 'episode': 'specialSongs', 'insert': 'insertSongs'}
 var tableSortStates;
+var tablesUsingDefaultSortFallback = new Set();
 var filterSettings;
 var pageFilterData = {};
 var pageHasSeasonMetadata = false;
@@ -674,11 +675,7 @@ function initializeChart(data) {
         getComputedStyle(document.documentElement).getPropertyValue("--content-max-width-base")
     );
     filterSettings = ChartFilters.loadSettings(storage, tableWidthBase);
-    tableSortStates = TableSort.createStates(TableSort.getPageDefaultSort(
-        filterSettings.defaultSort,
-        isColumnAvailable("year"),
-        isColumnAvailable("season")
-    ));
+    resetDefaultSortStates();
     selectedColumns = filterSettings.columns;
     syncCombinedColumnSelections(false);
     pageExactMatch = filterSettings.exactMatch;
@@ -732,6 +729,19 @@ function setChartData(data, unavailableColumns, seasonData, siteSearch) {
                 isColumnAvailable("year"),
                 isColumnAvailable("season")
             );
+            if (!isColumnAvailable(filterSettings.defaultSort.column)) {
+                tablesUsingDefaultSortFallback.add(tableName);
+            } else {
+                tablesUsingDefaultSortFallback.delete(tableName);
+            }
+        } else if (tablesUsingDefaultSortFallback.has(tableName) &&
+            isColumnAvailable(filterSettings.defaultSort.column)) {
+            tableSortStates[tableName] = TableSort.getPageDefaultSort(
+                filterSettings.defaultSort,
+                isColumnAvailable("year"),
+                isColumnAvailable("season")
+            );
+            tablesUsingDefaultSortFallback.delete(tableName);
         }
     });
     initializeSectionFilters(data);
@@ -766,6 +776,7 @@ $(document).on(
         var tableName = $(this).closest("table").attr("id");
         var column = $(this).attr("data-sort-column");
         TableSort.updateState(tableSortStates, tableName, column);
+        tablesUsingDefaultSortFallback.delete(tableName);
         scheduleFilterRender(this);
     }
 );
@@ -964,13 +975,20 @@ $(document).on("change", "#defaultSortColumn, #defaultSortDirection", function (
     };
     saveSetting("defaultSortColumn", filterSettings.defaultSort.column);
     saveSetting("defaultSortDirection", filterSettings.defaultSort.direction);
+    resetDefaultSortStates();
+    scheduleFilterRender();
+});
+
+function resetDefaultSortStates() {
     tableSortStates = TableSort.createStates(TableSort.getPageDefaultSort(
         filterSettings.defaultSort,
         isColumnAvailable("year"),
         isColumnAvailable("season")
     ));
-    scheduleFilterRender();
-});
+    tablesUsingDefaultSortFallback = new Set(
+        isColumnAvailable(filterSettings.defaultSort.column) ? [] : Object.keys(tableSortStates)
+    );
+}
 
 $(document).on("input", "#maxTableWidth", function () {
     var tableWidthPercent = Number($(this).val());
