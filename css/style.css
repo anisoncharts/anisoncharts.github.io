@@ -108,6 +108,7 @@ body {
 	grid-area: source;
 	width: var(--quick-source-width, max-content);
 	max-width: 100%;
+	margin-left: calc(-1 * clamp(0px, calc(37.5px - 3.75vw), 5px));
 }
 
 .quick-chart-title.controls-stacked .quick-search-panel {
@@ -146,7 +147,7 @@ body {
 .quick-search-panel {
 	flex: 1 1 auto;
 	min-width: var(--quick-search-min-width, 0);
-	max-width: 26ch;
+	max-width: 24ch;
 }
 
 .quick-data-selects {
@@ -181,10 +182,15 @@ body {
 	font-size: 17px;
 }
 
-.quick-data-selects option {
+.quick-data-selects option,
+#searchField option {
 	color: #000;
 	font-size: 14px;
+	background: #fff;
+	padding: 2px 6px;
 }
+
+
 
 .quick-chart-title.showing-search-results .quick-data-selects select {
 	color: #737373;
@@ -227,7 +233,11 @@ body {
 	right: 1px;
 }
 
-#siteSearchOptionsToggle,
+.quick-search-options-container {
+	width: 33px;
+	height: 32px;
+}
+
 .quick-loading-slot {
 	display: flex;
 	align-items: center;
@@ -237,12 +247,29 @@ body {
 	color: #000;
 }
 
-#siteSearchOptionsToggle {
+.quick-search-field-display {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	border-radius: 0 4px 4px 0;
+	color: #000;
+	font-size: 16px;
+	pointer-events: none;
+}
+
+#searchField {
+	position: absolute;
+	top: 0;
+	right: 0;
+	width: 64px;
+	height: 100%;
 	padding: 0;
 	border: 0;
-	border-radius: 0 4px 4px 0;
-	background: transparent;
-	font-size: 16px;
+	opacity: 0;
+	appearance: none;
+	clip-path: inset(0 0 0 calc(100% - 33px));
 	cursor: pointer;
 }
 
@@ -255,33 +282,31 @@ body {
 	display: none;
 }
 
-.quick-search-row:has(#siteSearchLoading:not([hidden])) #siteSearchOptionsToggle i {
+.quick-search-row:has(#siteSearchLoading:not([hidden])) .quick-search-options-container {
 	visibility: hidden;
 }
 
-#siteSearchOptionsToggle:hover,
-#siteSearchOptionsToggle[aria-expanded="true"] {
+.quick-search-options-container:hover .quick-search-field-display {
 	background: #e0e1e2;
 }
 
-.quick-search-row:has(#searchBox:placeholder-shown) #siteSearchOptionsToggle:not(:hover):not([aria-expanded="true"]) {
+.quick-search-row:has(#searchBox:placeholder-shown) .quick-search-options-container:not(:hover) .quick-search-field-display {
 	background: #fff;
+}
+
+.quick-search-options-container:has(#searchField:focus-visible) .quick-search-field-display {
+	outline: 1px solid #00468a;
+	outline-offset: 0;
+}
+
+#searchField:focus-visible {
+	outline: 1px solid #00468a;
+	outline-offset: 0;
 }
 
 .quick-data-controls input[type="checkbox"]:focus-visible {
 	outline: 2px solid #006cb8;
 	outline-offset: 2px;
-}
-
-.quick-search-options {
-	position: absolute;
-	top: calc(100% + 6px);
-	right: 0;
-	z-index: 4;
-}
-
-.quick-search-options[hidden] {
-	display: none;
 }
 
 #siteSearchStatus,
@@ -538,7 +563,7 @@ td.simple-song-artist {
 .chart-popover[hidden],
 .chart-popover label[hidden],
 #defaultExactMatchControl[hidden],
-#filterExactMatchControl[hidden],
+#matchFilters[hidden],
 #typeFilters[hidden],
 #columnSettings[hidden],
 #combineColumnSettings[hidden],
@@ -548,8 +573,7 @@ td.simple-song-artist {
 	display: none;
 }
 
-.chart-popover,
-.quick-search-options {
+.chart-popover {
 	box-sizing: border-box;
 	width: 360px;
 	min-width: 300px;
@@ -579,8 +603,7 @@ td.simple-song-artist {
 	left: var(--pinned-left);
 }
 
-.chart-popover fieldset,
-.quick-search-options fieldset {
+.chart-popover fieldset {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 8px 14px;
@@ -606,11 +629,11 @@ td.simple-song-artist {
 	padding: 0 10px;
 	border: 1px solid #aebfcd;
 	border-radius: 5px;
+	background: #fff;
 }
 
 .quick-data-selects select:focus-visible,
 #searchBox:focus-visible,
-#siteSearchOptionsToggle:focus-visible,
 .chart-control-toggle:focus-visible,
 .chart-popover select:focus-visible,
 #tableSearch:focus-visible {
@@ -647,40 +670,20 @@ td.simple-song-artist {
 	max-width: 100%;
 }
 
-.chart-popover fieldset:last-child,
-.quick-search-options fieldset:last-child {
+.chart-popover fieldset:last-child {
 	margin-bottom: 0;
 }
 
-.chart-popover legend,
-.quick-search-options legend {
+.chart-popover legend {
 	font-weight: bold;
 	padding: 0 4px;
 }
 
-.chart-popover label,
-.quick-search-options label {
+.chart-popover label {
 	display: inline-flex;
 	align-items: center;
 	gap: 4px;
 	margin: 2px 6px 2px 0;
-}
-
-.quick-search-options {
-	width: max-content;
-	min-width: 150px;
-	font-size: 13px;
-}
-
-.quick-search-options fieldset {
-	flex-direction: column;
-	align-items: flex-start;
-	gap: 4px;
-}
-
-.quick-search-options label {
-	margin: 0;
-	white-space: nowrap;
 }
 
 .chart-popover input[type="range"] {
@@ -949,14 +952,20 @@ html.dark-mode a:link {
 
 .dark-mode .title h1,
 .dark-mode .quick-data-panel,
-.dark-mode .quick-data-selects option,
-.dark-mode #siteSearchOptionsToggle,
+.dark-mode .quick-search-field-display,
 .dark-mode .quick-loading-slot {
 	color: #e8e6e3;
 }
 
+.dark-mode .quick-data-selects option,
+.dark-mode #searchField option {
+	background: #181a1b;
+	color: #e8e6e3;
+}
+
 .dark-mode .quick-data-selects select,
-.dark-mode #searchBox {
+.dark-mode #searchBox,
+.dark-mode #tableSearch {
 	background: #181a1b;
 	border-color: #42484b;
 	color: #e8e6e3;
@@ -971,12 +980,11 @@ html.dark-mode a:link {
 	box-shadow: inset 0 0 0 100px #181a1b;
 }
 
-.dark-mode .quick-search-row:has(#searchBox:placeholder-shown) #siteSearchOptionsToggle:not(:hover):not([aria-expanded="true"]) {
+.dark-mode .quick-search-row:has(#searchBox:placeholder-shown) .quick-search-options-container:not(:hover) .quick-search-field-display {
 	background: #181a1b;
 }
 
-.dark-mode #siteSearchOptionsToggle:hover,
-.dark-mode #siteSearchOptionsToggle[aria-expanded="true"],
+.dark-mode .quick-search-options-container:hover .quick-search-field-display,
 .dark-mode .chart-control-toggle:hover,
 .dark-mode .chart-control-toggle[aria-expanded="true"] {
 	background: #292c2e;
@@ -1030,26 +1038,24 @@ html.dark-mode a:link {
 	color: #79c3ff;
 }
 
-.dark-mode .chart-popover,
-.dark-mode .quick-search-options {
+.dark-mode .chart-popover {
 	background: #181a1b;
 	border-color: #3b3f42;
 	color: #d3cfc9;
 }
 
-.dark-mode .chart-popover fieldset,
-.dark-mode .quick-search-options fieldset {
+.dark-mode .chart-popover fieldset {
 	border-color: #3b3f42;
 }
 
-.dark-mode .chart-popover select,
-.dark-mode #tableSearch {
+.dark-mode .chart-popover select {
 	border-color: #42484b;
 }
 
 .dark-mode .quick-data-selects select:focus-visible,
 .dark-mode #searchBox:focus-visible,
-.dark-mode #siteSearchOptionsToggle:focus-visible,
+.dark-mode #searchField:focus-visible,
+.dark-mode .quick-search-options-container:has(#searchField:focus-visible) .quick-search-field-display,
 .dark-mode .chart-control-toggle:focus-visible,
 .dark-mode .chart-popover select:focus-visible,
 .dark-mode #tableSearch:focus-visible {

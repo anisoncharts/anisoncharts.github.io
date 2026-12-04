@@ -70,6 +70,13 @@
   {% assign current_season = "Winter" %}
   {% assign season_year = season_year | plus: 1 %}
 {% endif %}
+{% if page.url == "/" %}
+{% capture season_url %}{{ site.baseurl }}/{{ current_season | downcase }}-{{ season_year | plus: 2000 }}/{% endcapture %}
+<noscript>
+  <meta http-equiv="refresh" content="0;url={{ season_url }}">
+  <p>JavaScript is required for quick controls. <a href="{{ season_url }}">View the current season</a>.</p>
+</noscript>
+{% endif %}
 {% endif %}
 <div class="title{% unless page.directory %} chart-title{% endunless %}{% if page.quickcontrols %} quick-chart-title{% endif %}"{% if page.season %} data-season-chart="true"{% endif %}>
     <h1{% if page.quickcontrols %} class="visually-hidden"{% endif %}>{% if page.quickcontrols %}{{ current_season }} {{ season_year | plus: 2000 }}{% else %}{{ page.entry-title }}{% endif %}</h1>

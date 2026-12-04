@@ -35,15 +35,33 @@
     }
 
     function currentSearch() {
-        var columns = [];
-        if (document.getElementById("searchAnime").checked) columns.push(0);
-        if (document.getElementById("searchTitle").checked) columns.push(3);
-        if (document.getElementById("searchArtist").checked) columns.push(4);
+        var selectedField = document.getElementById("searchField").value;
+        var columns = {
+            all: [0, 3, 4],
+            anime: [0],
+            artist: [4],
+            song: [3]
+        }[selectedField];
         return {
             query: document.getElementById("searchBox").value.trim(),
             caseSensitive: document.getElementById("siteSearchCaseSensitive").checked,
             columns: columns
         };
+    }
+
+    function updateSearchFieldIcon() {
+        var selectedField = document.getElementById("searchField").value;
+        var icons = {
+            all: "fa-sliders",
+            anime: "fa-film",
+            artist: "fa-user",
+            song: "fa-music"
+        };
+        var iconClass = icons[selectedField];
+        if (!iconClass) {
+            throw new Error("Unsupported search field: " + selectedField);
+        }
+        document.querySelector(".quick-search-field-display i").className = "fa " + iconClass;
     }
 
     function prepareData(data, year, season, isFullData, search) {
@@ -200,8 +218,8 @@
         var season = document.getElementById("season").value;
         var isFullData = !!search.query || year === "All";
         var fileName = isFullData ? "full.json" :
-            season === "Year" ? fullYear(year) + ".json" :
-                season.toLowerCase() + "-" + fullYear(year) + ".json";
+            season === "Year" ? "year/" + fullYear(year) + ".json" :
+                "season/" + season.toLowerCase() + "-" + fullYear(year) + ".json";
         var request = ++latestRequest;
         showStatus("");
         loadingData = true;
@@ -260,36 +278,19 @@
         resizeObserver.observe(document.getElementById("chartControls"));
         resizeObserver.observe(document.querySelector(".quick-data-selects"));
         updateTitleLayout();
-        var options = document.getElementById("siteSearchOptions");
-        var optionsToggle = document.getElementById("siteSearchOptionsToggle");
-        var optionsContainer = optionsToggle.parentElement;
         var searchInput = document.getElementById("searchBox");
-        function setOptionsOpen(open) {
-            options.hidden = !open;
-            optionsToggle.setAttribute("aria-expanded", String(open));
-        }
-        optionsToggle.addEventListener("click", function () {
-            setOptionsOpen(options.hidden);
-        });
-        options.addEventListener("change", function (event) {
-            if (event.target.matches('input[type="checkbox"]')) {
-                var search = currentSearch();
-                if (search.query) {
-                    reloadData(search);
-                }
+        document.getElementById("searchField").addEventListener("change", function () {
+            updateSearchFieldIcon();
+            var search = currentSearch();
+            if (search.query) {
+                reloadData(search);
             }
         });
-        function closeOptionsOutside(event) {
-            if (!optionsContainer.contains(event.target)) {
-                setOptionsOpen(false);
-            }
-        }
-        document.addEventListener("click", closeOptionsOutside);
-        document.addEventListener("focusin", closeOptionsOutside);
-        document.addEventListener("keydown", function (event) {
-            if (event.key === "Escape" && !options.hidden) {
-                setOptionsOpen(false);
-                optionsToggle.focus();
+        updateSearchFieldIcon();
+        document.getElementById("siteSearchCaseSensitive").addEventListener("change", function () {
+            var search = currentSearch();
+            if (search.query) {
+                reloadData(search);
             }
         });
         var searchForm = document.getElementById("searchForm");
@@ -309,6 +310,7 @@
                     document.getElementById("season").value = "Year";
                 }
                 searchInput.value = "";
+                updateMatchFiltersVisibility();
                 reloadData(currentSearch());
             });
         });

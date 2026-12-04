@@ -14,9 +14,10 @@
         <label class="visually-hidden" for="tableSearch">Filter by page content</label>
         <input id="tableSearch" type="search" placeholder="Filter by page content" autocomplete="off">
     </fieldset>
-    <fieldset id="filterExactMatchControl" hidden>
+    <fieldset id="matchFilters" hidden>
         <legend>Match</legend>
         <label><input type="checkbox" id="filterExactMatch"> Exact match</label>
+        <label id="siteSearchCaseSensitiveControl" hidden><input type="checkbox" id="siteSearchCaseSensitive"> Case sensitive</label>
     </fieldset>
     <fieldset id="typeFilters">
         <legend>Song Type</legend>
@@ -50,7 +51,7 @@
 
 <section class="chart-popover" id="settingsPopover" aria-label="Settings" hidden>
     <fieldset>
-        <legend>Table</legend>
+        <legend>Appearance</legend>
         <label class="chart-setting-row" for="displayType">
             <span>Style</span>
             <select id="displayType">
@@ -58,8 +59,9 @@
                 <option value="simple">Simple</option>
             </select>
         </label>
-        <label for="maxTableWidth">Width <output id="maxTableWidthValue">100%</output></label>
+        <label for="maxTableWidth">Table width <output id="maxTableWidthValue">100%</output></label>
         <input type="range" id="maxTableWidth" min="50" max="200" step="5" value="100">
+        <label><input type="checkbox" id="darkMode"> Dark mode</label>
         <label><input type="checkbox" id="alternateRows" checked> Alternate row background colors</label>
     </fieldset>
 
@@ -105,9 +107,5 @@
         </label>
     </fieldset>
 
-    <fieldset>
-        <legend>Appearance</legend>
-        <label><input type="checkbox" id="darkMode"> Dark mode</label>
-    </fieldset>
 </section>
 </div>

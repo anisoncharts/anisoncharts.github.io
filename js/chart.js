@@ -647,6 +647,17 @@ var chartRenderVersion = 0;
 var pendingChartControls = new Set();
 var completedChartControls = new Map();
 
+function updateMatchFiltersVisibility() {
+    var hasQuickSearch = !!document.querySelector(".quick-data-controls");
+    var searchInput = document.getElementById("searchBox");
+    var hasSearchText = hasQuickSearch && searchInput && !!searchInput.value.trim();
+    $("#matchFilters").prop(
+        "hidden",
+        !exactMatchAvailable || (hasQuickSearch && !hasSearchText)
+    );
+    $("#siteSearchCaseSensitiveControl").prop("hidden", !hasSearchText);
+}
+
 // Chart initialization and data updates
 window.onload=function() {
     if (document.querySelector(".quick-data-controls")) {
@@ -670,6 +681,7 @@ function initializeChart(data) {
     pageHasYearMetadata = ChartFilters.hasYearMetadata(allRows);
     exactMatchAvailable = !!document.querySelector(".quick-data-controls") ||
         ChartFilters.supportsExactMatch(window.location.pathname);
+    updateMatchFiltersVisibility();
     var storage = typeof(Storage) !== "undefined" ? localStorage : {};
     tableWidthBase = parseFloat(
         getComputedStyle(document.documentElement).getPropertyValue("--content-max-width-base")
@@ -696,7 +708,6 @@ function initializeChart(data) {
     $("#exactMatch").prop("checked", filterSettings.exactMatch);
     $("#filterExactMatch").prop("checked", pageExactMatch);
     $("#defaultExactMatchControl").prop("hidden", false);
-    $("#filterExactMatchControl").prop("hidden", !exactMatchAvailable);
     updateColumnSettings();
     updateTableWidth();
     initializeYearFilters(allRows);
@@ -826,6 +837,8 @@ $(document).on("input", "#tableSearch", function () {
     searchQuery = String($(this).val() || "");
     scheduleFilterRender();
 });
+
+$(document).on("input", "#searchBox", updateMatchFiltersVisibility);
 
 $(document).on("change", "#filterExactMatch", function () {
     pageExactMatch = $(this).is(":checked");
@@ -1480,7 +1493,9 @@ function getFilterOptions() {
         types: typeSelection,
         query: searchQuery,
         exactMatch: exactMatchAvailable && pageExactMatch,
-        exactTitle: document.querySelector(".quick-data-controls") ? "" : $("h1").text().trim(),
+        exactTitle: !document.querySelector(".quick-data-controls") &&
+            ChartFilters.supportsExactMatch(window.location.pathname) ?
+                $("h1").text().trim() : "",
         exactSearch: pageSiteSearch,
         yearRange: pageYearFilterAvailable ? filterSettings.yearRange : null,
         seasons: pageHasSeasonMetadata ? selectedSeasons : null

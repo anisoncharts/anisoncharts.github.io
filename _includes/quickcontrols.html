@@ -40,19 +40,16 @@
             <span id="siteSearchHint" class="visually-hidden">Press Enter to search.</span>
           </div>
           <div class="quick-search-options-container">
-            <button type="button" id="siteSearchOptionsToggle" aria-label="Search fields"
-              aria-controls="siteSearchOptions" aria-expanded="false">
-              <i class="fa fa-sliders" aria-hidden="true"></i>
-            </button>
-            <div id="siteSearchOptions" class="quick-search-options" hidden>
-              <fieldset>
-                <legend>Search fields</legend>
-                <label><input type="checkbox" id="searchAnime" checked> Anime name</label>
-                <label><input type="checkbox" id="searchTitle" checked> Song name</label>
-                <label><input type="checkbox" id="searchArtist" checked> Artist name</label>
-                <label><input type="checkbox" id="siteSearchCaseSensitive"> Case sensitive</label>
-              </fieldset>
-            </div>
+            <label class="visually-hidden" for="searchField">Search fields</label>
+            <span class="quick-search-field-display" aria-hidden="true">
+              <i class="fa fa-sliders"></i>
+            </span>
+            <select id="searchField">
+              <option value="all" selected>&ensp;All</option>
+              <option value="anime">&ensp;Anime</option>
+              <option value="artist">&ensp;Artist</option>
+              <option value="song">&ensp;Song</option>
+            </select>
           </div>
           <span class="quick-loading-slot">
             <span id="siteSearchLoading" role="status" hidden>
