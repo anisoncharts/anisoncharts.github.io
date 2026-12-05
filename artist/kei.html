@@ -12,7 +12,7 @@ entry-title: >
     </style>
 </head>
 <div id="tableContainer">
-    <table class="alt-row" id="anime">
+    <table class="alt-row" id="anime" style="display:none">
         <thead>
             <tr>
                 <th data-column="anime" scope="col">
@@ -29,42 +29,6 @@ entry-title: >
                 </th>
             </tr>
         </thead>
-        <tbody>
-            <tr>
-                <td data-column="anime">
-                    Fermat no Ryouri
-                </td>
-                <td data-column="type">
-                    <span class="OP">
-                        OP
-                    </span>
-                </td>
-                <td data-column="artist">
-                    OSHIKIKEIGO
-                </td>
-                <td data-column="song">
-                    Maillard
-                </td>
-            </tr>
-        </tbody>
-        <tbody>
-            <tr>
-                <td data-column="anime">
-                    Sengoku Youko
-                </td>
-                <td data-column="type">
-                    <span class="ED">
-                        ED
-                    </span>
-                </td>
-                <td data-column="artist">
-                    KEIKO
-                </td>
-                <td data-column="song">
-                    Yuuyami no Uta
-                </td>
-            </tr>
-        </tbody>
     </table>
     <table class="alt-row" id="ongoing" style="display:none">
         <thead>
@@ -164,8 +128,6 @@ entry-title: >
     </table>
     <div class="data" style="display:none">
         {"newAnime": [
-            ["Fermat no Ryouri", 1, "OP", "Maillard", "OSHIKIKEIGO", "25", 3],
-            ["Sengoku Youko", 1, "ED", "Yuuyami no Uta", "KEIKO", "24", 1]
         ], "movieSongs": [
             ["Busou Shinki Moon Angel", "1", "ED", "Kayowaki Juujika no Ai", "KEI", "12", 1]
         ]}

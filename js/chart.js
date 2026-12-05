@@ -69,7 +69,10 @@ var ChartFilters = (function () {
         return {
             style: storage.displayType === "simple" ? "simple" : "normal",
             alternateRows: storage.alternateRows !== "false",
-            exactMatch: storage.exactMatch === "true",
+            pageMatchFilter: ["word", "smart", "exact"].indexOf(storage.pageMatchFilter) >= 0 ?
+                storage.pageMatchFilter : "smart",
+            searchMatchFilter: ["loose", "word", "smart", "exact"].indexOf(storage.searchMatchFilter) >= 0 ?
+                storage.searchMatchFilter : "loose",
             combineAnimeEpisodeType: storage.combineAnimeEpisodeType === "true",
             combineSongArtist: storage.combineSongArtist === "true",
             columns: columns,
@@ -483,6 +486,8 @@ var ChartFilters = (function () {
             types: filters.types,
             query: filters.query,
             exactMatch: filters.exactMatch,
+            smartMatch: filters.smartMatch,
+            fullWordMatch: filters.fullWordMatch,
             exactTitle: filters.exactTitle,
             exactSearch: filters.exactSearch,
             seasons: filters.seasons
@@ -511,7 +516,38 @@ var ChartFilters = (function () {
         return selectedSeasons.indexOf(season) >= 0;
     }
 
-    function matchesSiteSearch(row, search, exact) {
+    function matchesArtistSearch(value, term) {
+        var separators = /[,/&+・×()[\]:~-]|(?<![\p{L}\p{N}])(?:(?:feat(?:uring)?|ft)\.|(?:a\.k\.a\.?|inspi'|n'|(?:re-?mix(?:ed)?|mix(?:ed)?)\s+by|(?:feat(?:uring)?|ft|with|meets|loves|hugs|vs|and|w|from|to|adding|presents?|prod|produced\s+by|aka|by|starring|edition|y|wants|ex)\.?)(?![\p{L}\p{N}]))/giu;
+        var starts = [0];
+        var ends = [value.length];
+        var separator;
+        while ((separator = separators.exec(value)) !== null) {
+            ends.push(separator.index);
+            starts.push(separators.lastIndex);
+        }
+
+        var fictionJunction = /(?<![\p{L}\p{N}])fictionjunction(?=\s)/giu;
+        while (fictionJunction.exec(value) !== null) {
+            starts.push(fictionJunction.lastIndex);
+            ends.push(fictionJunction.lastIndex);
+        }
+
+        var index = value.indexOf(term);
+        while (index >= 0) {
+            var end = index + term.length;
+            if (starts.some(function (start) {
+                return start <= index && !value.slice(start, index).trim();
+            }) && ends.some(function (boundary) {
+                return boundary >= end && !value.slice(end, boundary).trim();
+            })) {
+                return true;
+            }
+            index = value.indexOf(term, index + 1);
+        }
+        return false;
+    }
+
+    function matchesSiteSearch(row, search, exact, smart, fullWord) {
         if (!search || !search.query) {
             return true;
         }
@@ -523,6 +559,20 @@ var ChartFilters = (function () {
             }
             if (exact) {
                 return value === term;
+            }
+            if (smart || fullWord) {
+                if (smart && column === 4) {
+                    return matchesArtistSearch(value, term);
+                }
+                var index = value.indexOf(term);
+                while (index >= 0) {
+                    if (!/(?:\p{L}|\p{N})$/u.test(value.slice(0, index)) &&
+                        !/^(?:\p{L}|\p{N})/u.test(value.slice(index + term.length))) {
+                        return true;
+                    }
+                    index = value.indexOf(term, index + 1);
+                }
+                return false;
             }
             return value.indexOf(term) >= 0 || (column === 4 &&
                 term.split(/\s+/).every(function (word) {
@@ -553,6 +603,12 @@ var ChartFilters = (function () {
                     row[0] !== filters.exactTitle && row[4] !== filters.exactTitle) {
                     return false;
                 }
+            }
+
+            if ((filters.smartMatch || filters.fullWordMatch) && filters.exactSearch &&
+                !matchesSiteSearch(row, filters.exactSearch, false,
+                    filters.smartMatch, filters.fullWordMatch)) {
+                return false;
             }
 
             if (!matchesSearch(row, term)) {
@@ -636,7 +692,7 @@ var pageSeasonData = false;
 var pageYearFilterAvailable = false;
 var exactMatchAvailable = false;
 var pageExactMatchLocked = false;
-var pageExactMatch = false;
+var pageMatchMode;
 var selectedColumns = null;
 var selectedSeasons = null;
 var currentYearRange = null;
@@ -692,7 +748,9 @@ function initializeChart(data) {
     resetDefaultSortStates();
     selectedColumns = filterSettings.columns;
     syncCombinedColumnSelections(false);
-    pageExactMatch = pageExactMatchLocked || filterSettings.exactMatch;
+    var hasQuickSearch = !!document.querySelector(".quick-data-controls");
+    pageMatchMode = pageExactMatchLocked ? "exact" :
+        hasQuickSearch ? filterSettings.searchMatchFilter : filterSettings.pageMatchFilter;
     searchQuery = '';
 
     $("#displayType").val(filterSettings.style);
@@ -707,10 +765,11 @@ function initializeChart(data) {
     );
     $("#maxTableWidth").val(tableWidthPercent);
     $("#maxTableWidthValue").text(tableWidthPercent + "%");
-    $("#exactMatch").prop("checked", filterSettings.exactMatch);
-    $("#filterExactMatch").prop("checked", pageExactMatch)
-        .prop("disabled", pageExactMatchLocked);
-    $("#defaultExactMatchControl").prop("hidden", false);
+    $("#pageMatchFilter").val(filterSettings.pageMatchFilter);
+    $("#searchMatchFilter").val(filterSettings.searchMatchFilter);
+    $("#matchMode option[value='loose']").prop("hidden", !hasQuickSearch)
+        .prop("disabled", !hasQuickSearch);
+    $("#matchMode").val(pageMatchMode).prop("disabled", pageExactMatchLocked);
     updateColumnSettings();
     updateTableWidth();
     initializeYearFilters(allRows);
@@ -843,12 +902,12 @@ $(document).on("input", "#tableSearch", function () {
 
 $(document).on("input", "#searchBox", updateMatchFiltersVisibility);
 
-$(document).on("change", "#filterExactMatch", function () {
+$(document).on("change", "#matchMode", function () {
     if (pageExactMatchLocked) {
-        $(this).prop("checked", true);
+        $(this).val("exact");
         return;
     }
-    pageExactMatch = $(this).is(":checked");
+    pageMatchMode = this.value;
     scheduleFilterRender(this);
 });
 
@@ -931,14 +990,16 @@ $(document).on("change", "#combineAnimeEpisodeType, #combineSongArtist", functio
     scheduleFilterRender(this);
 });
 
-$(document).on("change", "#exactMatch", function () {
-    filterSettings.exactMatch = $(this).is(":checked");
-    saveSetting("exactMatch", String(filterSettings.exactMatch));
-    if (pageExactMatchLocked) {
+$(document).on("change", "#pageMatchFilter, #searchMatchFilter", function () {
+    filterSettings[this.id] = this.value;
+    saveSetting(this.id, this.value);
+    var hasQuickSearch = !!document.querySelector(".quick-data-controls");
+    if (pageExactMatchLocked ||
+        (this.id === "searchMatchFilter") !== hasQuickSearch) {
         return;
     }
-    pageExactMatch = filterSettings.exactMatch;
-    $("#filterExactMatch").prop("checked", pageExactMatch);
+    pageMatchMode = this.value;
+    $("#matchMode").val(pageMatchMode);
     scheduleFilterRender(this);
 });
 
@@ -1499,14 +1560,22 @@ function getFilterOptions() {
     var typeSelection = $(".type-filter:checked").map(function () {
         return this.value;
     }).get();
+    var isQuickSearch = !!document.querySelector(".quick-data-controls");
+    var matchSearch = pageSiteSearch;
+    if (!isQuickSearch && exactMatchAvailable) {
+        matchSearch = {
+            query: $("h1").text().trim(),
+            columns: [/\/artist\//i.test(window.location.pathname) ? 4 : 0],
+            caseSensitive: true
+        };
+    }
     return {
         types: typeSelection,
         query: searchQuery,
-        exactMatch: exactMatchAvailable && pageExactMatch,
-        exactTitle: !document.querySelector(".quick-data-controls") &&
-            ChartFilters.supportsExactMatch(window.location.pathname) ?
-                $("h1").text().trim() : "",
-        exactSearch: pageSiteSearch,
+        exactMatch: exactMatchAvailable && pageMatchMode === "exact",
+        smartMatch: exactMatchAvailable && pageMatchMode === "smart",
+        fullWordMatch: exactMatchAvailable && pageMatchMode === "word",
+        exactSearch: matchSearch,
         yearRange: pageYearFilterAvailable ? filterSettings.yearRange : null,
         seasons: pageHasSeasonMetadata ? selectedSeasons : null
     };

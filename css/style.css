@@ -673,8 +673,12 @@ td.simple-song-artist {
 	flex: 1 1 100%;
 	align-items: center;
 	justify-content: flex-start;
-	gap: 12px !important;
 	margin: 0 !important;
+}
+
+.chart-setting-row,
+.chart-popover label[for="matchMode"] {
+	gap: 12px !important;
 }
 
 .default-sort-row {

@@ -9,14 +9,16 @@
     </div>
 
 <section class="chart-popover" id="filterPopover" aria-label="Filters" hidden>
-    <fieldset>
-        <legend>Text</legend>
-        <label class="visually-hidden" for="tableSearch">Filter by page content</label>
-        <input id="tableSearch" type="search" placeholder="Filter by page content" autocomplete="off">
-    </fieldset>
     <fieldset id="matchFilters" hidden>
-        <legend>Match</legend>
-        <label><input type="checkbox" id="filterExactMatch"> Exact match</label>
+        <legend>{% if page.quickcontrols %}Search matching{% else %}Name matching{% endif %}</legend>
+        <label for="matchMode"><span>Method</span>
+            <select id="matchMode">
+                <option value="loose">Loose</option>
+                <option value="word">Word</option>
+                <option value="smart">Smart</option>
+                <option value="exact">Exact</option>
+            </select>
+        </label>
         <label id="siteSearchCaseSensitiveControl" hidden><input type="checkbox" id="siteSearchCaseSensitive"> Case sensitive</label>
     </fieldset>
     <fieldset id="typeFilters">
@@ -46,6 +48,11 @@
         <label><input type="checkbox" class="section-filter" value="movieSongs" checked> Movie</label>
         <label><input type="checkbox" class="section-filter" value="specialSongs" checked> Single ep</label>
         <label><input type="checkbox" class="section-filter" value="insertSongs" checked> Insert</label>
+    </fieldset>
+    <fieldset>
+        <legend>Text</legend>
+        <label class="visually-hidden" for="tableSearch">Filter by content</label>
+        <input id="tableSearch" type="search" placeholder="Filter by content" autocomplete="off">
     </fieldset>
 </section>
 
@@ -101,9 +108,22 @@
                 <option value="desc">Descending</option>
             </select>
         </div>
-        <label id="defaultExactMatchControl" hidden>
-            <input type="checkbox" id="exactMatch">
-            Exact match
+        <label class="chart-setting-row" for="pageMatchFilter">
+            <span>Name matching</span>
+            <select id="pageMatchFilter">
+                <option value="word">Word</option>
+                <option value="smart" selected>Smart</option>
+                <option value="exact">Exact</option>
+            </select>
+        </label>
+        <label class="chart-setting-row" for="searchMatchFilter">
+            <span>Search matching</span>
+            <select id="searchMatchFilter">
+                <option value="loose">Loose</option>
+                <option value="word">Word</option>
+                <option value="smart">Smart</option>
+                <option value="exact">Exact</option>
+            </select>
         </label>
     </fieldset>
 

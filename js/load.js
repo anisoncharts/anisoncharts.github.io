@@ -212,6 +212,18 @@
         title.classList.toggle("controls-tight", availableWidth < searchMinWidth);
     }
 
+    function updateSearchPlaceholder() {
+        var input = document.getElementById("searchBox");
+        var inputStyle = getComputedStyle(input);
+        titleMeasure.font = getComputedStyle(input, "::placeholder").font;
+        var textWidth = titleMeasure.measureText("Search all songs");
+        var availableWidth = input.getBoundingClientRect().width -
+            parseFloat(inputStyle.paddingLeft) - parseFloat(inputStyle.paddingRight) -
+            parseFloat(inputStyle.borderLeftWidth) - parseFloat(inputStyle.borderRightWidth);
+        input.placeholder = availableWidth >= Math.max(textWidth.width, textWidth.actualBoundingBoxRight) ?
+            "Search all songs" : "Search";
+    }
+
     // Chart data updates
     function reloadData(search) {
         activeSiteSearch = !!search.query;
@@ -280,6 +292,9 @@
         resizeObserver.observe(document.querySelector(".quick-data-selects"));
         updateTitleLayout();
         var searchInput = document.getElementById("searchBox");
+        var searchResizeObserver = new ResizeObserver(updateSearchPlaceholder);
+        searchResizeObserver.observe(searchInput);
+        updateSearchPlaceholder();
         var searchField = document.getElementById("searchField");
         searchField.addEventListener("pointerdown", function () {
             searchField.removeAttribute("data-hover-suppressed");
