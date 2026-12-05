@@ -209,6 +209,7 @@
             parseFloat(titleStyle.paddingLeft) - parseFloat(titleStyle.paddingRight) -
             parseFloat(titleStyle.columnGap));
         title.classList.toggle("controls-stacked", availableWidth < browseWidth + gap + searchMinWidth);
+        title.classList.toggle("controls-tight", availableWidth < searchMinWidth);
     }
 
     // Chart data updates
@@ -279,7 +280,27 @@
         resizeObserver.observe(document.querySelector(".quick-data-selects"));
         updateTitleLayout();
         var searchInput = document.getElementById("searchBox");
-        document.getElementById("searchField").addEventListener("change", function () {
+        var searchField = document.getElementById("searchField");
+        searchField.addEventListener("pointerdown", function () {
+            searchField.removeAttribute("data-hover-suppressed");
+            searchField.setAttribute("data-pointer-focus", "");
+        });
+        document.addEventListener("pointermove", function () {
+            searchField.removeAttribute("data-hover-suppressed");
+        });
+        searchField.addEventListener("blur", function () {
+            searchField.removeAttribute("data-pointer-focus");
+        });
+        document.addEventListener("keydown", function () {
+            searchField.removeAttribute("data-pointer-focus");
+        });
+        searchField.addEventListener("keyup", function () {
+            searchField.removeAttribute("data-pointer-focus");
+            searchField.removeAttribute("data-hover-suppressed");
+        });
+        searchField.addEventListener("change", function () {
+            // A native dropdown can leave :hover stale until the pointer moves.
+            searchField.setAttribute("data-hover-suppressed", "");
             updateSearchFieldIcon();
             var search = currentSearch();
             if (search.query) {

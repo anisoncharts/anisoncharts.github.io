@@ -36,6 +36,7 @@ body {
 .title {
 	display: flex;
 	align-items: center;
+	min-height: 48px;
 }
 
 .title h1 {
@@ -44,7 +45,7 @@ body {
 	font-size: 21px;
 	font-weight: bold;
 	line-height: 1.3em;
-	margin: 0.67em 0;
+	margin: 8px 0;
 	min-width: 0;
 	overflow-wrap: anywhere;
 }
@@ -55,7 +56,7 @@ body {
 }
 
 .chart-title {
-	align-items: flex-start;
+	align-items: center;
 	justify-content: space-between;
 }
 
@@ -65,8 +66,7 @@ body {
 	box-sizing: border-box;
 	grid-template-columns: minmax(0, 1fr) auto;
 	align-items: center;
-	column-gap: 8px;
-	min-height: 2.64em;
+	column-gap: 2px;
 	padding-left: clamp(0px, calc(75px - 7.5vw), 10px);
 	font-size: 21px;
 }
@@ -92,32 +92,41 @@ body {
 }
 
 .quick-chart-title .chart-controls {
-	align-self: start;
+	align-self: center;
 	justify-self: end;
 	font-size: 1rem;
 }
 
 .quick-chart-title.controls-stacked {
-	grid-template-areas: "source source" ". toolbar";
-	row-gap: 8px;
-	padding-top: 8px;
+	grid-template-areas: "source toolbar";
+	padding-top: 4px;
 	padding-bottom: 4px;
 }
 
 .quick-chart-title.controls-stacked .quick-data-controls {
 	grid-area: source;
 	width: var(--quick-source-width, max-content);
-	max-width: 100%;
+	max-width: calc(100% + clamp(0px, calc(37.5px - 3.75vw), 5px));
 	margin-left: calc(-1 * clamp(0px, calc(37.5px - 3.75vw), 5px));
 }
 
+.quick-chart-title.controls-stacked .quick-data-grid {
+	row-gap: 4px;
+}
+
 .quick-chart-title.controls-stacked .quick-search-panel {
-	flex-basis: var(--quick-search-min-width, auto);
+	flex-basis: 100%;
+	max-width: 100vw;
 }
 
 .quick-chart-title.controls-stacked .chart-controls {
 	grid-area: toolbar;
-	margin-top: 0;
+	align-self: end;
+}
+
+.quick-chart-title.controls-tight {
+	grid-template-areas: "source source" ". toolbar";
+	row-gap: 4px;
 }
 
 .quick-data-controls {
@@ -157,6 +166,7 @@ body {
 
 .quick-select {
 	display: inline-grid;
+	position: relative;
 	grid-template-columns: max-content;
 	width: max-content;
 	padding-right: 0.125em;
@@ -168,10 +178,14 @@ body {
 	width: 100%;
 	height: 34px;
 	border: 1px solid #aebfcd;
-	border-radius: 5px;
+	border-radius: 6px;
+}
+
+.quick-data-selects select,
+#searchBox,
+.chart-popover select {
 	background: #fff;
 	color: #000;
-	font: inherit;
 }
 
 .quick-data-selects select {
@@ -179,18 +193,21 @@ body {
 	/* Leave room for glyph overhang beyond the native option width. */
 	width: calc(100% + 0.125em);
 	padding: 0 5px;
-	font-size: 17px;
+	font-size: 16px;
+}
+
+.quick-data-selects option,
+#searchField option,
+.chart-popover select option {
+	color: #000;
+	background: #fff;
 }
 
 .quick-data-selects option,
 #searchField option {
-	color: #000;
 	font-size: 14px;
-	background: #fff;
 	padding: 2px 6px;
 }
-
-
 
 .quick-chart-title.showing-search-results .quick-data-selects select {
 	color: #737373;
@@ -215,10 +232,12 @@ body {
 
 #searchBox {
 	padding: 0 34px 0 10px;
+	border-width: 1px;
 	font-size: 14px;
 }
 
-#searchBox::placeholder {
+#searchBox::placeholder,
+#tableSearch::placeholder {
 	color: #737373;
 }
 
@@ -229,22 +248,24 @@ body {
 .quick-search-options-container,
 .quick-loading-slot {
 	position: absolute;
-	top: 1px;
-	right: 1px;
+	top: 0;
+	right: 0;
+	bottom: 0;
+	box-sizing: border-box;
+	width: 34px;
+	border: 1px solid transparent;
 }
 
 .quick-search-options-container {
-	width: 33px;
-	height: 32px;
+	pointer-events: none;
 }
 
 .quick-loading-slot {
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	width: 33px;
-	height: 32px;
-	color: #000;
+	font-size: 14px;
+	pointer-events: none;
 }
 
 .quick-search-field-display {
@@ -253,8 +274,7 @@ body {
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	border-radius: 0 4px 4px 0;
-	color: #000;
+	border-radius: 0px 5px 5px 0px;
 	font-size: 16px;
 	pointer-events: none;
 }
@@ -263,19 +283,15 @@ body {
 	position: absolute;
 	top: 0;
 	right: 0;
-	width: 64px;
+	width: 200%;
 	height: 100%;
 	padding: 0;
 	border: 0;
 	opacity: 0;
 	appearance: none;
-	clip-path: inset(0 0 0 calc(100% - 33px));
+	clip-path: inset(0 0 0 50%);
 	cursor: pointer;
-}
-
-.quick-loading-slot {
-	font-size: 14px;
-	pointer-events: none;
+	pointer-events: auto;
 }
 
 .quick-loading-slot [hidden] {
@@ -286,12 +302,8 @@ body {
 	visibility: hidden;
 }
 
-.quick-search-options-container:hover .quick-search-field-display {
+.quick-search-options-container:hover:not(:has(#searchField option:hover, #searchField[data-hover-suppressed])) .quick-search-field-display {
 	background: #e0e1e2;
-}
-
-.quick-search-row:has(#searchBox:placeholder-shown) .quick-search-options-container:not(:hover) .quick-search-field-display {
-	background: #fff;
 }
 
 .quick-search-options-container:has(#searchField:focus-visible) .quick-search-field-display {
@@ -302,6 +314,11 @@ body {
 #searchField:focus-visible {
 	outline: 1px solid #00468a;
 	outline-offset: 0;
+}
+
+.quick-search-options-container:has(#searchField:focus-visible[data-pointer-focus]) .quick-search-field-display,
+#searchField:focus-visible[data-pointer-focus] {
+	outline: none;
 }
 
 .quick-data-controls input[type="checkbox"]:focus-visible {
@@ -315,7 +332,7 @@ body {
 	margin: 0 clamp(0px, calc(75px - 7.5vw), 10px) 20px;
 	padding: 10px 12px;
 	border: 1px solid #d5e1ea;
-	border-radius: 5px;
+	border-radius: 6px;
 	background: #f5f8fb;
 	color: #173c5c;
 	font-size: 14px;
@@ -533,7 +550,7 @@ td.simple-song-artist {
 	display: flex;
 	flex: 0 0 auto;
 	justify-content: flex-end;
-	margin: 18px 0 0;
+	margin: 0;
 	min-height: 34px;
 	z-index: 2;
 }
@@ -545,19 +562,24 @@ td.simple-song-artist {
 }
 
 .chart-control-toggle {
-	background: #fff;
+	background-color: #fff;
 	border: 0;
 	border-radius: 4px;
 	color: #00468a;
 	cursor: pointer;
 	font-size: 17px;
 	height: 32px;
-	width: 36px;
+	width: 32px;
+	margin: 0 2px;
+}
+
+#settingsToggle {
+	margin-right: 0;
 }
 
 .chart-control-toggle:hover,
 .chart-control-toggle[aria-expanded="true"] {
-	background: #e0e1e2;
+	background-color: #e0e1e2;
 }
 
 .chart-popover[hidden],
@@ -619,7 +641,7 @@ td.simple-song-artist {
 	height: 30px;
 	padding: 1px 6px;
 	border: 1px solid #aebfcd;
-	border-radius: 5px;
+	border-radius: 6px;
 }
 
 #tableSearch {
@@ -628,7 +650,7 @@ td.simple-song-artist {
 	height: 30px;
 	padding: 0 10px;
 	border: 1px solid #aebfcd;
-	border-radius: 5px;
+	border-radius: 6px;
 	background: #fff;
 }
 
@@ -951,28 +973,29 @@ html.dark-mode a:link {
 }
 
 .dark-mode .title h1,
-.dark-mode .quick-data-panel,
-.dark-mode .quick-search-field-display,
-.dark-mode .quick-loading-slot {
+.dark-mode .quick-data-panel {
 	color: #e8e6e3;
 }
 
 .dark-mode .quick-data-selects option,
-.dark-mode #searchField option {
+.dark-mode #searchField option,
+.dark-mode .chart-popover select option {
 	background: #181a1b;
 	color: #e8e6e3;
 }
 
 .dark-mode .quick-data-selects select,
 .dark-mode #searchBox,
-.dark-mode #tableSearch {
+.dark-mode #tableSearch,
+.dark-mode .chart-popover select {
 	background: #181a1b;
 	border-color: #42484b;
 	color: #e8e6e3;
 }
 
 .dark-mode .quick-chart-title.showing-search-results .quick-data-selects select,
-.dark-mode #searchBox::placeholder {
+.dark-mode #searchBox::placeholder,
+.dark-mode #tableSearch::placeholder {
 	color: #9f978b;
 }
 
@@ -980,14 +1003,13 @@ html.dark-mode a:link {
 	box-shadow: inset 0 0 0 100px #181a1b;
 }
 
-.dark-mode .quick-search-row:has(#searchBox:placeholder-shown) .quick-search-options-container:not(:hover) .quick-search-field-display {
-	background: #181a1b;
+.dark-mode .quick-search-options-container:hover:not(:has(#searchField option:hover, #searchField[data-hover-suppressed])) .quick-search-field-display {
+	background: #292c2e;
 }
 
-.dark-mode .quick-search-options-container:hover .quick-search-field-display,
 .dark-mode .chart-control-toggle:hover,
 .dark-mode .chart-control-toggle[aria-expanded="true"] {
-	background: #292c2e;
+	background-color: #292c2e;
 }
 
 .dark-mode #siteSearchStatus,
@@ -1034,7 +1056,7 @@ html.dark-mode a:link {
 .dark-mode .IN { background: #008541; }
 
 .dark-mode .chart-control-toggle {
-	background: #181a1b;
+	background-color: #181a1b;
 	color: #79c3ff;
 }
 
@@ -1048,14 +1070,10 @@ html.dark-mode a:link {
 	border-color: #3b3f42;
 }
 
-.dark-mode .chart-popover select {
-	border-color: #42484b;
-}
-
 .dark-mode .quick-data-selects select:focus-visible,
 .dark-mode #searchBox:focus-visible,
-.dark-mode #searchField:focus-visible,
-.dark-mode .quick-search-options-container:has(#searchField:focus-visible) .quick-search-field-display,
+.dark-mode #searchField:focus-visible:not([data-pointer-focus]),
+.dark-mode .quick-search-options-container:has(#searchField:focus-visible:not([data-pointer-focus])) .quick-search-field-display,
 .dark-mode .chart-control-toggle:focus-visible,
 .dark-mode .chart-popover select:focus-visible,
 .dark-mode #tableSearch:focus-visible {
