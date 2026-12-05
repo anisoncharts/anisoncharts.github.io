@@ -1,43 +1,14 @@
-// Directory data and page addresses
-function buildDirectoryRows(rows, sourceUrl) {
-    var fileName = sourceUrl.split('/').pop().replace(/\.json(?:[?#].*)?$/, '');
-    var usedUrls = Object.create(null);
-    usedUrls['index.html'] = true;
-
-    return rows.reduce(function(result, row) {
-        if (typeof row !== 'string') {
-            result.push(row);
-            return result;
+function buildDirectoryRows(directory, folder) {
+    if (!directory || typeof directory !== 'object' || Array.isArray(directory)) {
+        throw new Error('Invalid directory data');
+    }
+    return Object.keys(directory).map(function(name) {
+        var slug = directory[name];
+        if (!name || typeof slug !== 'string' || !slug) {
+            throw new Error('Invalid slug for ' + name);
         }
-        if (row === '') {
-            return result;
-        }
-
-        var safeName = row
-            .replace(/[^A-Za-z0-9_-]/g, '-')
-            .toLowerCase()
-            .replace(/-+/g, '-');
-        while (safeName.charAt(0) === '_' || safeName.charAt(0) === '-') {
-            if (safeName.length > 1) {
-                safeName = safeName.slice(1);
-            } else {
-                break;
-            }
-        }
-
-        var suffix = 2;
-        while (usedUrls[safeName]) {
-            safeName += '-' + suffix;
-            suffix += 1;
-        }
-        usedUrls[safeName] = true;
-
-        result.push({
-            name: row,
-            address: fileName + '/' + safeName
-        });
-        return result;
-    }, []);
+        return { name: name, address: folder + '/' + slug };
+    });
 }
 
 // Directory table and alphabet filter
@@ -53,12 +24,23 @@ $(document).ready(function() {
     });
 
     var tableElement = $('#dataTable');
+    var sourceUrl = tableElement.data('source');
+    var folder = sourceUrl.split('/').pop().replace(/\.json(?:[?#].*)?$/, '');
+    function showDirectoryError(error) {
+        console.error('Unable to load directory data:', error);
+        $('<p role="alert"/>').text('Unable to load directory data.').insertBefore(tableElement);
+    }
     var table = tableElement.DataTable({
         ajax: {
-            url: tableElement.data('source'),
+            url: sourceUrl,
             cache: true,
-            dataSrc: function(rows) {
-                return buildDirectoryRows(rows, tableElement.data('source'));
+            dataSrc: function(directory) {
+                try {
+                    return buildDirectoryRows(directory, folder);
+                } catch (error) {
+                    showDirectoryError(error);
+                    throw error;
+                }
             }
         },
         columns: [{

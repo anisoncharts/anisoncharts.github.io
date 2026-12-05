@@ -1,0 +1,178 @@
+---
+redirect_from:
+  - "go-go-tamagotchi/"
+  - "anime/go-go-tamagotchi/"
+layout: default
+entry-title: >
+  GO-GO Tamagotchi!
+---
+<head>
+    <style>
+        #tableContainer { display: none; }
+    </style>
+</head>
+<div id="tableContainer">
+    <table class="alt-row" id="anime">
+        <thead>
+            <tr>
+                <th data-column="anime" scope="col">
+                    Anime
+                </th>
+                <th data-column="type" scope="col">
+                    Type
+                </th>
+                <th data-column="artist" scope="col">
+                    Artist
+                </th>
+                <th data-column="song" scope="col">
+                    Song
+                </th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td data-column="anime" rowspan="4">
+                    GO-GO Tamagotchi!
+                </td>
+                <td data-column="type">
+                    <span class="OP">
+                        OP
+                    </span>
+                </td>
+                <td data-column="artist">
+                    hitomi
+                </td>
+                <td data-column="song" rowspan="2">
+                    GO-GO Tamagotchi!
+                </td>
+            </tr>
+            <tr>
+                <td data-column="type">
+                    <span class="OP">
+                        OP
+                    </span>
+                </td>
+                <td data-column="artist">
+                    Rie Kugimiya
+                </td>
+            </tr>
+            <tr>
+                <td data-column="type">
+                    <span class="ED">
+                        ED
+                    </span>
+                </td>
+                <td data-column="artist">
+                    hitomi
+                </td>
+                <td data-column="song">
+                    RAINBOW
+                </td>
+            </tr>
+            <tr>
+                <td data-column="type">
+                    <span class="ED">
+                        ED
+                    </span>
+                </td>
+                <td data-column="artist">
+                    Ariana Grande feat. Taro Hakase
+                </td>
+                <td data-column="song">
+                    Baby I
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="alt-row" id="ongoing" style="display:none">
+        <thead>
+            <tr>
+                <th data-column="anime" scope="col">
+                    Ongoing Anime
+                </th>
+                <th data-column="type" scope="col">
+                    Type
+                </th>
+                <th data-column="artist" scope="col">
+                    Artist
+                </th>
+                <th data-column="song" scope="col">
+                    Song
+                </th>
+            </tr>
+        </thead>
+    </table>
+    <table class="alt-row" id="movie" style="display:none">
+        <thead>
+            <tr>
+                <th data-column="anime" scope="col">
+                    Movies / OVAs
+                </th>
+                <th data-column="type" scope="col">
+                    Type
+                </th>
+                <th data-column="artist" scope="col">
+                    Artist
+                </th>
+                <th data-column="song" scope="col">
+                    Song
+                </th>
+            </tr>
+        </thead>
+    </table>
+    <table class="alt-row ep-col" id="episode" style="display:none">
+        <thead>
+            <tr>
+                <th data-column="anime" scope="col">
+                    Single Episode Songs
+                </th>
+                <th data-column="episode" scope="col">
+                    Ep
+                </th>
+                <th data-column="type" scope="col">
+                    Type
+                </th>
+                <th data-column="artist" scope="col">
+                    Artist
+                </th>
+                <th data-column="song" scope="col">
+                    Song
+                </th>
+            </tr>
+        </thead>
+    </table>
+    <table class="alt-row ep-col" id="insert" style="display:none">
+        <thead>
+            <tr>
+                <th data-column="anime" scope="col">
+                    Insert Songs
+                </th>
+                <th data-column="episode" scope="col">
+                    Ep
+                </th>
+                <th data-column="type" scope="col">
+                    Type
+                </th>
+                <th data-column="artist" scope="col">
+                    Artist
+                </th>
+                <th data-column="song" scope="col">
+                    Song
+                </th>
+            </tr>
+        </thead>
+    </table>
+    <div class="data" style="display:none">
+        {"newAnime": [
+            ["GO-GO Tamagotchi!", 1, "OP", "GO-GO Tamagotchi!", "hitomi", "14", 2],
+            ["GO-GO Tamagotchi!", ["2"], "OP", "GO-GO Tamagotchi!", "Rie Kugimiya", "14", 4],
+            ["GO-GO Tamagotchi!", 1, "ED", "RAINBOW", "hitomi", "14", 2],
+            ["GO-GO Tamagotchi!", ["2"], "ED", "Baby I", "Ariana Grande feat. Taro Hakase", "14", 4]
+        ]}
+    </div>
+</div>
+<noscript>
+    <style>
+        #tableContainer { display: block; }
+    </style>
+</noscript>

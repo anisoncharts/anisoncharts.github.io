@@ -4,7 +4,7 @@ redirect_from:
   - "artist/f-f/"
 layout: default
 entry-title: >
-  F∞F
+  f*f
 ---
 <head>
     <style>
@@ -12,7 +12,7 @@ entry-title: >
     </style>
 </head>
 <div id="tableContainer">
-    <table class="alt-row" id="anime" style="display:none">
+    <table class="alt-row" id="anime">
         <thead>
             <tr>
                 <th data-column="anime" scope="col">
@@ -29,6 +29,24 @@ entry-title: >
                 </th>
             </tr>
         </thead>
+        <tbody>
+            <tr>
+                <td data-column="anime">
+                    Battle Girl High School
+                </td>
+                <td data-column="type">
+                    <span class="ED">
+                        ED
+                    </span>
+                </td>
+                <td data-column="artist">
+                    f*f
+                </td>
+                <td data-column="song">
+                    Melody Ring
+                </td>
+            </tr>
+        </tbody>
     </table>
     <table class="alt-row" id="ongoing" style="display:none">
         <thead>
@@ -66,7 +84,7 @@ entry-title: >
             </tr>
         </thead>
     </table>
-    <table class="alt-row ep-col" id="episode" style="display:none">
+    <table class="alt-row ep-col" id="episode">
         <thead>
             <tr>
                 <th data-column="anime" scope="col">
@@ -86,6 +104,27 @@ entry-title: >
                 </th>
             </tr>
         </thead>
+        <tbody>
+            <tr>
+                <td data-column="anime">
+                    Battle Girl High School
+                </td>
+                <td data-column="episode">
+                    4
+                </td>
+                <td data-column="type">
+                    <span class="ED">
+                        ED
+                    </span>
+                </td>
+                <td data-column="artist">
+                    f*f
+                </td>
+                <td data-column="song">
+                    Gravity
+                </td>
+            </tr>
+        </tbody>
     </table>
     <table class="alt-row ep-col" id="insert">
         <thead>
@@ -109,29 +148,47 @@ entry-title: >
         </thead>
         <tbody>
             <tr>
-                <td data-column="anime">
-                    I★Chu: Halfway Through the Idol
+                <td data-column="anime" rowspan="2">
+                    Battle Girl High School
                 </td>
                 <td data-column="episode">
-                    1, 6
+                    1, 4
                 </td>
                 <td data-column="type">
                     <span class="IN">
                         IN
                     </span>
                 </td>
-                <td data-column="artist">
-                    F∞F
+                <td data-column="artist" rowspan="2">
+                    f*f
                 </td>
                 <td data-column="song">
-                    Jewelry Dust
+                    Deep-Connect
+                </td>
+            </tr>
+            <tr>
+                <td data-column="episode">
+                    4
+                </td>
+                <td data-column="type">
+                    <span class="IN">
+                        IN
+                    </span>
+                </td>
+                <td data-column="song">
+                    Cat-Cat Romance
                 </td>
             </tr>
         </tbody>
     </table>
     <div class="data" style="display:none">
-        {"insertSongs": [
-            ["I\u2605Chu: Halfway Through the Idol", "1, 6", "IN", "Jewelry Dust", "F\u221eF", "21", 1]
+        {"newAnime": [
+            ["Battle Girl High School", 1, "ED", "Melody Ring", "f*f", "17", 3]
+        ], "specialSongs": [
+            ["Battle Girl High School", "4", "ED", "Gravity", "f*f", "17", 3]
+        ], "insertSongs": [
+            ["Battle Girl High School", "1, 4", "IN", "Deep-Connect", "f*f", "17", 3],
+            ["Battle Girl High School", "4", "IN", "Cat-Cat Romance", "f*f", "17", 3]
         ]}
     </div>
 </div>

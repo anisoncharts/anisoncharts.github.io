@@ -4,7 +4,7 @@ redirect_from:
   - "artist/eclipse/"
 layout: default
 entry-title: >
-  ECLIPSE
+  Eclipse
 ---
 <head>
     <style>
@@ -12,7 +12,7 @@ entry-title: >
     </style>
 </head>
 <div id="tableContainer">
-    <table class="alt-row" id="anime" style="display:none">
+    <table class="alt-row" id="anime">
         <thead>
             <tr>
                 <th data-column="anime" scope="col">
@@ -29,6 +29,34 @@ entry-title: >
                 </th>
             </tr>
         </thead>
+        <tbody>
+            <tr>
+                <td data-column="anime" rowspan="2">
+                    Basquash!
+                </td>
+                <td data-column="type">
+                    <span class="OP">
+                        OP
+                    </span>
+                </td>
+                <td data-column="artist" rowspan="2">
+                    Eclipse
+                </td>
+                <td data-column="song">
+                    nO limiT
+                </td>
+            </tr>
+            <tr>
+                <td data-column="type">
+                    <span class="ED">
+                        ED
+                    </span>
+                </td>
+                <td data-column="song">
+                    Futari no Yakusoku
+                </td>
+            </tr>
+        </tbody>
     </table>
     <table class="alt-row" id="ongoing" style="display:none">
         <thead>
@@ -88,11 +116,53 @@ entry-title: >
         </thead>
         <tbody>
             <tr>
-                <td data-column="anime">
-                    Visual Prison
+                <td data-column="anime" rowspan="4">
+                    Basquash!
                 </td>
                 <td data-column="episode">
-                    6
+                    11
+                </td>
+                <td data-column="type">
+                    <span class="OP">
+                        OP
+                    </span>
+                </td>
+                <td data-column="artist">
+                    Saori Hayami (from Eclipse)
+                </td>
+                <td data-column="song" rowspan="3">
+                    nO limiT
+                </td>
+            </tr>
+            <tr>
+                <td data-column="episode">
+                    12
+                </td>
+                <td data-column="type">
+                    <span class="OP">
+                        OP
+                    </span>
+                </td>
+                <td data-column="artist">
+                    Megumi Nakajima (from Eclipse)
+                </td>
+            </tr>
+            <tr>
+                <td data-column="episode">
+                    13
+                </td>
+                <td data-column="type">
+                    <span class="OP">
+                        OP
+                    </span>
+                </td>
+                <td data-column="artist">
+                    Haruka Tomatsu (from Eclipse)
+                </td>
+            </tr>
+            <tr>
+                <td data-column="episode">
+                    13
                 </td>
                 <td data-column="type">
                     <span class="ED">
@@ -100,15 +170,15 @@ entry-title: >
                     </span>
                 </td>
                 <td data-column="artist">
-                    ECLIPSE
+                    Eclipse
                 </td>
                 <td data-column="song">
-                    Gyokuza no GEMINI
+                    Running On
                 </td>
             </tr>
         </tbody>
     </table>
-    <table class="alt-row ep-col" id="insert">
+    <table class="alt-row ep-col" id="insert" style="display:none">
         <thead>
             <tr>
                 <th data-column="anime" scope="col">
@@ -128,61 +198,16 @@ entry-title: >
                 </th>
             </tr>
         </thead>
-        <tbody>
-            <tr>
-                <td data-column="anime" rowspan="3">
-                    Visual Prison
-                </td>
-                <td data-column="episode">
-                    1
-                </td>
-                <td data-column="type">
-                    <span class="IN">
-                        IN
-                    </span>
-                </td>
-                <td data-column="artist" rowspan="3">
-                    ECLIPSE
-                </td>
-                <td data-column="song">
-                    Guilty†Cross
-                </td>
-            </tr>
-            <tr>
-                <td data-column="episode">
-                    1
-                </td>
-                <td data-column="type">
-                    <span class="IN">
-                        IN
-                    </span>
-                </td>
-                <td data-column="song">
-                    Gyokuza no GEMINI
-                </td>
-            </tr>
-            <tr>
-                <td data-column="episode">
-                    9, 12
-                </td>
-                <td data-column="type">
-                    <span class="IN">
-                        IN
-                    </span>
-                </td>
-                <td data-column="song">
-                    ROYAL CROWN
-                </td>
-            </tr>
-        </tbody>
     </table>
     <div class="data" style="display:none">
-        {"specialSongs": [
-            ["Visual Prison", "6", "ED", "Gyokuza no GEMINI", "ECLIPSE", "21", 4]
-        ], "insertSongs": [
-            ["Visual Prison", "1", "IN", "Guilty\u2020Cross", "ECLIPSE", "21", 4],
-            ["Visual Prison", "1", "IN", "Gyokuza no GEMINI", "ECLIPSE", "21", 4],
-            ["Visual Prison", "9, 12", "IN", "ROYAL CROWN", "ECLIPSE", "21", 4]
+        {"newAnime": [
+            ["Basquash!", 1, "OP", "nO limiT", "Eclipse", "09", 2],
+            ["Basquash!", ["2"], "ED", "Futari no Yakusoku", "Eclipse", "09", 3]
+        ], "specialSongs": [
+            ["Basquash!", "11", "OP", "nO limiT", "Saori Hayami (from Eclipse)", "09", 2],
+            ["Basquash!", "12", "OP", "nO limiT", "Megumi Nakajima (from Eclipse)", "09", 2],
+            ["Basquash!", "13", "OP", "nO limiT", "Haruka Tomatsu (from Eclipse)", "09", 2],
+            ["Basquash!", "13", "ED", "Running On", "Eclipse", "09", 2]
         ]}
     </div>
 </div>
