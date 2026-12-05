@@ -78,7 +78,7 @@
 </noscript>
 {% endif %}
 {% endif %}
-<div class="title{% unless page.directory %} chart-title{% endunless %}{% if page.quickcontrols %} quick-chart-title{% endif %}"{% if page.season %} data-season-chart="true"{% endif %}>
+<div class="title{% unless page.directory %} chart-title{% endunless %}{% if page.quickcontrols %} quick-chart-title{% endif %}"{% if page.season %} data-season-chart="true"{% endif %}{% if page.exact %} data-exact-match="true"{% endif %}>
     <h1{% if page.quickcontrols %} class="visually-hidden"{% endif %}>{% if page.quickcontrols %}{{ current_season }} {{ season_year | plus: 2000 }}{% else %}{{ page.entry-title }}{% endif %}</h1>
 {% if page.quickcontrols %}{% include quickcontrols.html %}{% endif %}
 {% unless page.directory %}

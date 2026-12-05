@@ -635,6 +635,7 @@ var pageUnavailableColumns = [];
 var pageSeasonData = false;
 var pageYearFilterAvailable = false;
 var exactMatchAvailable = false;
+var pageExactMatchLocked = false;
 var pageExactMatch = false;
 var selectedColumns = null;
 var selectedSeasons = null;
@@ -669,6 +670,7 @@ window.onload=function() {
     }
 
     pageSeasonData = $(".chart-title").attr("data-season-chart") === "true";
+    pageExactMatchLocked = $(".chart-title").attr("data-exact-match") === "true";
     pageUnavailableColumns = pageSeasonData ? ["season", "year"] : [];
     initializeChart(JSON.parse($(".data").text()));
 };
@@ -690,7 +692,7 @@ function initializeChart(data) {
     resetDefaultSortStates();
     selectedColumns = filterSettings.columns;
     syncCombinedColumnSelections(false);
-    pageExactMatch = filterSettings.exactMatch;
+    pageExactMatch = pageExactMatchLocked || filterSettings.exactMatch;
     searchQuery = '';
 
     $("#displayType").val(filterSettings.style);
@@ -706,7 +708,8 @@ function initializeChart(data) {
     $("#maxTableWidth").val(tableWidthPercent);
     $("#maxTableWidthValue").text(tableWidthPercent + "%");
     $("#exactMatch").prop("checked", filterSettings.exactMatch);
-    $("#filterExactMatch").prop("checked", pageExactMatch);
+    $("#filterExactMatch").prop("checked", pageExactMatch)
+        .prop("disabled", pageExactMatchLocked);
     $("#defaultExactMatchControl").prop("hidden", false);
     updateColumnSettings();
     updateTableWidth();
@@ -841,6 +844,10 @@ $(document).on("input", "#tableSearch", function () {
 $(document).on("input", "#searchBox", updateMatchFiltersVisibility);
 
 $(document).on("change", "#filterExactMatch", function () {
+    if (pageExactMatchLocked) {
+        $(this).prop("checked", true);
+        return;
+    }
     pageExactMatch = $(this).is(":checked");
     scheduleFilterRender(this);
 });
@@ -926,9 +933,12 @@ $(document).on("change", "#combineAnimeEpisodeType, #combineSongArtist", functio
 
 $(document).on("change", "#exactMatch", function () {
     filterSettings.exactMatch = $(this).is(":checked");
+    saveSetting("exactMatch", String(filterSettings.exactMatch));
+    if (pageExactMatchLocked) {
+        return;
+    }
     pageExactMatch = filterSettings.exactMatch;
     $("#filterExactMatch").prop("checked", pageExactMatch);
-    saveSetting("exactMatch", String(filterSettings.exactMatch));
     scheduleFilterRender(this);
 });
 
