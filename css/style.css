@@ -66,7 +66,7 @@ body {
 	box-sizing: border-box;
 	grid-template-columns: minmax(0, 1fr) auto;
 	align-items: center;
-	column-gap: 2px;
+	column-gap: 6px;
 	padding-left: clamp(0px, calc(75px - 7.5vw), 10px);
 	font-size: 21px;
 }
@@ -148,10 +148,6 @@ body {
 	min-width: 0;
 }
 
-.quick-data-panel {
-	min-width: 0;
-	color: #000;
-}
 
 .quick-search-panel {
 	flex: 1 1 auto;
@@ -565,12 +561,15 @@ td.simple-song-artist {
 	background-color: #fff;
 	border: 0;
 	border-radius: 4px;
-	color: #00468a;
 	cursor: pointer;
 	font-size: 17px;
 	height: 32px;
 	width: 32px;
 	margin: 0 2px;
+}
+
+.chart-control-toggle i {
+	opacity: 0.85;
 }
 
 #settingsToggle {
@@ -973,9 +972,6 @@ html.dark-mode a:link {
 }
 
 .dark-mode .title h1,
-.dark-mode .quick-data-panel {
-	color: #e8e6e3;
-}
 
 .dark-mode .quick-data-selects option,
 .dark-mode #searchField option,
@@ -1057,7 +1053,6 @@ html.dark-mode a:link {
 
 .dark-mode .chart-control-toggle {
 	background-color: #181a1b;
-	color: #79c3ff;
 }
 
 .dark-mode .chart-popover {
