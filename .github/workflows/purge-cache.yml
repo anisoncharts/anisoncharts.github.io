@@ -17,4 +17,4 @@ jobs:
             "https://api.cloudflare.com/client/v4/zones/$CF_ZONE_ID/purge_cache" \
             --header "Authorization: Bearer $CF_API_TOKEN" \
             --header "Content-Type: application/json" \
-            --data '{"prefixes":["https://anisonpreviews.com/data/"]}'
+            --data '{"prefixes":["anisonpreviews.com/data/"]}'
