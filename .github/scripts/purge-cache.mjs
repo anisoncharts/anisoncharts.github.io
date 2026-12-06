@@ -39,18 +39,12 @@ export function changedFiles(previous, current) {
 export function urlsForFiles(files) {
     const urls = new Set();
     for (const file of files) {
+        if (/\.html?$/i.test(file) && file !== 'index.html') continue;
         const encoded = file.split('/').map(encodeURIComponent).join('/');
         urls.add(`${origin}/${encoded}`);
         if (file === 'index.html') {
             urls.add(`${origin}/`);
             urls.add(`${origin}/index`);
-        } else if (file.endsWith('/index.html')) {
-            const directory = encoded.slice(0, -'index.html'.length);
-            urls.add(`${origin}/${directory}`);
-            urls.add(`${origin}/${directory.slice(0, -1)}`);
-            urls.add(`${origin}/${directory}index`);
-        } else if (file.endsWith('.html')) {
-            urls.add(`${origin}/${encoded.slice(0, -'.html'.length)}`);
         }
     }
     return [...urls].sort();
@@ -72,10 +66,10 @@ export async function purgeDeployment(previous, current, purge) {
         console.log(`Purging ${urls.length} URLs for ${changed.length} changed files.`);
         await purgeFiles(urls, purge);
     } else {
-        console.log('No previous manifest: purging /data/ and currently published HTML URLs only.');
-        console.log('Previously deleted HTML URLs and changed non-HTML assets cannot be identified without a baseline.');
+        console.log('No previous manifest: purging /data/ and the home page only.');
+        console.log('Changed non-HTML assets cannot be identified without a baseline.');
         await purge({ prefixes: ['anisonpreviews.com/data/'] });
-        await purgeFiles(urlsForFiles(Object.keys(current.files).filter(name => name.endsWith('.html'))), purge);
+        await purgeFiles(urlsForFiles(['index.html']), purge);
     }
 }
 
@@ -174,19 +168,34 @@ async function deployedManifest(event, repoApi, token, temporary) {
     };
 }
 
-export async function purgeCloudflare(payload) {
+export async function purgeCloudflare(payload, sleep = ms => new Promise(resolve => setTimeout(resolve, ms))) {
     const zone = required('CF_ZONE_ID');
-    const response = await fetch(`https://api.cloudflare.com/client/v4/zones/${encodeURIComponent(zone)}/purge_cache`, {
-        method: 'POST',
-        headers: {
-            Authorization: `Bearer ${required('CF_API_TOKEN')}`,
-            'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(payload),
-    });
-    const result = await response.json();
-    if (!response.ok || result.success !== true) {
-        throw new Error(`Cloudflare purge failed (${response.status}): ${JSON.stringify(result.errors)}`);
+    for (let attempt = 0; ; attempt++) {
+        const response = await fetch(`https://api.cloudflare.com/client/v4/zones/${encodeURIComponent(zone)}/purge_cache`, {
+            method: 'POST',
+            headers: {
+                Authorization: `Bearer ${required('CF_API_TOKEN')}`,
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(payload),
+        });
+        if (response.status === 429 && attempt < 4) {
+            const retryAfter = response.headers.get('retry-after');
+            const seconds = retryAfter && /^\d+$/.test(retryAfter) ? Number(retryAfter) : null;
+            const date = retryAfter && seconds === null ? Date.parse(retryAfter) : NaN;
+            const delay = seconds !== null ? seconds * 1000 :
+                Number.isFinite(date) ? date - Date.now() : Math.min(12000 * 2 ** attempt, 60000);
+            if (delay > 300000) throw new Error('Cloudflare retry delay exceeds five minutes');
+            const wait = Math.max(1000, delay);
+            console.log(`Cloudflare rate limit reached; retrying in ${Math.ceil(wait / 1000)} seconds.`);
+            await sleep(wait);
+            continue;
+        }
+        const result = await response.json();
+        if (!response.ok || result.success !== true) {
+            throw new Error(`Cloudflare purge failed (${response.status}): ${JSON.stringify(result.errors)}`);
+        }
+        return;
     }
 }
 
