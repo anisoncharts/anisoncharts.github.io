@@ -9,8 +9,7 @@ const origin = 'https://anisonpreviews.com';
 const githubApi = 'https://api.github.com';
 
 function trackedFile(name) {
-    return !name.startsWith('anime/') && !name.startsWith('artist/') &&
-        (!/\.html?$/i.test(name) || name === 'index.html');
+    return !name.startsWith('anime/') && !name.startsWith('artist/');
 }
 
 export async function fileManifest(directory) {

@@ -704,6 +704,7 @@ var pageHasSeasonMetadata = false;
 var pageHasYearMetadata = false;
 var pageUnavailableColumns = [];
 var pageSeasonData = false;
+var pageYearPage = false;
 var pageYearFilterAvailable = false;
 var exactMatchAvailable = false;
 var pageExactMatchLocked = false;
@@ -745,6 +746,7 @@ window.onload=function() {
     var dataElement = $(".data");
     var dataSource = dataElement.attr("data-source");
     var dataYear = dataElement.attr("data-year");
+    pageYearPage = !!dataYear;
     pageUnavailableColumns = pageSeasonData ? ["season", "year"] : dataYear ? ["year"] : [];
     if (!dataSource) {
         initializeChart(JSON.parse(dataElement.text()));
@@ -1429,7 +1431,12 @@ function unpinSettingsPopover() {
 // Year range controls
 function initializeYearFilters(rows) {
     var yearRange = ChartFilters.getYearRange(rows);
-    pageYearFilterAvailable = !!yearRange &&
+    var yearControl = document.getElementById("year");
+    var seasonControl = document.getElementById("season");
+    var fixedQuickYear = !!document.querySelector(".quick-data-controls") &&
+        !pageSiteSearch && yearControl && yearControl.value !== "All" &&
+        seasonControl && seasonControl.value === "Year";
+    pageYearFilterAvailable = !pageYearPage && !fixedQuickYear && !!yearRange &&
         (!pageSeasonData || !ChartFilters.isYearRangeLocked(yearRange));
     if (!pageYearFilterAvailable) {
         currentYearRange = null;
