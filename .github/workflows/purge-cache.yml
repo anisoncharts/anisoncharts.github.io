@@ -1,20 +1,35 @@
-name: Purge data cache
+name: Purge changed site files
 
 on:
   deployment_status:
 
+permissions:
+  actions: read
+  contents: read
+
+concurrency:
+  group: purge-pages-cache
+  cancel-in-progress: false
+  queue: max
+
 jobs:
   purge:
-    if: github.event.deployment_status.state == 'success'
+    if: github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'github-pages'
     runs-on: ubuntu-latest
     steps:
-      - name: Purge data files
+      - uses: actions/checkout@v4
+      - name: Compare deployed files and purge cache
+        id: purge
         env:
+          GH_TOKEN: ${{ github.token }}
           CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
           CF_ZONE_ID: ${{ secrets.CF_ZONE_ID }}
-        run: |
-          curl --fail-with-body --request POST \
-            "https://api.cloudflare.com/client/v4/zones/$CF_ZONE_ID/purge_cache" \
-            --header "Authorization: Bearer $CF_API_TOKEN" \
-            --header "Content-Type: application/json" \
-            --data '{"prefixes":["anisonpreviews.com/data/"]}'
+        run: node .github/scripts/purge-cache.mjs
+      - name: Save deployed file manifest
+        if: steps.purge.outputs.manifest != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: pages-cache-manifest
+          path: ${{ steps.purge.outputs.manifest }}
+          retention-days: 90
+          if-no-files-found: error

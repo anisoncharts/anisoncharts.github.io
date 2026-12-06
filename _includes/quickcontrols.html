@@ -6,30 +6,23 @@
         <span class="quick-select">
           <select id="season">
             <option value="Year">Year</option>
-            {% for season in seasons %}
-              <option value="{{ season }}"
-                {% if season == current_season %}selected="selected"{% endif %}>
-                {{ season }}
-              </option>
-            {% endfor %}
+            {%- for season in seasons %}
+            <option value="{{ season }}"{% if season == current_season %} selected="selected"{% endif %}>{{ season }}</option>
+            {%- endfor %}
           </select>
         </span>
         <label class="visually-hidden" for="year">Year</label>
         <span class="quick-select">
           <select id="year">
-            {% for year in (1990..start_year) reversed %}
-              {% assign value = year | modulo: 100 %}
-              <option value="{{ value | prepend: '00' | slice: -2, 2 }}"
-                {% if value == season_year %}selected="selected"{% endif %}>
-                {{ year }}
-              </option>
-            {% endfor %}
+            {%- for year in (1990..start_year) reversed %}
+            {%- assign value = year | modulo: 100 %}
+            <option value="{{ value | prepend: '00' | slice: -2, 2 }}"{% if value == season_year %} selected="selected"{% endif %}>{{ year }}</option>
+            {%- endfor %}
             <option value="All">All</option>
           </select>
         </span>
       </div>
     </section>
-
     <section class="quick-data-panel quick-search-panel" aria-label="Search all songs">
       <form id="searchForm" role="search">
         <label class="visually-hidden" for="searchBox">Search all songs</label>

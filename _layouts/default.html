@@ -10,18 +10,17 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
-{% if page.directory %}
+{% if page.directory -%}
 <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.13.11/css/jquery.dataTables.css">
 <link rel="stylesheet" type="text/css" href="{{ site.baseurl }}/css/directory.css">
 <script type="text/javascript" charset="utf8" src="https://cdn.datatables.net/1.13.11/js/jquery.dataTables.js"></script>
 <script defer src="{{ site.baseurl }}/js/directory.js"></script>
-{% endif %}
+{% endif -%}
 <script defer src="{{ site.baseurl }}/js/chart.js"></script>
-{% if page.quickcontrols %}
+{% if page.quickcontrols -%}
 <script defer src="{{ site.baseurl }}/js/load.js"></script>
-{% endif %}
+{% endif -%}
 </head>
-
 <body>
 <div class="topnav" id="topnav">
     <div class="topnav-container">
@@ -48,46 +47,45 @@
         </a>
     </div>
 </div>
-
 <script>if (typeof initializeTopNav === "function") initializeTopNav();</script>
 <main>
 <div id="content" role="main">
 <p id="themeStatus" role="status" hidden></p>
-{% if page.quickcontrols %}
-{% assign start_year = "now" | date: "%Y" | plus: 1 %}
-{% assign current_month = "now" | date: "%-m" | plus: 0 %}
-{% assign seasons = "Winter,Spring,Summer,Fall" | split: "," %}
-{% assign season_year = "now" | date: "%y" | plus: 0 %}
-{% if current_month <= 3 %}
-  {% assign current_season = "Winter" %}
-{% elsif current_month <= 6 %}
-  {% assign current_season = "Spring" %}
-{% elsif current_month <= 9 %}
-  {% assign current_season = "Summer" %}
-{% elsif current_month <= 11 %}
-  {% assign current_season = "Fall" %}
-{% else %}
-  {% assign current_season = "Winter" %}
-  {% assign season_year = season_year | plus: 1 %}
-{% endif %}
-{% if page.url == "/" %}
-{% capture season_url %}{{ site.baseurl }}/{{ current_season | downcase }}-{{ season_year | plus: 2000 }}{% endcapture %}
+{% if page.quickcontrols -%}
+{% assign start_year = "now" | date: "%Y" | plus: 1 -%}
+{% assign current_month = "now" | date: "%-m" | plus: 0 -%}
+{% assign seasons = "Winter,Spring,Summer,Fall" | split: "," -%}
+{% assign season_year = "now" | date: "%y" | plus: 0 -%}
+{% if current_month <= 3 -%}
+  {% assign current_season = "Winter" -%}
+{% elsif current_month <= 6 -%}
+  {% assign current_season = "Spring" -%}
+{% elsif current_month <= 9 -%}
+  {% assign current_season = "Summer" -%}
+{% elsif current_month <= 11 -%}
+  {% assign current_season = "Fall" -%}
+{% else -%}
+  {% assign current_season = "Winter" -%}
+  {% assign season_year = season_year | plus: 1 -%}
+{% endif -%}
+{% if page.url == "/" -%}
+{% capture season_url %}{{ site.baseurl }}/{{ current_season | downcase }}-{{ season_year | plus: 2000 }}{% endcapture -%}
 <noscript>
   <meta http-equiv="refresh" content="0;url={{ season_url }}">
   <p>JavaScript is required for quick controls. <a href="{{ season_url }}">View the current season</a>.</p>
 </noscript>
-{% endif %}
-{% endif %}
+{% endif -%}
+{% endif -%}
 <div class="title{% unless page.directory %} chart-title{% endunless %}{% if page.quickcontrols %} quick-chart-title{% endif %}"{% if page.season %} data-season-chart="true"{% endif %}{% if page.exact %} data-exact-match="true"{% endif %}>
     <h1{% if page.quickcontrols %} class="visually-hidden"{% endif %}>{% if page.quickcontrols %}{{ current_season }} {{ season_year | plus: 2000 }}{% else %}{{ page.entry-title }}{% endif %}</h1>
-{% if page.quickcontrols %}{% include quickcontrols.html %}{% endif %}
-{% unless page.directory %}
-{% include filters.html %}
-{% endunless %}
+{% if page.quickcontrols %}{% include quickcontrols.html %}{% endif -%}
+{% unless page.directory -%}
+{% include filters.html -%}
+{% endunless -%}
 </div>
-{% unless page.directory %}
+{% unless page.directory -%}
 <p id="chartFilterStatus" role="status" hidden>No songs found using the current filters.</p>
-{% endunless %}
+{% endunless -%}
 {{ content }}
 <br>
 </main>
