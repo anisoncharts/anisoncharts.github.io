@@ -1,10 +1,6 @@
+url: https://anisonpreviews.com
 permalink: /:title.html
 
-gems:
+plugins:
   - jekyll-redirect-from
   - jekyll-sitemap
-
-whitelist:
-  - jekyll-redirect-from
-  - jekyll-sitemap
-
