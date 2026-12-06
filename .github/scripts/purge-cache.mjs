@@ -73,6 +73,28 @@ export async function purgeDeployment(previous, current, purge) {
     }
 }
 
+export function pagesRunFromEvent(event) {
+    const run = event.workflow_run;
+    if (!run || !Number.isSafeInteger(run.id) || run.id <= 0 ||
+        !Number.isSafeInteger(run.run_attempt) || run.run_attempt <= 0 ||
+        !/^[a-f0-9]{40}$/.test(run.head_sha) ||
+        !Number.isFinite(Date.parse(run.updated_at)) || run.conclusion !== 'success') {
+        throw new Error('Invalid successful Pages workflow run');
+    }
+    return run;
+}
+
+export function alreadyCovered(previous, run) {
+    return previous && (previous.deployedAt > run.updated_at ||
+        (previous.pagesRunId === run.id && previous.pagesRunAttempt === run.run_attempt));
+}
+
+export function eligibleBaselineRun(run) {
+    return run.status === 'completed' && run.conclusion === 'success' &&
+        run.path === '.github/workflows/purge-cache.yml' &&
+        ['deployment_status', 'workflow_run'].includes(run.event);
+}
+
 function required(name) {
     const value = process.env[name];
     if (!value) throw new Error(`Missing ${name}`);
@@ -109,8 +131,7 @@ async function latestManifest(repoApi, token, temporary) {
         for (const artifact of data.artifacts) {
             if (artifact.expired) continue;
             const run = await githubJson(`${repoApi}/actions/runs/${artifact.workflow_run.id}`, token);
-            if (run.status !== 'completed' || run.conclusion !== 'success' ||
-                run.path !== '.github/workflows/purge-cache.yml' || run.event !== 'deployment_status') continue;
+            if (!eligibleBaselineRun(run)) continue;
             const zip = path.join(temporary, 'manifest.zip');
             await downloadArtifact(repoApi, artifact.id, token, zip);
             const content = execFileSync('unzip', ['-p', zip, 'manifest.json'], { encoding: 'utf8' });
@@ -122,7 +143,7 @@ async function latestManifest(repoApi, token, temporary) {
             }
             for (const status of ['failure', 'cancelled']) {
                 const runs = await githubJson(
-                    `${repoApi}/actions/workflows/purge-cache.yml/runs?event=deployment_status&status=${status}&per_page=1`,
+                    `${repoApi}/actions/workflows/purge-cache.yml/runs?status=${status}&per_page=1`,
                     token,
                 );
                 if (runs.workflow_runs.some(item => item.created_at > artifact.created_at)) {
@@ -136,17 +157,13 @@ async function latestManifest(repoApi, token, temporary) {
     }
 }
 
-async function deployedManifest(event, repoApi, token, temporary) {
-    const deploymentUrl = new URL(event.deployment_status.log_url);
-    const expectedPath = `/${process.env.GITHUB_REPOSITORY}/actions/runs/`;
-    if (deploymentUrl.origin !== 'https://github.com' || !deploymentUrl.pathname.startsWith(expectedPath)) {
-        throw new Error('Deployment status does not identify a GitHub Actions run');
+async function deployedManifest(eventRun, repoApi, token, temporary) {
+    const run = await githubJson(`${repoApi}/actions/runs/${eventRun.id}`, token);
+    if (run.head_sha !== eventRun.head_sha || run.path !== 'dynamic/pages/pages-build-deployment' ||
+        run.conclusion !== 'success' || run.run_attempt !== eventRun.run_attempt) {
+        throw new Error('Pages workflow run does not match the successful event');
     }
-    const runId = deploymentUrl.pathname.slice(expectedPath.length).split('/')[0];
-    if (!/^\d+$/.test(runId)) throw new Error('Invalid deployment run ID');
-    const run = await githubJson(`${repoApi}/actions/runs/${runId}`, token);
-    if (run.head_sha !== event.deployment.sha) throw new Error('Deployment run SHA does not match deployment');
-    const artifacts = await githubJson(`${repoApi}/actions/runs/${runId}/artifacts?per_page=100`, token);
+    const artifacts = await githubJson(`${repoApi}/actions/runs/${eventRun.id}/artifacts?per_page=100`, token);
     const pages = artifacts.artifacts.filter(item => item.name === 'github-pages' && !item.expired);
     if (pages.length !== 1) throw new Error('Expected exactly one available GitHub Pages artifact');
 
@@ -162,8 +179,9 @@ async function deployedManifest(event, repoApi, token, temporary) {
     if (!files['index.html']) throw new Error('Pages artifact has no index.html');
     return {
         version: 1,
-        deploymentId: event.deployment.id,
-        deployedAt: event.deployment_status.created_at,
+        pagesRunId: eventRun.id,
+        pagesRunAttempt: eventRun.run_attempt,
+        deployedAt: eventRun.updated_at,
         files,
     };
 }
@@ -204,16 +222,13 @@ async function main() {
     const repoApi = `${githubApi}/repos/${required('GITHUB_REPOSITORY')}`;
     const token = required('GH_TOKEN');
     const temporary = await fs.mkdtemp(path.join(os.tmpdir(), 'pages-purge-'));
+    const run = pagesRunFromEvent(event);
     const previous = await latestManifest(repoApi, token, temporary);
-    if (!Number.isFinite(Date.parse(event.deployment_status.created_at))) {
-        throw new Error('Invalid deployment status timestamp');
-    }
-    if (previous && (previous.deployedAt > event.deployment_status.created_at ||
-        previous.deploymentId === event.deployment.id)) {
+    if (alreadyCovered(previous, run)) {
         console.log('Deployment is already covered by a newer or identical manifest.');
         return;
     }
-    const current = await deployedManifest(event, repoApi, token, temporary);
+    const current = await deployedManifest(run, repoApi, token, temporary);
     await purgeDeployment(previous, current, purgeCloudflare);
     const manifestPath = path.join(temporary, 'manifest.json');
     await fs.writeFile(manifestPath, JSON.stringify(current));
