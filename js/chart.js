@@ -180,6 +180,20 @@ var ChartFilters = (function () {
         return Array.isArray(row) && row.length > 5 ? normalizeYear(row[5]) : null;
     }
 
+    function yearRowWithMetadata(row, year) {
+        if (!Array.isArray(row) || row.length < 5 || row.length > 7) {
+            throw new Error("Invalid year data row.");
+        }
+        var season = row.length > 5 ? row[row.length - 1] : null;
+        if (row.length === 6 && typeof season === "string" && /^https?:\/\//i.test(season)) {
+            season = null;
+        }
+        if (season != null && [1, 2, 3, 4, 5, 6].indexOf(Number(season)) < 0) {
+            throw new Error("Invalid season in year data row.");
+        }
+        return row.slice(0, 5).concat([String(year), season]);
+    }
+
     function getSeasonValue(row) {
         var code = seasonCode(row);
         if (code === 6) {
@@ -641,6 +655,7 @@ var ChartFilters = (function () {
         hasSeasonMetadata: hasSeasonMetadata,
         hasYearMetadata: hasYearMetadata,
         getYearValue: getYearValue,
+        yearRowWithMetadata: yearRowWithMetadata,
         getSeasonValue: getSeasonValue,
         getSeasonSortValue: getSeasonSortValue,
         getOverlappingYearHandle: getOverlappingYearHandle,
@@ -727,8 +742,41 @@ window.onload=function() {
 
     pageSeasonData = $(".chart-title").attr("data-season-chart") === "true";
     pageExactMatchLocked = $(".chart-title").attr("data-exact-match") === "true";
-    pageUnavailableColumns = pageSeasonData ? ["season", "year"] : [];
-    initializeChart(JSON.parse($(".data").text()));
+    var dataElement = $(".data");
+    var dataSource = dataElement.attr("data-source");
+    var dataYear = dataElement.attr("data-year");
+    pageUnavailableColumns = pageSeasonData ? ["season", "year"] : dataYear ? ["year"] : [];
+    if (!dataSource) {
+        initializeChart(JSON.parse(dataElement.text()));
+        return;
+    }
+    fetch(dataSource).then(function (response) {
+        if (!response.ok) {
+            throw new Error("Failed to load " + dataSource + ": " + response.status);
+        }
+        return response.json();
+    }).then(function (data) {
+        var valid = data && Object.keys(dict).every(function (section) {
+            return Array.isArray(data[section]) && data[section].every(function (row) {
+                return Array.isArray(row) && row.length >= 5;
+            });
+        });
+        if (!valid) {
+            throw new Error("Invalid chart data from " + dataSource);
+        }
+        if (dataYear) {
+            Object.keys(dict).forEach(function (section) {
+                data[section] = data[section].map(function (row) {
+                    return ChartFilters.yearRowWithMetadata(row, dataYear);
+                });
+            });
+        }
+        initializeChart(data);
+    }).catch(function (error) {
+        console.error(error);
+        $(".chart-controls").hide();
+        $("#tableContainer").show();
+    });
 };
 
 function initializeChart(data) {

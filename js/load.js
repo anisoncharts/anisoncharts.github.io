@@ -81,10 +81,7 @@
                 if (isFullData || season !== "Year") {
                     return row;
                 }
-                return row.slice(0, 5).concat([
-                    String(year),
-                    row[5]
-                ]);
+                return ChartFilters.yearRowWithMetadata(row, year);
             });
         });
         return result;
