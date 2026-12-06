@@ -12,8 +12,32 @@ function trackedFile(name) {
     return !name.startsWith('anime/') && !name.startsWith('artist/');
 }
 
-export async function fileManifest(directory) {
+export async function redirectFilesToIgnore(directory) {
+    let redirects;
+    try {
+        redirects = JSON.parse(await fs.readFile(path.join(directory, 'redirects.json'), 'utf8'));
+    } catch (error) {
+        if (error.code === 'ENOENT') return [];
+        throw error;
+    }
+    if (!redirects || typeof redirects !== 'object' || Array.isArray(redirects)) {
+        throw new Error('Invalid redirects.json in Pages artifact');
+    }
+
+    const ignored = new Set();
+    for (const [source, destination] of Object.entries(redirects)) {
+        const target = new URL(destination, origin).pathname;
+        if (!/^\/(?:anime|artist)(?:\/|$)/.test(target)) continue;
+        const sourcePath = new URL(source, origin).pathname;
+        const relative = sourcePath.replace(/^\/+|\/+$/g, '');
+        ignored.add(relative ? `${relative}/index.html` : 'index.html');
+    }
+    return [...ignored].sort();
+}
+
+export async function fileManifest(directory, ignoredFiles = []) {
     const files = {};
+    const ignored = new Set(ignoredFiles);
     async function visit(relative) {
         const entries = await fs.readdir(path.join(directory, relative), { withFileTypes: true });
         for (const entry of entries) {
@@ -23,7 +47,7 @@ export async function fileManifest(directory) {
                 if (name === 'anime' || name === 'artist') continue;
                 await visit(name);
             } else if (entry.isFile()) {
-                if (!trackedFile(name)) continue;
+                if (!trackedFile(name) || ignored.has(name)) continue;
                 const hash = createHash('sha256');
                 for await (const chunk of createReadStream(fullPath)) hash.update(chunk);
                 files[name] = hash.digest('hex');
@@ -36,16 +60,18 @@ export async function fileManifest(directory) {
     return files;
 }
 
-export function changedFiles(previous, current) {
+export function changedFiles(previous, current, ignoredFiles = []) {
+    const ignored = new Set(ignoredFiles);
     return [...new Set([...Object.keys(previous), ...Object.keys(current)])]
-        .filter(name => trackedFile(name) && previous[name] !== current[name])
+        .filter(name => trackedFile(name) && !ignored.has(name) && previous[name] !== current[name])
         .sort();
 }
 
-export function urlsForFiles(files) {
+export function urlsForFiles(files, ignoredFiles = []) {
     const urls = new Set();
+    const ignored = new Set(ignoredFiles);
     for (const file of files) {
-        if (!trackedFile(file)) continue;
+        if (!trackedFile(file) || ignored.has(file)) continue;
         const encoded = file.split('/').map(encodeURIComponent).join('/');
         urls.add(`${origin}/${encoded}`);
         if (file === 'index.html') {
@@ -70,8 +96,9 @@ export async function purgeFiles(urls, purge) {
 
 export async function purgeDeployment(previous, current, purge) {
     if (previous) {
-        const changed = changedFiles(previous.files, current.files);
-        const urls = urlsForFiles(changed);
+        const ignoredRedirectFiles = current.ignoredRedirectFiles || [];
+        const changed = changedFiles(previous.files, current.files, ignoredRedirectFiles);
+        const urls = urlsForFiles(changed, ignoredRedirectFiles);
         console.log(`Purging ${urls.length} URLs for ${changed.length} changed files.`);
         if (changed.length) {
             console.log('Changed built files:');
@@ -156,6 +183,9 @@ export async function latestManifest(repoApi, token, temporary) {
             const manifest = JSON.parse(await fs.readFile(path.join(temporary, 'manifest.json'), 'utf8'));
             if (manifest.version !== 1 || !Number.isFinite(Date.parse(manifest.deployedAt)) ||
                 !manifest.files || typeof manifest.files !== 'object' || Array.isArray(manifest.files) ||
+                (manifest.ignoredRedirectFiles !== undefined &&
+                    (!Array.isArray(manifest.ignoredRedirectFiles) ||
+                        !manifest.ignoredRedirectFiles.every(file => typeof file === 'string'))) ||
                 !Object.values(manifest.files).every(value => typeof value === 'string' && /^[a-f0-9]{64}$/.test(value))) {
                 throw new Error('Invalid saved Pages manifest');
             }
@@ -193,7 +223,8 @@ async function deployedManifest(eventRun, repoApi, token, temporary) {
     await downloadArtifact(repoApi, pages[0].id, token, zip);
     execFileSync('unzip', ['-q', zip, '-d', archiveDir]);
     execFileSync('tar', ['-xf', path.join(archiveDir, 'artifact.tar'), '-C', siteDir]);
-    const files = await fileManifest(siteDir);
+    const ignoredRedirectFiles = await redirectFilesToIgnore(siteDir);
+    const files = await fileManifest(siteDir, ignoredRedirectFiles);
     if (!files['index.html']) throw new Error('Pages artifact has no index.html');
     return {
         version: 1,
@@ -201,6 +232,7 @@ async function deployedManifest(eventRun, repoApi, token, temporary) {
         pagesRunAttempt: eventRun.run_attempt,
         deployedAt: eventRun.updated_at,
         files,
+        ignoredRedirectFiles,
     };
 }
 
