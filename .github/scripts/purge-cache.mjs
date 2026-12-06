@@ -8,6 +8,11 @@ import { fileURLToPath } from 'node:url';
 const origin = 'https://anisonpreviews.com';
 const githubApi = 'https://api.github.com';
 
+function trackedFile(name) {
+    return !name.startsWith('anime/') && !name.startsWith('artist/') &&
+        (!/\.html?$/i.test(name) || name === 'index.html');
+}
+
 export async function fileManifest(directory) {
     const files = {};
     async function visit(relative) {
@@ -16,8 +21,10 @@ export async function fileManifest(directory) {
             const name = relative ? `${relative}/${entry.name}` : entry.name;
             const fullPath = path.join(directory, name);
             if (entry.isDirectory()) {
+                if (name === 'anime' || name === 'artist') continue;
                 await visit(name);
             } else if (entry.isFile()) {
+                if (!trackedFile(name)) continue;
                 const hash = createHash('sha256');
                 for await (const chunk of createReadStream(fullPath)) hash.update(chunk);
                 files[name] = hash.digest('hex');
@@ -32,14 +39,14 @@ export async function fileManifest(directory) {
 
 export function changedFiles(previous, current) {
     return [...new Set([...Object.keys(previous), ...Object.keys(current)])]
-        .filter(name => previous[name] !== current[name])
+        .filter(name => trackedFile(name) && previous[name] !== current[name])
         .sort();
 }
 
 export function urlsForFiles(files) {
     const urls = new Set();
     for (const file of files) {
-        if (/\.html?$/i.test(file) && file !== 'index.html') continue;
+        if (!trackedFile(file)) continue;
         const encoded = file.split('/').map(encodeURIComponent).join('/');
         urls.add(`${origin}/${encoded}`);
         if (file === 'index.html') {
@@ -122,7 +129,7 @@ async function downloadArtifact(repoApi, artifactId, token, destination) {
     await fs.writeFile(destination, Buffer.from(await response.arrayBuffer()));
 }
 
-async function latestManifest(repoApi, token, temporary) {
+export async function latestManifest(repoApi, token, temporary) {
     for (let page = 1; ; page++) {
         const data = await githubJson(
             `${repoApi}/actions/artifacts?name=pages-cache-manifest&per_page=100&page=${page}`,
@@ -134,8 +141,8 @@ async function latestManifest(repoApi, token, temporary) {
             if (!eligibleBaselineRun(run)) continue;
             const zip = path.join(temporary, 'manifest.zip');
             await downloadArtifact(repoApi, artifact.id, token, zip);
-            const content = execFileSync('unzip', ['-p', zip, 'manifest.json'], { encoding: 'utf8' });
-            const manifest = JSON.parse(content);
+            execFileSync('unzip', ['-oq', zip, 'manifest.json', '-d', temporary]);
+            const manifest = JSON.parse(await fs.readFile(path.join(temporary, 'manifest.json'), 'utf8'));
             if (manifest.version !== 1 || !Number.isFinite(Date.parse(manifest.deployedAt)) ||
                 !manifest.files || typeof manifest.files !== 'object' || Array.isArray(manifest.files) ||
                 !Object.values(manifest.files).every(value => typeof value === 'string' && /^[a-f0-9]{64}$/.test(value))) {
