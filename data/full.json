@@ -1088,7 +1088,7 @@
       2
     ],
     [
-      "A.I.C.O.: Incarnation",
+      "A.I.C.O. Incarnation",
       1,
       "OP",
       "A.I.C.O.",
@@ -1097,7 +1097,7 @@
       1
     ],
     [
-      "A.I.C.O.: Incarnation",
+      "A.I.C.O. Incarnation",
       1,
       "ED",
       "Michi no Kanata",
@@ -51112,7 +51112,7 @@
       2
     ],
     [
-      "JoJo no Kimyou na Bouken: Stardust Crusaders 2nd Season",
+      "JoJo no Kimyou na Bouken: Stardust Crusaders - Egypt-hen",
       1,
       "OP",
       "JoJo Sono Chi no Kioku ~end of THE WORLD~",
@@ -51121,7 +51121,7 @@
       1
     ],
     [
-      "JoJo no Kimyou na Bouken: Stardust Crusaders 2nd Season",
+      "JoJo no Kimyou na Bouken: Stardust Crusaders - Egypt-hen",
       1,
       "ED",
       "LAST TRAIN HOME",
@@ -51130,7 +51130,7 @@
       1
     ],
     [
-      "JoJo no Kimyou na Bouken: Stardust Crusaders 2nd Season",
+      "JoJo no Kimyou na Bouken: Stardust Crusaders - Egypt-hen",
       [
         "2"
       ],
@@ -141842,7 +141842,7 @@
       4
     ],
     [
-      "JoJo no Kimyou na Bouken: Stardust Crusaders 2nd Season",
+      "JoJo no Kimyou na Bouken: Stardust Crusaders - Egypt-hen",
       "6",
       "ED",
       "Akuyaku♢Kyousoukyoku ~Oingo to Boingo~",
@@ -163129,6 +163129,15 @@
   ],
   "insertSongs": [
     [
+      "\"Anata wo Hitokoto de Arawashite Kudasai\" no Shitsumon ga Nigate da.",
+      "1",
+      "IN",
+      "Kazaguruma",
+      "The Songbards",
+      "22",
+      1
+    ],
+    [
       "#Compass 2.0: Sentou Setsuri Kaiseki System",
       "1, 6",
       "IN",
@@ -164773,15 +164782,6 @@
       "Rainy Cocoa",
       "",
       "19",
-      1
-    ],
-    [
-      "Anata wo Hitokoto de Arawashite Kudasai: no Shitsumon ga Nigate da.",
-      "1",
-      "IN",
-      "Kazaguruma",
-      "The Songbards",
-      "22",
       1
     ],
     [
@@ -201660,15 +201660,6 @@
       3
     ],
     [
-      "Alice In Deadly School",
-      null,
-      "ED",
-      "Sotsugyou Shashin",
-      "Mina Kuryu",
-      "21",
-      1
-    ],
-    [
       "Alice in Cyberland",
       null,
       "OP",
@@ -201685,6 +201676,15 @@
       "Yoko Asada with Kae Araki, Yuko Miyamura",
       "96",
       4
+    ],
+    [
+      "Alice in Deadly School",
+      null,
+      "ED",
+      "Sotsugyou Shashin",
+      "Mina Kuryu",
+      "21",
+      1
     ],
     [
       "Alice to Therese no Maboroshi Koujou",
