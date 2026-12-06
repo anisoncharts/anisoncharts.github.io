@@ -59,7 +59,10 @@ export function urlsForFiles(files) {
 
 export async function purgeFiles(urls, purge) {
     for (let i = 0; i < urls.length; i += 100) {
-        await purge({ files: urls.slice(i, i + 100) });
+        const batch = urls.slice(i, i + 100);
+        await purge({ files: batch });
+        console.log('Cloudflare accepted purge for URLs:');
+        for (const url of batch) console.log(`  ${url}`);
         if (i + 100 < urls.length) {
             await new Promise(resolve => setTimeout(resolve, 150));
         }
@@ -71,11 +74,20 @@ export async function purgeDeployment(previous, current, purge) {
         const changed = changedFiles(previous.files, current.files);
         const urls = urlsForFiles(changed);
         console.log(`Purging ${urls.length} URLs for ${changed.length} changed files.`);
+        if (changed.length) {
+            console.log('Changed built files:');
+            for (const name of changed) {
+                const status = !Object.hasOwn(previous.files, name) ? 'added' :
+                    !Object.hasOwn(current.files, name) ? 'deleted' : 'modified';
+                console.log(`  ${status}: ${JSON.stringify(name)}`);
+            }
+        }
         await purgeFiles(urls, purge);
     } else {
         console.log('No previous manifest: purging /data/ and the home page only.');
         console.log('Changed non-HTML assets cannot be identified without a baseline.');
         await purge({ prefixes: ['anisonpreviews.com/data/'] });
+        console.log('Cloudflare accepted purge for prefix: anisonpreviews.com/data/');
         await purgeFiles(urlsForFiles(['index.html']), purge);
     }
 }
