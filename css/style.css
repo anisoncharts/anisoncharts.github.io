@@ -508,6 +508,14 @@ td[data-column="songArtist"] {
 	);
 }
 
+td[data-column="artist"],
+td[data-column="song"],
+td[data-column="anime"] {
+	overflow-wrap: break-word;
+	word-break: break-word;
+	hyphens: auto;
+}
+
 td.simple-song-artist {
 	text-align: center;
 }
