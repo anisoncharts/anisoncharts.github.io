@@ -824,6 +824,10 @@ td.simple-song-artist {
     margin-right: clamp(0px, calc(75px - 7.5vw), 10px);
 }
 
+#settingsToggle {
+	margin-right: clamp(0px, calc(15px - 1.5vw), 2px);
+}
+
 /* Seasons table */
 #seasonTable td:first-child {
     width: 10%;

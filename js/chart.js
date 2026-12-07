@@ -1945,7 +1945,7 @@ function createTableHead(tableName, displayType, allowSorting, columns) {
     var content = "<thead><tr>";
     var state = tableSortStates[tableName];
     var animeLabel = tableName === "ongoing" ? "Ongoing Anime" :
-        tableName === "movie" ? "Movies / OVAs" :
+        tableName === "movie" ? "Movie / OVA" :
         tableName === "episode" ? "Single Episode Songs" :
         tableName === "insert" ? "Insert Songs" : "Anime";
     if (displayType === "normal") {
@@ -2001,6 +2001,7 @@ var TableSort = (function () {
         if (
             normalized === "anime" ||
             normalized === "ongoing anime" ||
+            normalized === "movie/ova" ||
             normalized === "movies/ovas" ||
             normalized === "single episode songs" ||
             normalized === "insert songs"
