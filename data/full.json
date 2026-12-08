@@ -76156,12 +76156,12 @@
       2
     ],
     [
-      "Mon-Soni! D'Artagnan no Idol Sengen",
+      "MonHun Nikki Girigiri Airou Mura: Airou Kiki Ippatsu",
       1,
       "ED",
-      "Zenryoku Idol Sengen♡",
-      "Kaede Hondo, Kaori Ishihara, Azumi Waki, Minami Shinoda",
-      "17",
+      "Happy Airou Life",
+      "Airou Mura Philharmonic Gasshou-dan",
+      "10",
       3
     ],
     [
@@ -76171,15 +76171,6 @@
       "Happy Airu Life G",
       "Yuu Kobayashi",
       "11",
-      3
-    ],
-    [
-      "MonHun Nikki Girigiri Airu Mura: Airu Kiki Ippatsu",
-      1,
-      "ED",
-      "Happy Airu Life",
-      "Airu Mura Philharmonic Gasshou-dan",
-      "10",
       3
     ],
     [
@@ -76697,6 +76688,15 @@
       "Yasashisa no Namae",
       "Aina Suzuki",
       "20",
+      3
+    ],
+    [
+      "Monster Sonic!: D'Artagnan no Idol Sengen",
+      1,
+      "ED",
+      "Zenryoku Idol Sengen♡",
+      "Kaede Hondo, Kaori Ishihara, Azumi Waki, Minami Shinoda",
+      "17",
       3
     ],
     [
@@ -148007,15 +148007,6 @@
       3
     ],
     [
-      "Mon-Soni!: Senritsu no Lucifer, Tada Hitotsu no Hajimari no Uta",
-      "1",
-      "ED",
-      "Perfect Glory ~Senritsu no Kanata e~ Acoustic ver.",
-      "Yoko Hikasa",
-      "17",
-      2
-    ],
-    [
       "Mondaiji-tachi ga Isekai kara Kuru Sou desu yo?",
       "10",
       "ED",
@@ -148040,6 +148031,15 @@
       "Tada Sugiyuku Tame ni",
       "Takashi Utsunomiya",
       "00",
+      2
+    ],
+    [
+      "Monster Sonic!: Senritsu no Lucifer, Tada Hitotsu no Hajimari no Uta",
+      "1",
+      "ED",
+      "Perfect Glory ~Senritsu no Kanata e~ Acoustic ver.",
+      "Yoko Hikasa",
+      "17",
       2
     ],
     [
@@ -184630,7 +184630,16 @@
       3
     ],
     [
-      "Mon-Soni! D'Artagnan no Idol Sengen",
+      "Monster Musume no Oisha-san",
+      "2",
+      "IN",
+      "Water flows down passages",
+      "Shaylee",
+      "20",
+      3
+    ],
+    [
+      "Monster Sonic!: D'Artagnan no Idol Sengen",
       "1",
       "IN",
       "Kizuna Sparkling World",
@@ -184639,7 +184648,7 @@
       2
     ],
     [
-      "Mon-Soni! D'Artagnan no Idol Sengen",
+      "Monster Sonic!: D'Artagnan no Idol Sengen",
       "2",
       "IN",
       "Kizuna Sparkling World",
@@ -184648,7 +184657,7 @@
       3
     ],
     [
-      "Mon-Soni! D'Artagnan no Idol Sengen",
+      "Monster Sonic!: D'Artagnan no Idol Sengen",
       "4",
       "IN",
       "Kizuna Sparkling World",
@@ -184657,7 +184666,7 @@
       3
     ],
     [
-      "Mon-Soni! D'Artagnan no Idol Sengen",
+      "Monster Sonic!: D'Artagnan no Idol Sengen",
       "5",
       "IN",
       "UNKNOWN",
@@ -184666,7 +184675,7 @@
       3
     ],
     [
-      "Mon-Soni! D'Artagnan no Idol Sengen",
+      "Monster Sonic!: D'Artagnan no Idol Sengen",
       "5",
       "IN",
       "We Are 'Two for all'",
@@ -184675,22 +184684,13 @@
       3
     ],
     [
-      "Mon-Soni!: Senritsu no Lucifer, Tada Hitotsu no Hajimari no Uta",
+      "Monster Sonic!: Senritsu no Lucifer, Tada Hitotsu no Hajimari no Uta",
       "1",
       "IN",
       "Perfect Glory ~Senritsu no Kanata e~",
       "Yoko Hikasa",
       "17",
       2
-    ],
-    [
-      "Monster Musume no Oisha-san",
-      "2",
-      "IN",
-      "Water flows down passages",
-      "Shaylee",
-      "20",
-      3
     ],
     [
       "Moonrise",
@@ -236445,6 +236445,42 @@
       2
     ],
     [
+      "Mononoke Movie 1: Karakasa",
+      null,
+      "OP",
+      "No Trespassing",
+      "Yutaka Fukuoka & Lotus Juice feat. Akiko Sakurai",
+      "24",
+      3
+    ],
+    [
+      "Mononoke Movie 1: Karakasa",
+      "1",
+      "ED",
+      "Love Sick",
+      "AiNA THE END",
+      "24",
+      3
+    ],
+    [
+      "Mononoke Movie 1: Karakasa",
+      "2",
+      "ED",
+      "",
+      "",
+      "24",
+      3
+    ],
+    [
+      "Mononoke Movie 1: Karakasa",
+      null,
+      "IN",
+      "Shikku RUN",
+      "Yutaka Fukuoka & Lotus Juice",
+      "24",
+      3
+    ],
+    [
       "Mononoke Movie 2: Hinezumi",
       "1",
       "ED",
@@ -236488,42 +236524,6 @@
       "",
       "26",
       2
-    ],
-    [
-      "Mononoke Movie: Karakasa",
-      null,
-      "OP",
-      "No Trespassing",
-      "Yutaka Fukuoka & Lotus Juice feat. Akiko Sakurai",
-      "24",
-      3
-    ],
-    [
-      "Mononoke Movie: Karakasa",
-      "1",
-      "ED",
-      "Love Sick",
-      "AiNA THE END",
-      "24",
-      3
-    ],
-    [
-      "Mononoke Movie: Karakasa",
-      "2",
-      "ED",
-      "",
-      "",
-      "24",
-      3
-    ],
-    [
-      "Mononoke Movie: Karakasa",
-      null,
-      "IN",
-      "Shikku RUN",
-      "Yutaka Fukuoka & Lotus Juice",
-      "24",
-      3
     ],
     [
       "Mononoke-hime",
