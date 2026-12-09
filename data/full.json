@@ -584,7 +584,7 @@
       4
     ],
     [
-      "3-byougo, Yajuu.: Goukon de Sumi ni Ita Kare wa Midara Nikushoku Deshita",
+      "3-byougo, Yajuu.: Goukon de Sumi ni Ita Kare wa Midara Nikushoku deshita",
       1,
       "ED",
       "Hana Chouzu",
@@ -50956,7 +50956,7 @@
       2
     ],
     [
-      "Jitsu wa Ore, Saikyou Deshita?",
+      "Jitsu wa Ore, Saikyou deshita?",
       1,
       "OP",
       "Reset Life?",
@@ -50965,7 +50965,7 @@
       3
     ],
     [
-      "Jitsu wa Ore, Saikyou Deshita?",
+      "Jitsu wa Ore, Saikyou deshita?",
       1,
       "ED",
       "HimiCHU★Puri Love Magic",
@@ -74304,7 +74304,7 @@
       3
     ],
     [
-      "Meitou \"Isekai no Yu\" Kaitakuki: Arafou Onsen Mania no Tensei Saki wa, Nonbiri Onsen Tengoku Deshita",
+      "Meitou \"Isekai no Yu\" Kaitakuki: Arafou Onsen Mania no Tensei Saki wa, Nonbiri Onsen Tengoku deshita",
       1,
       "OP",
       "Baby love! Baby please!",
@@ -84330,7 +84330,7 @@
       "Nyuru Nyuru!! Kakusen-kun 2nd Season",
       1,
       "OP",
-      "Hajimari wa Tonari no Seki Deshita",
+      "Hajimari wa Tonari no Seki deshita",
       "Nyurus",
       "15",
       2
@@ -101271,6 +101271,15 @@
       1
     ],
     [
+      "Seishun Yarinaoshi wa Isekai de",
+      1,
+      "ED",
+      "Crazy for you (TV Ending ver.)",
+      "Tomohito Takatsuka & Ryuichi Majima",
+      "27",
+      1
+    ],
+    [
       "Seitokai Yakuindomo",
       1,
       "OP",
@@ -107855,7 +107864,7 @@
       2
     ],
     [
-      "Skirt no Naka wa Kedamono Deshita.",
+      "Skirt no Naka wa Kedamono deshita.",
       1,
       "ED",
       "secret",
@@ -112304,7 +112313,7 @@
       2
     ],
     [
-      "Tai-Ari deshita.: Ojou-sama wa Kakutou Game nante Shinai",
+      "Tai-Ari deshita. Ojou-sama wa Kakutou Game nante Shinai",
       1,
       "OP",
       "Inochi Mijikashi Tai Suru Otome yo",
@@ -112313,7 +112322,7 @@
       3
     ],
     [
-      "Tai-Ari deshita.: Ojou-sama wa Kakutou Game nante Shinai",
+      "Tai-Ari deshita. Ojou-sama wa Kakutou Game nante Shinai",
       1,
       "ED",
       "NEW GAME",
@@ -115150,16 +115159,16 @@
       1
     ],
     [
-      "Tensei shitara Ken Deshita",
+      "Tensei shitara Ken deshita",
       1,
       "OP",
-      "Tensei shitara Ken Deshita",
+      "Tensei shitara Ken deshita",
       "Kishida Kyoudan &THE Akeboshi Rockets",
       "22",
       4
     ],
     [
-      "Tensei shitara Ken Deshita",
+      "Tensei shitara Ken deshita",
       1,
       "ED",
       "more<STRONGLY",
@@ -129925,24 +129934,6 @@
       3
     ],
     [
-      "Yurei Deco",
-      1,
-      "OP",
-      "1,000,000,000,000,000,000,000,000 LOVE",
-      "clammbon",
-      "22",
-      3
-    ],
-    [
-      "Yurei Deco",
-      1,
-      "ED",
-      "I'm In Love",
-      "Hack'nBerry",
-      "22",
-      3
-    ],
-    [
       "Yuri Kuma Arashi",
       1,
       "OP",
@@ -130348,6 +130339,24 @@
       "ARCANA PROJECT",
       "27",
       1
+    ],
+    [
+      "Yuurei Deco",
+      1,
+      "OP",
+      "1,000,000,000,000,000,000,000,000 LOVE",
+      "clammbon",
+      "22",
+      3
+    ],
+    [
+      "Yuurei Deco",
+      1,
+      "ED",
+      "I'm In Love",
+      "Hack'nBerry",
+      "22",
+      3
     ],
     [
       "Yuusanchi! from Yuu-hachi",
@@ -199291,15 +199300,6 @@
       3
     ],
     [
-      "Yurei Deco",
-      "12",
-      "IN",
-      "Utopia",
-      "clammbon",
-      "22",
-      3
-    ],
-    [
       "Yuru Camp△ Season 2",
       "7",
       "IN",
@@ -199379,6 +199379,15 @@
       "Emi Evans",
       "17",
       4
+    ],
+    [
+      "Yuurei Deco",
+      "12",
+      "IN",
+      "Utopia",
+      "clammbon",
+      "22",
+      3
     ],
     [
       "Yuusha Party ni Kawaii Ko ga Ita node, Kokuhaku shitemita.",
@@ -261744,7 +261753,7 @@
       1
     ],
     [
-      "Young Alive! iPS Saibou ga Hiraku Mirai",
+      "Young Alive!: iPS Saibou ga Hiraku Mirai",
       null,
       "TM",
       "Young Alive!",
@@ -261951,7 +261960,7 @@
       2
     ],
     [
-      "Yuragi-sou no Yuuna-san (OVA) (EP 3)",
+      "Yuragi-sou no Yuuna-san OVA (EP 3)",
       null,
       "IN",
       "JIRIRIN ~Wagamama na Kajitsu~",
@@ -262950,7 +262959,7 @@
       2
     ],
     [
-      "Zutto Mae kara Suki Deshita.: Kokuhaku Jikkou Iinkai",
+      "Zutto Mae kara Suki deshita.: Kokuhaku Jikkou Iinkai",
       null,
       "OP",
       "Koi-iro ni Sake",
@@ -262959,7 +262968,7 @@
       2
     ],
     [
-      "Zutto Mae kara Suki Deshita.: Kokuhaku Jikkou Iinkai",
+      "Zutto Mae kara Suki deshita.: Kokuhaku Jikkou Iinkai",
       null,
       "ED",
       "Ippun Ichibyou Kimi to Boku no",
@@ -262968,7 +262977,7 @@
       2
     ],
     [
-      "Zutto Mae kara Suki Deshita.: Kokuhaku Jikkou Iinkai",
+      "Zutto Mae kara Suki deshita.: Kokuhaku Jikkou Iinkai",
       null,
       "IN",
       "Nichiyoubi no Himitsu",
@@ -262977,7 +262986,7 @@
       2
     ],
     [
-      "Zutto Mae kara Suki Deshita.: Kokuhaku Jikkou Iinkai",
+      "Zutto Mae kara Suki deshita.: Kokuhaku Jikkou Iinkai",
       null,
       "IN",
       "Destiny~Zutto Mae kara Kimi ga Suki Deshita~",
@@ -262986,7 +262995,7 @@
       2
     ],
     [
-      "Zutto Mae kara Suki Deshita.: Kokuhaku Jikkou Iinkai",
+      "Zutto Mae kara Suki deshita.: Kokuhaku Jikkou Iinkai",
       null,
       "IN",
       "Byoumei Koi Wazurai",
@@ -262995,7 +263004,7 @@
       2
     ],
     [
-      "Zutto Mae kara Suki Deshita.: Kokuhaku Jikkou Iinkai",
+      "Zutto Mae kara Suki deshita.: Kokuhaku Jikkou Iinkai",
       null,
       "IN",
       "Kokuhaku Yokou Renshuu",
