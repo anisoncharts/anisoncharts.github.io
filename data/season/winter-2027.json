@@ -29,6 +29,20 @@
       "Saya Aizawa"
     ],
     [
+      "Arcanadea",
+      1,
+      "OP",
+      "Dear You",
+      "Sou"
+    ],
+    [
+      "Arcanadea",
+      1,
+      "ED",
+      "Ai Muchi",
+      "SILENT SIREN"
+    ],
+    [
       "Bless",
       1,
       "OP",
@@ -130,8 +144,8 @@
       "Gacha wo Mawashite Nakama wo Fuyasu: Saikyou no Bishoujo Gundan wo Tsukuriagero",
       1,
       "ED",
-      "Mofukyun Heart♡",
-      "Momo Sakurai (≠ME)"
+      "KAKINKA ☆ KINKA!",
+      "Miyu Tomita, Momo Sakurai (≠ME), Ai Kayano"
     ],
     [
       "Game Sekai Tensei \"Dankatsu\": Gamer wa \"Dungeon Shuukatsu no Susume\" wo \"Hajime kara\" Play Suru",
@@ -279,6 +293,20 @@
       "ED",
       "Brand new day",
       "Tokino Sora"
+    ],
+    [
+      "Isekai de Cheat Skill wo Te ni Shita Ore wa, Genjitsu Sekai wo mo Musou Suru: Level Up wa Jinsei wo Kaeta 2nd Season",
+      1,
+      "OP",
+      "No Eden",
+      "Leo Ieiri"
+    ],
+    [
+      "Isekai de Cheat Skill wo Te ni Shita Ore wa, Genjitsu Sekai wo mo Musou Suru: Level Up wa Jinsei wo Kaeta 2nd Season",
+      1,
+      "ED",
+      "Suisei",
+      "RIM"
     ],
     [
       "Isshiki-san wa Koi wo Shiritai.",
@@ -861,7 +889,15 @@
       "Oisicle Musclepan"
     ]
   ],
-  "specialSongs": [],
+  "specialSongs": [
+    [
+      "Gacha wo Mawashite Nakama wo Fuyasu: Saikyou no Bishoujo Gundan wo Tsukuriagero",
+      "?",
+      "ED",
+      "Mofukyun Heart♡",
+      "Momo Sakurai (≠ME)"
+    ]
+  ],
   "insertSongs": [],
   "movieSongs": [
     [
