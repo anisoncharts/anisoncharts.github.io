@@ -20684,24 +20684,6 @@
       4
     ],
     [
-      "Cutey Honey F",
-      1,
-      "OP",
-      "Cutey Honey",
-      "SALIA",
-      "97",
-      1
-    ],
-    [
-      "Cutey Honey F",
-      1,
-      "ED",
-      "Nakechau Hodo Setsunai kedo",
-      "Mayo Okamoto",
-      "97",
-      1
-    ],
-    [
       "Cuticle Tantei Inaba",
       1,
       "OP",
@@ -20717,6 +20699,24 @@
       "Prima Stella",
       "Toru Okawa",
       "13",
+      1
+    ],
+    [
+      "Cutie Honey F",
+      1,
+      "OP",
+      "Cutey Honey",
+      "SALIA",
+      "97",
+      1
+    ],
+    [
+      "Cutie Honey F",
+      1,
+      "ED",
+      "Nakechau Hodo Setsunai kedo",
+      "Mayo Okamoto",
+      "97",
       1
     ],
     [
@@ -103365,7 +103365,7 @@
       1
     ],
     [
-      "Shenmue: The Animation",
+      "Shenmue the Animation",
       1,
       "OP",
       "UNDEAD-NOID",
@@ -103374,7 +103374,7 @@
       2
     ],
     [
-      "Shenmue: The Animation",
+      "Shenmue the Animation",
       1,
       "ED",
       "Sympathy",
@@ -206423,21 +206423,21 @@
       2
     ],
     [
-      "Boku wa Tomodachi ga Sukunai Episode 0",
-      null,
-      "ED",
-      "Egao no Dessin",
-      "Marina Inoue & Kanae Ito",
-      "11",
-      3
-    ],
-    [
       "Boku wa Tomodachi ga Sukunai: Relay Shousetsu wa Ketsumatsu ga Hanpanai",
       null,
       "ED",
       "Kimi wa Tomodachi",
       "Ryouhei Kimura, Marina Inoue, Kanae Ito, Nozomi Yamamoto, Misato Fukuen, Kana Hanazawa, Yuka Iguchi",
       "12",
+      3
+    ],
+    [
+      "Boku wa Tomodachi ga Sukunai: Yaminabe wa Bishoujo ga Zannen na Nioi",
+      null,
+      "ED",
+      "Egao no Dessin",
+      "Marina Inoue & Kanae Ito",
+      "11",
       3
     ],
     [
@@ -209942,7 +209942,7 @@
       2
     ],
     [
-      "Crayon Shin-chan Movie 21: Bakauma! B-Kyuu Gourmet Survival!!",
+      "Crayon Shin-chan Movie 21: Bakauma! B-Kyuu Gourmet Survival Battle!!",
       null,
       "ED",
       "RPG",
@@ -209960,7 +209960,7 @@
       2
     ],
     [
-      "Crayon Shin-chan Movie 23: Ora no Hikkoshi Monogatari - Saboten Daisuugeki",
+      "Crayon Shin-chan Movie 23: Ora no Hikkoshi Monogatari - Saboten Daishuugeki",
       null,
       "ED",
       "OLA!!",
@@ -209969,7 +209969,7 @@
       2
     ],
     [
-      "Crayon Shin-chan Movie 23: Ora no Hikkoshi Monogatari - Saboten Daisuugeki",
+      "Crayon Shin-chan Movie 23: Ora no Hikkoshi Monogatari - Saboten Daishuugeki",
       null,
       "IN",
       "Aishite, Amigo",
@@ -210077,7 +210077,7 @@
       2
     ],
     [
-      "Crayon Shin-chan Movie 28: Gekitotsu! Rakugaki Kingdom to Hobo Yonin no Yuusha",
+      "Crayon Shin-chan Movie 28: Gekitotsu! Rakuga Kingdom to Hobo Yonin no Yuusha",
       null,
       "ED",
       "Giga Aishiteru",
@@ -210086,7 +210086,7 @@
       3
     ],
     [
-      "Crayon Shin-chan Movie 28: Gekitotsu! Rakugaki Kingdom to Hobo Yonin no Yuusha",
+      "Crayon Shin-chan Movie 28: Gekitotsu! Rakuga Kingdom to Hobo Yonin no Yuusha",
       null,
       "IN",
       "Matsuken Samba II",
@@ -210095,7 +210095,7 @@
       3
     ],
     [
-      "Crayon Shin-chan Movie 28: Gekitotsu! Rakugaki Kingdom to Hobo Yonin no Yuusha",
+      "Crayon Shin-chan Movie 28: Gekitotsu! Rakuga Kingdom to Hobo Yonin no Yuusha",
       null,
       "IN",
       "Tate! Quantum Robo",
@@ -210104,7 +210104,7 @@
       3
     ],
     [
-      "Crayon Shin-chan Movie 28: Gekitotsu! Rakugaki Kingdom to Hobo Yonin no Yuusha",
+      "Crayon Shin-chan Movie 28: Gekitotsu! Rakuga Kingdom to Hobo Yonin no Yuusha",
       null,
       "IN",
       "Yorokobi no Uta Oo King!",
@@ -210113,7 +210113,7 @@
       3
     ],
     [
-      "Crayon Shin-chan Movie 28: Gekitotsu! Rakugaki Kingdom to Hobo Yonin no Yuusha",
+      "Crayon Shin-chan Movie 28: Gekitotsu! Rakuga Kingdom to Hobo Yonin no Yuusha",
       null,
       "IN",
       "Yacchaebaa?",
@@ -210408,15 +210408,6 @@
       "Akira Asakura",
       "94",
       1
-    ],
-    [
-      "Cutta-kun Monogatari",
-      null,
-      "ED",
-      "Kirameki no Tsubasa",
-      "Tomomi Nishimura",
-      "95",
-      3
     ],
     [
       "Cyber City Oedo 808",
@@ -226400,6 +226391,15 @@
       "Destiny Children",
       "Sayuri Yahagi & Aoi Yuuki",
       "12",
+      3
+    ],
+    [
+      "Katta-kun Monogatari",
+      null,
+      "ED",
+      "Kirameki no Tsubasa",
+      "Tomomi Nishimura",
+      "95",
       3
     ],
     [
@@ -244376,7 +244376,7 @@
       3
     ],
     [
-      "Re: Cutey Honey",
+      "Re: Cutie Honey",
       null,
       "OP",
       "Cutie Honey",
@@ -244385,7 +244385,7 @@
       3
     ],
     [
-      "Re: Cutey Honey",
+      "Re: Cutie Honey",
       null,
       "ED",
       "Into your heart",
@@ -247265,85 +247265,13 @@
       1
     ],
     [
-      "Shakotan Boogie",
+      "Shakotan★Boogie",
       null,
       "OP",
       "Let's go Boogie!",
       "Noriyuki Asakura & GANG",
       "92",
       1
-    ],
-    [
-      "Shakotan Boogie (EP 3)",
-      null,
-      "IN",
-      "Communication",
-      "Noriyuki Asakura & GANG",
-      "92",
-      1
-    ],
-    [
-      "Shakotan Boogie (EP 3)",
-      null,
-      "IN",
-      "Fire",
-      "One Night Stands\"",
-      "92",
-      1
-    ],
-    [
-      "Shakotan Boogie (EP 3)",
-      null,
-      "IN",
-      "Otoko Uta",
-      "George Yamamoto",
-      "92",
-      1
-    ],
-    [
-      "Shakotan Boogie (EP 3)",
-      null,
-      "IN",
-      "Uwasa no Onna",
-      "Kiyoshi Maekawa",
-      "92",
-      1
-    ],
-    [
-      "Shakotan Boogie (EP 4)",
-      null,
-      "IN",
-      "Memories",
-      "Mari Sasaki",
-      "92",
-      2
-    ],
-    [
-      "Shakotan Boogie (EP 4)",
-      null,
-      "IN",
-      "Makka na Jitensha",
-      "Onyanko Club",
-      "92",
-      2
-    ],
-    [
-      "Shakotan Boogie (EP 4)",
-      null,
-      "IN",
-      "Rescue you!",
-      "Noriyuki Asakura",
-      "92",
-      2
-    ],
-    [
-      "Shakotan Boogie (EP 4)",
-      null,
-      "IN",
-      "Sweet Jealousy",
-      "Mari Sasaki",
-      "92",
-      2
     ],
     [
       "Shakotan★Boogie",
@@ -247434,6 +247362,78 @@
       "Onyanko Club",
       "91",
       3
+    ],
+    [
+      "Shakotan★Boogie (EP 3)",
+      null,
+      "IN",
+      "Communication",
+      "Noriyuki Asakura & GANG",
+      "92",
+      1
+    ],
+    [
+      "Shakotan★Boogie (EP 3)",
+      null,
+      "IN",
+      "Fire",
+      "One Night Stands\"",
+      "92",
+      1
+    ],
+    [
+      "Shakotan★Boogie (EP 3)",
+      null,
+      "IN",
+      "Otoko Uta",
+      "George Yamamoto",
+      "92",
+      1
+    ],
+    [
+      "Shakotan★Boogie (EP 3)",
+      null,
+      "IN",
+      "Uwasa no Onna",
+      "Kiyoshi Maekawa",
+      "92",
+      1
+    ],
+    [
+      "Shakotan★Boogie (EP 4)",
+      null,
+      "IN",
+      "Memories",
+      "Mari Sasaki",
+      "92",
+      2
+    ],
+    [
+      "Shakotan★Boogie (EP 4)",
+      null,
+      "IN",
+      "Makka na Jitensha",
+      "Onyanko Club",
+      "92",
+      2
+    ],
+    [
+      "Shakotan★Boogie (EP 4)",
+      null,
+      "IN",
+      "Rescue you!",
+      "Noriyuki Asakura",
+      "92",
+      2
+    ],
+    [
+      "Shakotan★Boogie (EP 4)",
+      null,
+      "IN",
+      "Sweet Jealousy",
+      "Mari Sasaki",
+      "92",
+      2
     ],
     [
       "Shakugan no Shana Movie",
@@ -247913,7 +247913,7 @@
       4
     ],
     [
-      "Shin Cutey Honey",
+      "Shin Cutie Honey",
       null,
       "OP",
       "Cutey Honey",
@@ -247922,7 +247922,7 @@
       2
     ],
     [
-      "Shin Cutey Honey",
+      "Shin Cutie Honey",
       "1",
       "OP",
       "Cutey Honey (Eigo Version)",
@@ -247931,7 +247931,7 @@
       3
     ],
     [
-      "Shin Cutey Honey",
+      "Shin Cutie Honey",
       null,
       "ED",
       "Circle Game",
@@ -247940,7 +247940,7 @@
       2
     ],
     [
-      "Shin Cutey Honey",
+      "Shin Cutie Honey",
       "2",
       "ED",
       "Sayonara no Densetsu",
@@ -247949,7 +247949,7 @@
       3
     ],
     [
-      "Shin Cutey Honey (EP 3)",
+      "Shin Cutie Honey (EP 3)",
       null,
       "ED",
       "Uchuu de Rendezvous",
@@ -247958,7 +247958,7 @@
       3
     ],
     [
-      "Shin Cutey Honey (EP 3)",
+      "Shin Cutie Honey (EP 3)",
       null,
       "IN",
       "BURNING UP!",
