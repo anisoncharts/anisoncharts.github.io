@@ -10,7 +10,7 @@
       1
     ],
     [
-      "\"Kimi wo Koisuru Ki wa Nai\" to Itta Jiki Koushaku-sama ga Nazeka Dekiai shitekimasu",
+      "\"Kimi wo Aisuru Ki wa Nai\" to Itta Jiki Koushaku-sama ga Nazeka Dekiai shitekimasu",
       1,
       "OP",
       "Itsuka Chanto.",
@@ -19,7 +19,7 @@
       3
     ],
     [
-      "\"Kimi wo Koisuru Ki wa Nai\" to Itta Jiki Koushaku-sama ga Nazeka Dekiai shitekimasu",
+      "\"Kimi wo Aisuru Ki wa Nai\" to Itta Jiki Koushaku-sama ga Nazeka Dekiai shitekimasu",
       1,
       "ED",
       "Saishuukai",
@@ -1689,28 +1689,28 @@
       "Africa no Salaryman",
       1,
       "OP",
+      "",
+      "",
+      "17",
+      3
+    ],
+    [
+      "Africa no Salaryman (2019)",
+      1,
+      "OP",
       "Soul Flag",
       "Hiro Shimono",
       "19",
       4
     ],
     [
-      "Africa no Salaryman",
+      "Africa no Salaryman (2019)",
       1,
       "ED",
       "White-Collar Elegy",
       "Akio Otsuka",
       "19",
       4
-    ],
-    [
-      "Africa no Salaryman (ONA)",
-      1,
-      "OP",
-      "",
-      "",
-      "17",
-      3
     ],
     [
       "Afro Samurai",
@@ -4062,7 +4062,7 @@
       "Angel Heart",
       1,
       "ED",
-      "Dare ka ga Kimi wo Omotteru",
+      "Dareka ga Kimi wo Omotteru",
       "Skoop On Somebody",
       "05",
       4
@@ -16176,24 +16176,6 @@
       4
     ],
     [
-      "Cardfight!! Vanguard Veil Lift",
-      1,
-      "OP",
-      "Silveil",
-      "FAKE TYPE.",
-      "27",
-      1
-    ],
-    [
-      "Cardfight!! Vanguard Veil Lift",
-      1,
-      "ED",
-      "Believe in my existence",
-      "RAISE A SUILEN",
-      "27",
-      1
-    ],
-    [
       "Cardfight!! Vanguard: Asia Circuit-hen",
       1,
       "OP",
@@ -16483,6 +16465,24 @@
       "Bokura no Turn",
       "Niji no Conquistador",
       "20",
+      1
+    ],
+    [
+      "Cardfight!! Vanguard: Veil Lift",
+      1,
+      "OP",
+      "Silveil",
+      "FAKE TYPE.",
+      "27",
+      1
+    ],
+    [
+      "Cardfight!! Vanguard: Veil Lift",
+      1,
+      "ED",
+      "Believe in my existence",
+      "RAISE A SUILEN",
+      "27",
       1
     ],
     [
@@ -23296,7 +23296,7 @@
       4
     ],
     [
-      "Den Den no Dennou Densha",
+      "DenDen no Dennou Densha",
       1,
       "OP",
       "Den of Daylight",
@@ -23305,7 +23305,7 @@
       2
     ],
     [
-      "Den Den no Dennou Densha",
+      "DenDen no Dennou Densha",
       1,
       "ED",
       "Dawn!",
@@ -50149,7 +50149,7 @@
       "Jaku-Chara Tomozaki-kun 2nd Stage",
       1,
       "ED",
-      "Dare ka ja Nai kara",
+      "Dareka ja Nai kara",
       "DIALOGUE+",
       "24",
       1
@@ -63929,7 +63929,7 @@
       3
     ],
     [
-      "Kumo desu ga, Nani ka?",
+      "Kumo desu ga, Nanika?",
       1,
       "OP",
       "keep weaving your spider way",
@@ -63938,7 +63938,7 @@
       1
     ],
     [
-      "Kumo desu ga, Nani ka?",
+      "Kumo desu ga, Nanika?",
       [
         "2"
       ],
@@ -63949,7 +63949,7 @@
       2
     ],
     [
-      "Kumo desu ga, Nani ka?",
+      "Kumo desu ga, Nanika?",
       1,
       "ED",
       "Ganbare! Kumoko-san no Theme",
@@ -63958,7 +63958,7 @@
       1
     ],
     [
-      "Kumo desu ga, Nani ka?",
+      "Kumo desu ga, Nanika?",
       [
         "2"
       ],
@@ -131047,7 +131047,7 @@
       "Zankyou no Terror",
       1,
       "ED",
-      "Dare ka, Umi wo.",
+      "Dareka, Umi wo.",
       "Aimer",
       "14",
       3
@@ -132585,7 +132585,7 @@
       3
     ],
     [
-      "21 Seiki Manga Hajimete Monogatari",
+      "21-seiki Manga Hajimete Monogatari",
       "1",
       "OP",
       "HAPPY RIDER",
@@ -132594,7 +132594,7 @@
       1
     ],
     [
-      "21 Seiki Manga Hajimete Monogatari",
+      "21-seiki Manga Hajimete Monogatari",
       "1",
       "ED",
       "Yume no Ubugoe",
@@ -144744,7 +144744,7 @@
       4
     ],
     [
-      "Kumo desu ga, Nani ka?",
+      "Kumo desu ga, Nanika?",
       "24",
       "ED",
       "On My Own",
@@ -170648,7 +170648,7 @@
       4
     ],
     [
-      "Demon's Crest",
+      "Demons' Crest",
       "1",
       "IN",
       "",
@@ -170657,7 +170657,7 @@
       4
     ],
     [
-      "Demon's Crest",
+      "Demons' Crest",
       "1",
       "IN",
       "",
@@ -170666,7 +170666,7 @@
       4
     ],
     [
-      "Demon's Crest",
+      "Demons' Crest",
       "4",
       "IN",
       "",
@@ -186878,7 +186878,7 @@
       "Onyankopon",
       "3",
       "IN",
-      "Mereko Doko ka Tooku e",
+      "Mereko Dokoka Tooku e",
       "Onyanko Ponpons",
       "17",
       4
@@ -189659,7 +189659,7 @@
       "Ryza no Atelier: Tokoyami no Joou to Himitsu no Kakurega",
       "1",
       "IN",
-      "Atashi dake no Nani ka",
+      "Atashi dake no Nanika",
       "Yuri Noguchi",
       "23",
       3
@@ -208585,24 +208585,6 @@
       3
     ],
     [
-      "Choujinki Dangaizer 3",
-      null,
-      "OP",
-      "Neo Evolution",
-      "Haruna Ikezawa・Houko Kuwashima・Akiko Kimura",
-      "99",
-      3
-    ],
-    [
-      "Choujinki Dangaizer 3",
-      null,
-      "ED",
-      "Alive~Watashi wa Koko ni Iru~",
-      "Haruna Ikezawa",
-      "99",
-      3
-    ],
-    [
       "Choujuu Densetsu Gestalt",
       null,
       "ED",
@@ -208691,6 +208673,24 @@
       "Yoshino Takamori",
       "90",
       4
+    ],
+    [
+      "Choushinki Dangaizer 3",
+      null,
+      "OP",
+      "Neo Evolution",
+      "Haruna Ikezawa・Houko Kuwashima・Akiko Kimura",
+      "99",
+      3
+    ],
+    [
+      "Choushinki Dangaizer 3",
+      null,
+      "ED",
+      "Alive~Watashi wa Koko ni Iru~",
+      "Haruna Ikezawa",
+      "99",
+      3
     ],
     [
       "Chuck Shimezou",
@@ -210898,7 +210898,7 @@
       4
     ],
     [
-      "Dare ka no Manazashi",
+      "Dareka no Manazashi",
       null,
       "ED",
       "Sore de Ii yo",
@@ -215158,7 +215158,7 @@
       "Fight!!",
       null,
       "ED",
-      "Boku no Soba ni Dare ka Iru",
+      "Boku no Soba ni Dareka Iru",
       "Yuko Kawai",
       "93",
       2
@@ -220423,7 +220423,7 @@
       "Heisei Tanuki Gassen Ponpoko",
       null,
       "ED",
-      "Itsudemo Dare ka ga",
+      "Itsudemo Dareka ga",
       "Shang Shang Typhoon",
       "94",
       2
@@ -230071,7 +230071,7 @@
       "Kokoro ga Sakebitagatterunda.",
       null,
       "ED",
-      "Ima, Hanashitai Dare ka ga Iru",
+      "Ima, Hanashitai Dareka ga Iru",
       "Nogizaka46",
       "15",
       3
@@ -237703,7 +237703,7 @@
       "Naruto Shippuuden Movie 3: Hi no Ishi wo Tsugu Mono",
       null,
       "ED",
-      "Dare ka ga",
+      "Dareka ga",
       "PUFFY",
       "09",
       3
@@ -246613,7 +246613,7 @@
       "Sayonara Watashi no Cramer Movie: First Touch",
       null,
       "ED",
-      "Sora wa Dare ka no Mono ja Nai",
+      "Sora wa Dareka no Mono ja Nai",
       "Aika Kobayashi",
       "21",
       2
@@ -254587,7 +254587,7 @@
       "Tenamonya Voyagers",
       null,
       "ED",
-      "Dare ka ga Kaze no Naka de",
+      "Dareka ga Kaze no Naka de",
       "Ichiro Mizuki",
       "99",
       2
@@ -259357,7 +259357,7 @@
       "Ushio to Tora (OVA)",
       "2",
       "ED",
-      "Dare ka ga Omae wo Neratteru",
+      "Dareka ga Omae wo Neratteru",
       "Nozomu Sasaki",
       "93",
       2
