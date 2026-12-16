@@ -24580,7 +24580,7 @@
       1,
       "ED",
       "DIADEM",
-      "Savanaclaw Ryo",
+      "Savanaclaw-ryou",
       "26",
       5
     ],
@@ -62375,7 +62375,7 @@
       2
     ],
     [
-      "Kono Aozora ni Yakusoku wo: Youkoso Tsugumi Ryou e",
+      "Kono Aozora ni Yakusoku wo: Youkoso Tsugumi-ryou e",
       1,
       "OP",
       "Kono Aozora ni Yakusoku wo",
@@ -62384,7 +62384,7 @@
       2
     ],
     [
-      "Kono Aozora ni Yakusoku wo: Youkoso Tsugumi Ryou e",
+      "Kono Aozora ni Yakusoku wo: Youkoso Tsugumi-ryou e",
       1,
       "ED",
       "Aozora no Fantasia",
@@ -65865,7 +65865,7 @@
       "Kämpfer",
       1,
       "ED",
-      "One Way Ryou Omoi",
+      "One Way Ryouomoi",
       "Marina Inoue & Megumi Nakajima",
       "09",
       4
@@ -171827,60 +171827,6 @@
       4
     ],
     [
-      "Ensemble Stars!! Tsuioku Selection \"Crossroad\"",
-      "1",
-      "IN",
-      "Resurrection of Soul",
-      "UNDEAD",
-      "23",
-      4
-    ],
-    [
-      "Ensemble Stars!! Tsuioku Selection \"Crossroad\"",
-      "2",
-      "IN",
-      "Death Game Holic",
-      "Toshiki Masuda & Yuuichirou Umehara",
-      "23",
-      4
-    ],
-    [
-      "Ensemble Stars!! Tsuioku Selection \"Crossroad\"",
-      "5",
-      "IN",
-      "ROCK ROAR",
-      "Deadmans",
-      "23",
-      4
-    ],
-    [
-      "Ensemble Stars!! Tsuioku Selection \"Crossroad\"",
-      "5",
-      "IN",
-      "Yumenosaki Ryuusei-tai Ka",
-      "Satoi Shibuya, Ivan Shibata, Akahiro Shinohara",
-      "23",
-      4
-    ],
-    [
-      "Ensemble Stars!! Tsuioku Selection \"Crossroad\"",
-      "6",
-      "IN",
-      "Konjiki Senya Yume Butai",
-      "AKATSUKI",
-      "23",
-      4
-    ],
-    [
-      "Ensemble Stars!! Tsuioku Selection \"Element\"",
-      "6",
-      "IN",
-      "Eccentric Party Night!! Tsuioku Selection Mix",
-      "Gokijin",
-      "23",
-      2
-    ],
-    [
       "Ensemble Stars!! Tsuioku Selection Checkmate",
       "1",
       "IN",
@@ -171906,6 +171852,60 @@
       "Knights",
       "24",
       1
+    ],
+    [
+      "Ensemble Stars!!: Tsuioku Selection - Crossroad",
+      "1",
+      "IN",
+      "Resurrection of Soul",
+      "UNDEAD",
+      "23",
+      4
+    ],
+    [
+      "Ensemble Stars!!: Tsuioku Selection - Crossroad",
+      "2",
+      "IN",
+      "Death Game Holic",
+      "Toshiki Masuda & Yuuichirou Umehara",
+      "23",
+      4
+    ],
+    [
+      "Ensemble Stars!!: Tsuioku Selection - Crossroad",
+      "5",
+      "IN",
+      "ROCK ROAR",
+      "Deadmans",
+      "23",
+      4
+    ],
+    [
+      "Ensemble Stars!!: Tsuioku Selection - Crossroad",
+      "5",
+      "IN",
+      "Yumenosaki Ryuusei-tai Ka",
+      "Satoi Shibuya, Ivan Shibata, Akahiro Shinohara",
+      "23",
+      4
+    ],
+    [
+      "Ensemble Stars!!: Tsuioku Selection - Crossroad",
+      "6",
+      "IN",
+      "Konjiki Senya Yume Butai",
+      "AKATSUKI",
+      "23",
+      4
+    ],
+    [
+      "Ensemble Stars!!: Tsuioku Selection - Element",
+      "6",
+      "IN",
+      "Eccentric Party Night!! Tsuioku Selection Mix",
+      "Gokijin",
+      "23",
+      2
     ],
     [
       "Ephemere",
@@ -212878,7 +212878,7 @@
       4
     ],
     [
-      "Doukyuusei (Movie)",
+      "Doukyuusei",
       null,
       "ED",
       "Doukyuusei",
@@ -213040,7 +213040,7 @@
       1
     ],
     [
-      "Dragon Ball Super Movie: Broly",
+      "Dragon Ball Super: Broly",
       null,
       "ED",
       "Blizzard",
@@ -214309,7 +214309,7 @@
       3
     ],
     [
-      "Evangelion: 1.0 You Are (Not) Alone",
+      "Evangelion Shin Movie 1: Jo",
       null,
       "ED",
       "Beautiful World",
@@ -214318,7 +214318,7 @@
       3
     ],
     [
-      "Evangelion: 2.0 You Can (Not) Advance",
+      "Evangelion Shin Movie 2: Ha",
       null,
       "ED",
       "Beautiful World -PLANiTb Acoustica Mix-",
@@ -214327,7 +214327,7 @@
       3
     ],
     [
-      "Evangelion: 2.0 You Can (Not) Advance",
+      "Evangelion Shin Movie 2: Ha",
       null,
       "IN",
       "Kyou no Hi wa Sayounara",
@@ -214336,7 +214336,7 @@
       3
     ],
     [
-      "Evangelion: 2.0 You Can (Not) Advance",
+      "Evangelion Shin Movie 2: Ha",
       null,
       "IN",
       "Tsubasa wo Kudasai",
@@ -214345,7 +214345,7 @@
       3
     ],
     [
-      "Evangelion: 2.0 You Can (Not) Advance",
+      "Evangelion Shin Movie 2: Ha",
       null,
       "IN",
       "Furimukanaide",
@@ -214354,7 +214354,7 @@
       3
     ],
     [
-      "Evangelion: 2.0 You Can (Not) Advance",
+      "Evangelion Shin Movie 2: Ha",
       null,
       "IN",
       "Koi no Kisetsu",
@@ -214363,67 +214363,13 @@
       3
     ],
     [
-      "Evangelion: 3.0 You Can (Not) Redo",
+      "Evangelion Shin Movie 3: Q",
       null,
       "ED",
       "Sakura Nagashi",
       "Hikaru Utada",
       "12",
       4
-    ],
-    [
-      "Evangelion: 3.0+1.0 Thrice Upon a Time",
-      "1",
-      "ED",
-      "One Last Kiss",
-      "Hikaru Utada",
-      "21",
-      1
-    ],
-    [
-      "Evangelion: 3.0+1.0 Thrice Upon a Time",
-      "2",
-      "ED",
-      "Beautiful World (Da Capo Version)",
-      "Hikaru Utada",
-      "21",
-      1
-    ],
-    [
-      "Evangelion: 3.0+1.0 Thrice Upon a Time",
-      null,
-      "IN",
-      "yearning for your love",
-      "Mike Wyzgowski",
-      "21",
-      1
-    ],
-    [
-      "Evangelion: 3.0+1.0 Thrice Upon a Time",
-      null,
-      "IN",
-      "hand of fate",
-      "Hazel Fernandes",
-      "21",
-      1
-    ],
-    [
-      "Evangelion: 3.0+1.0 Thrice Upon a Time",
-      null,
-      "IN",
-      "lost in the memory",
-      "Mike Wyzgowski",
-      "21",
-      1
-    ],
-    [
-      "Evangelion: 3.0+1.0 Thrice Upon a Time",
-      null,
-      "IN",
-      "VOYAGER~Hizuke no Nai Bohyou~",
-      "Megumi Hayashibara",
-      "21",
-      1
     ],
     [
       "Eve no Jikan (Movie)",
@@ -237736,7 +237682,7 @@
       3
     ],
     [
-      "Naruto Movie 2: Dai Gekitotsu! Maboroshi no Chiteiiseki Dattebayo!",
+      "Naruto Movie 2: Dai Gekitotsu! Maboroshi no Chitei Iseki Dattebayo!",
       null,
       "ED",
       "Ding! Dong! Dang!",
@@ -237745,7 +237691,7 @@
       3
     ],
     [
-      "Naruto Movie 3: Dai Koufun! Mikazuki Jima no Animaru Panikku Dattebayo!",
+      "Naruto Movie 3: Dai Koufun! Mikazuki-jima no Animal Panic Dattebayo!",
       null,
       "ED",
       "Tsubomi",
@@ -237826,7 +237772,7 @@
       3
     ],
     [
-      "Naruto: Dai Katsugeki!! Yuki Hime Ninpouchou Dattebayo! - Konoha no Sato no Dai Undouaki",
+      "Naruto: Dai Katsugeki!! Yuki Hime Ninpouchou Dattebayo! - Konoha no Sato no Dai Undoukai",
       null,
       "ED",
       "GYU-RU-RU",
@@ -244390,7 +244336,7 @@
       "Ranma ½ Super (EP 3)",
       null,
       "OP",
-      "Fukuzatsu na Ryou Omoi",
+      "Fukuzatsu na Ryouomoi",
       "Ranma½DoCo",
       "96",
       1
@@ -248228,6 +248174,60 @@
       "King Biscuit Time",
       "92",
       3
+    ],
+    [
+      "Shin Evangelion Movie:||",
+      "1",
+      "ED",
+      "One Last Kiss",
+      "Hikaru Utada",
+      "21",
+      1
+    ],
+    [
+      "Shin Evangelion Movie:||",
+      "2",
+      "ED",
+      "Beautiful World (Da Capo Version)",
+      "Hikaru Utada",
+      "21",
+      1
+    ],
+    [
+      "Shin Evangelion Movie:||",
+      null,
+      "IN",
+      "yearning for your love",
+      "Mike Wyzgowski",
+      "21",
+      1
+    ],
+    [
+      "Shin Evangelion Movie:||",
+      null,
+      "IN",
+      "hand of fate",
+      "Hazel Fernandes",
+      "21",
+      1
+    ],
+    [
+      "Shin Evangelion Movie:||",
+      null,
+      "IN",
+      "lost in the memory",
+      "Mike Wyzgowski",
+      "21",
+      1
+    ],
+    [
+      "Shin Evangelion Movie:||",
+      null,
+      "IN",
+      "VOYAGER~Hizuke no Nai Bohyou~",
+      "Megumi Hayashibara",
+      "21",
+      1
     ],
     [
       "Shin Getter Robo",
@@ -258139,7 +258139,7 @@
       3
     ],
     [
-      "Triangle Heart: Sazanami Joshi Ryo",
+      "Triangle Heart: Sazanami Joshiryou",
       null,
       "ED",
       "Kaze ni Makenai Heart no Katachi",
@@ -258148,7 +258148,7 @@
       3
     ],
     [
-      "Triangle Heart: Sazanami Joshi Ryo (EP 5)",
+      "Triangle Heart: Sazanami Joshiryou (EP 5)",
       null,
       "ED",
       "Egao no Kisetsu",
