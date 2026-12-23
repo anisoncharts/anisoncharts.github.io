@@ -14,7 +14,7 @@ entry-title: >
     </style>
 </head>
 <div id="tableContainer">
-    <table class="alt-row" id="anime" style="display:none">
+    <table class="alt-row" id="anime">
         <thead>
             <tr>
                 <th data-column="anime" scope="col">
@@ -31,6 +31,37 @@ entry-title: >
                 </th>
             </tr>
         </thead>
+        <tbody>
+            <tr>
+                <td data-column="anime" rowspan="2">
+                    Sekiro: No Defeat (TV)
+                </td>
+                <td data-column="type">
+                    <span class="OP">
+                        OP
+                    </span>
+                </td>
+                <td data-column="artist">
+                    KITAMI
+                </td>
+                <td data-column="song">
+                    KIN-GYO
+                </td>
+            </tr>
+            <tr>
+                <td data-column="type">
+                    <span class="ED">
+                        ED
+                    </span>
+                </td>
+                <td data-column="artist">
+                    Ryuichi Sakamoto
+                </td>
+                <td data-column="song">
+                    Blu
+                </td>
+            </tr>
+        </tbody>
     </table>
     <table class="alt-row" id="ongoing" style="display:none">
         <thead>
@@ -129,7 +160,10 @@ entry-title: >
         </thead>
     </table>
     <div class="data" style="display:none">
-        {"movieSongs": [
+        {"newAnime": [
+            ["Sekiro: No Defeat (TV)", 1, "OP", "KIN-GYO", "KITAMI", "27", 1],
+            ["Sekiro: No Defeat (TV)", 1, "ED", "Blu", "Ryuichi Sakamoto", "27", 1]
+        ], "movieSongs": [
             ["Sekiro: No Defeat", null, "TM", "Blu", "Ryuichi Sakamoto", "26", 3]
         ]}
     </div>
