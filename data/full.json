@@ -9015,7 +9015,7 @@
       3
     ],
     [
-      "BanG Dream! MyGO!!!!! / Ave Mujica",
+      "BanG Dream! MyGO!!!!! // Ave Mujica",
       1,
       "OP",
       "Ijiwaru",
@@ -9024,7 +9024,7 @@
       1
     ],
     [
-      "BanG Dream! MyGO!!!!! / Ave Mujica",
+      "BanG Dream! MyGO!!!!! // Ave Mujica",
       [
         "2"
       ],
@@ -9035,7 +9035,7 @@
       1
     ],
     [
-      "BanG Dream! MyGO!!!!! / Ave Mujica",
+      "BanG Dream! MyGO!!!!! // Ave Mujica",
       1,
       "ED",
       "",
@@ -18812,7 +18812,7 @@
       5
     ],
     [
-      "Chuuzenji-sensei Mononoke Kougiroku: Sensei ga Nazo wo Hodoite Shimau kara.",
+      "Chuuzenji-sensei Mononoke Kougiroku: Sensei ga Nazo wo Toite Shimau kara.",
       1,
       "OP",
       "Kanojo wa Ima, Meikyuu no Naka.",
@@ -18821,7 +18821,7 @@
       2
     ],
     [
-      "Chuuzenji-sensei Mononoke Kougiroku: Sensei ga Nazo wo Hodoite Shimau kara.",
+      "Chuuzenji-sensei Mononoke Kougiroku: Sensei ga Nazo wo Toite Shimau kara.",
       1,
       "ED",
       "Kimi no Shiranai Koto",
@@ -51417,7 +51417,7 @@
       1
     ],
     [
-      "Joshi Kausei",
+      "Joshikausei",
       1,
       "ED",
       "silent days",
@@ -85733,15 +85733,6 @@
       4
     ],
     [
-      "Okashi na Gumball",
-      1,
-      "ED",
-      "Yes / No continue?",
-      "moumoon",
-      "11",
-      4
-    ],
-    [
       "Okashi na Sabaku no Suna to Manu",
       1,
       "ED",
@@ -85800,6 +85791,15 @@
       "YuNi",
       "23",
       3
+    ],
+    [
+      "Okashina Gumball",
+      1,
+      "ED",
+      "Yes / No continue?",
+      "moumoon",
+      "11",
+      4
     ],
     [
       "Okinawa de Suki ni Natta Ko ga Hougen Sugite Tsurasugiru",
@@ -219201,7 +219201,7 @@
       1
     ],
     [
-      "Grisaia: Phantom Trigger the Animation Stargazer",
+      "Grisaia: Phantom Trigger the Animation - Stargazer",
       null,
       "ED",
       "Namida Nagaruru Mama",
@@ -230154,6 +230154,33 @@
       4
     ],
     [
+      "Kodomo no Jikan Ni Gakki",
+      null,
+      "OP",
+      "Guilty Future",
+      "Eri Kitamura",
+      "09",
+      1
+    ],
+    [
+      "Kodomo no Jikan Ni Gakki",
+      null,
+      "ED",
+      "1,2,3 Day",
+      "Little Non",
+      "09",
+      1
+    ],
+    [
+      "Kodomo no Jikan Ni Gakki (EP 3)",
+      null,
+      "ED",
+      "Yori Dori Princess",
+      "Eri Kitamura, Kei Shindou, Mai Kadowaki",
+      "09",
+      3
+    ],
+    [
       "Kodomo no Jikan OVA (EP 1)",
       null,
       "OP",
@@ -230169,33 +230196,6 @@
       "Aijou◎Education",
       "Little Non",
       "07",
-      3
-    ],
-    [
-      "Kodomo no Jikan: Ni Gakki",
-      null,
-      "OP",
-      "Guilty Future",
-      "Eri Kitamura",
-      "09",
-      1
-    ],
-    [
-      "Kodomo no Jikan: Ni Gakki",
-      null,
-      "ED",
-      "1,2,3 Day",
-      "Little Non",
-      "09",
-      1
-    ],
-    [
-      "Kodomo no Jikan: Ni Gakki (EP 3)",
-      null,
-      "ED",
-      "Yori Dori Princess",
-      "Eri Kitamura, Kei Shindou, Mai Kadowaki",
-      "09",
       3
     ],
     [
@@ -256479,7 +256479,7 @@
       1
     ],
     [
-      "The☆Doraemons: Okashi na Okashi na Okashinana?",
+      "The☆Doraemons: Okashina Okashi na Okashinana?",
       null,
       "ED",
       "Warera The Doraemons",
@@ -256488,7 +256488,7 @@
       1
     ],
     [
-      "The☆Doraemons: Okashi na Okashi na Okashinana?",
+      "The☆Doraemons: Okashina Okashi na Okashinana?",
       null,
       "IN",
       "Rap & Doras",
