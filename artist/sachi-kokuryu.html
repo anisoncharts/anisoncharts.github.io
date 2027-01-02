@@ -14,7 +14,7 @@ entry-title: >
     </style>
 </head>
 <div id="tableContainer">
-    <table class="alt-row" id="anime" style="display:none">
+    <table class="alt-row" id="anime">
         <thead>
             <tr>
                 <th data-column="anime" scope="col">
@@ -31,6 +31,24 @@ entry-title: >
                 </th>
             </tr>
         </thead>
+        <tbody>
+            <tr>
+                <td data-column="anime">
+                    Koupen-chan
+                </td>
+                <td data-column="type">
+                    <span class="ED">
+                        ED
+                    </span>
+                </td>
+                <td data-column="artist">
+                    Sachi Kokuryu
+                </td>
+                <td data-column="song">
+                    Ippo Zutsu
+                </td>
+            </tr>
+        </tbody>
     </table>
     <table class="alt-row" id="ongoing" style="display:none">
         <thead>
@@ -88,27 +106,6 @@ entry-title: >
                 </th>
             </tr>
         </thead>
-        <tbody>
-            <tr>
-                <td data-column="anime">
-                    Koupen-chan
-                </td>
-                <td data-column="episode">
-                    35
-                </td>
-                <td data-column="type">
-                    <span class="ED">
-                        ED
-                    </span>
-                </td>
-                <td data-column="artist">
-                    Sachi Kokuryu
-                </td>
-                <td data-column="song">
-                    Ippo Zutsu
-                </td>
-            </tr>
-        </tbody>
         <tbody>
             <tr>
                 <td data-column="anime">
@@ -216,8 +213,9 @@ entry-title: >
         </tbody>
     </table>
     <div class="data" style="display:none">
-        {"specialSongs": [
-            ["Koupen-chan", "35", "ED", "Ippo Zutsu", "Sachi Kokuryu", "25", 4],
+        {"newAnime": [
+            ["Koupen-chan", ["4"], "ED", "Ippo Zutsu", "Sachi Kokuryu", "25", 4]
+        ], "specialSongs": [
             ["Osomatsu-san 4th Season", "13", "ED", "Hanamaru Pippi wa Yoiko dake", "Takahiro Sakurai, Yuuichi Nakamura, Hiroshi Kamiya, Jun Fukuyama, Daisuke Ono, Miyu Irino, Kenichi Suzumura, Sachi Kokuryu, Aya Endou, Momoko Saitou, Youji Ueda, Nobuo Tobita, Kazuhiko Inoue, Kujira, Kazuomi Yamamoto, Nanami Yamashita, Shino Shimoji, Hiroyuki Yoshino", "26", 2]
         ], "insertSongs": [
             ["Osomatsu-san 3rd Season", "15", "IN", "Chibita no Maid Song", "Sachi Kokuryu", "21", 1],
